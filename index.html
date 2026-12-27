@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>ModHub Files — скачать моды, шейдеры и ресурс-паки для Minecraft 1.21.1</title>
+<meta name="description" content="ModHub Files — прямые ссылки на файлы модов, шейдеров и ресурс-паков Minecraft 1.21.1 с открытыми лицензиями: скачивание сразу с сайта, без переходов.">
+<meta name="theme-color" content="#0b0807">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 22 7 12 12 2 7Z' fill='%237cc646'/%3E%3Cpath d='M2 7 12 12 12 22 2 17Z' fill='%237a5335'/%3E%3Cpath d='M22 7 12 12 12 22 22 17Z' fill='%235a3c26'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--bg:#090706;--white:#fff8f2;--muted:#b9ada4;--dim:#8f847c;--orange:#ff6a13;--orange-hot:#ff8a2a;--ink:#160b04;--line:rgba(255,255,255,.08);--line-orange:rgba(255,122,26,.38);--font-display:"Segoe UI Black","Arial Black","Segoe UI",system-ui,sans-serif;--font-body:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--white);font-family:var(--font-body);background:radial-gradient(1100px 700px at 84% -10%,rgba(255,106,19,.16),transparent 60%),radial-gradient(900px 600px at -12% 34%,rgba(255,80,0,.08),transparent 55%),linear-gradient(180deg,#0b0807 0%,#0d0908 45%,#080605 100%);-webkit-font-smoothing:antialiased}
+::selection{background:var(--orange);color:var(--ink)}
+a{color:inherit}button{font-family:inherit}
+:focus-visible{outline:2px solid var(--orange-hot);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.site-header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(9,7,6,.92),rgba(9,7,6,.68));backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.05)}
+.header-inner{display:flex;align-items:center;gap:26px;padding:13px 0}
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:40px;height:40px;display:grid;place-items:center;background:rgba(15,11,9,.92);border:1px solid var(--line-orange);border-radius:8px;transform:skewX(-8deg);box-shadow:0 0 22px rgba(255,106,19,.18);flex:none}
+.logo-mark svg{transform:skewX(8deg)}
+.logo-text{font-family:var(--font-display);font-weight:900;font-style:italic;font-size:23px;letter-spacing:-.01em;line-height:1;color:var(--white)}
+.logo-text span{color:var(--orange)}
+.nav{display:flex;align-items:center;gap:22px;margin-left:8px}
+.nav a{text-decoration:none;font-size:12.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#d4c9c1;transition:color .15s}
+.nav a:hover{color:var(--orange-hot)}
+.pill{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid rgba(255,255,255,.12);border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#e8ded6;background:rgba(255,255,255,.03);white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;display:block;width:100vw;height:100vh}
+.veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(4,3,2,.62) 100%)}
+main.wrap,.site-footer{position:relative;z-index:1}
+.nav-fav{display:inline-flex;align-items:center;gap:6px}
+.nav-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--orange);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:0;line-height:1}
+
+.hero{position:relative;margin-top:26px;padding:54px 54px 48px;border-radius:32px;overflow:hidden;border:1px solid rgba(255,122,26,.18);background:radial-gradient(640px 420px at 88% 20%,rgba(255,106,19,.28),transparent 64%),linear-gradient(100deg,rgba(9,7,6,.96) 0%,rgba(11,8,6,.86) 45%,rgba(20,12,8,.55) 100%);box-shadow:0 40px 110px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:linear-gradient(90deg,transparent 12%,#000 80%);mask-image:linear-gradient(90deg,transparent 12%,#000 80%)}
+.hero>*{position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ffb27a}
+.kicker::before{content:"";width:10px;height:10px;background:var(--orange);box-shadow:7px 7px 0 -2px rgba(255,106,19,.4)}
+h1{margin:18px 0 0;font-family:var(--font-display);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(38px,6vw,86px);line-height:.93;letter-spacing:-.015em;color:var(--white);text-shadow:0 8px 34px rgba(0,0,0,.55)}
+h1 .orange{color:var(--orange);text-shadow:0 0 44px rgba(255,106,19,.35)}
+.sub{margin:20px 0 0;max-width:640px;font-size:17px;line-height:1.55;color:#d8cdc5}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;margin:24px 0 0;padding:0;font-size:13.5px;color:#c2b6ad}
+.facts li{display:flex;align-items:center;gap:9px}
+.facts li::before{content:"";width:7px;height:7px;background:var(--orange);transform:rotate(45deg);flex:none}
+
+.section{margin-top:62px;scroll-margin-top:86px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 30px;flex-wrap:wrap;margin-bottom:20px}
+.sec-title{margin:0;font-family:var(--font-display);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(26px,3.6vw,44px);line-height:.98;letter-spacing:-.01em}
+.sec-note{margin:0;max-width:420px;font-size:14px;line-height:1.55;color:var(--muted)}
+.toolbar{display:grid;gap:12px;padding:16px;margin-bottom:16px;border-radius:18px;background:rgba(14,10,9,.78);border:1px solid var(--line)}
+.search{position:relative;display:block}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--orange)}
+.search input{width:100%;padding:14px 16px 14px 46px;font:500 15.5px var(--font-body);color:var(--white);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;outline:none;transition:border-color .15s,box-shadow .15s}
+.search input::placeholder{color:#8f847c}
+.search input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,106,19,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 15px;border:1px solid rgba(255,255,255,.1);border-radius:6px;background:rgba(255,255,255,.04);color:#d9cfc7;font-size:13px;font-weight:700;cursor:pointer;transform:skewX(-9deg);transition:color .15s,border-color .15s,background .15s}
+.chip>span{display:inline-block;transform:skewX(9deg)}
+.chip:hover{border-color:rgba(255,122,26,.55);color:#fff}
+.chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.count{margin:0 2px 14px;font-size:13px;color:#e2d8d0;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:18px;background:linear-gradient(180deg,rgba(23,17,14,.92),rgba(14,10,9,.92));border:1px solid rgba(255,255,255,.07);transition:border-color .18s,box-shadow .18s,transform .18s}
+.card:hover{border-color:rgba(255,122,26,.45);box-shadow:0 18px 44px rgba(0,0,0,.5);transform:translateY(-3px)}
+.head{display:flex;gap:13px;align-items:flex-start}
+.ico{flex:none;width:72px;height:72px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,122,26,.22),rgba(255,90,10,.05));border:1px solid rgba(255,122,26,.32)}
+.card h3{margin:1px 0 0;font-size:18px;font-weight:700;line-height:1.22;letter-spacing:-.01em;color:var(--white);overflow-wrap:anywhere}
+.card h3 em{font-style:normal;font-weight:600;font-size:12.5px;color:#ffb27a;margin-left:6px;white-space:normal;overflow-wrap:anywhere}
+.by{margin:5px 0 0;font-size:12.5px;color:var(--dim)}
+.by b{color:#ffcf9e;font-weight:700}
+.desc{margin:0;flex:1;font-size:14px;line-height:1.55;color:#cbbfb7}
+.req{margin:0;padding:9px 12px;border-radius:10px;background:rgba(255,106,19,.1);border:1px solid rgba(255,122,26,.24);font-size:12.5px;line-height:1.45;color:#ffcf9e}
+.req a{color:#ffb27a;font-weight:700}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:13px;border-top:1px solid rgba(255,255,255,.06)}
+.size{font-size:12.5px;font-weight:700;color:#bfb3aa;letter-spacing:.02em}
+.dl{display:inline-flex;align-items:center;padding:11px 18px;border-radius:4px;background:var(--orange);color:#170b04;text-decoration:none;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;transform:skewX(-10deg);transition:filter .15s,background .15s}
+.dl span{display:inline-block;transform:skewX(10deg)}
+.dl:hover{filter:brightness(1.1);background:var(--orange-hot)}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--dim)}
+.links a{color:#ffb27a;text-decoration:none;font-weight:600}
+.links a:hover{color:var(--white)}
+.empty{margin-top:6px;padding:36px 20px;text-align:center;border:1px dashed rgba(255,122,26,.35);border-radius:18px;background:rgba(14,10,9,.7);color:var(--muted);font-size:14.5px}
+.save-btn{position:absolute;top:14px;right:14px;z-index:2;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.04);color:#cbbfb7;cursor:pointer;transition:border-color .15s,background .15s,color .15s,transform .15s}
+.save-btn:hover{border-color:rgba(255,122,26,.6);color:var(--orange-hot);transform:translateY(-1px)}
+.save-btn.is-saved{background:rgba(255,106,19,.2);border-color:var(--orange);color:var(--orange)}
+.save-btn.is-saved svg path{fill:currentColor}
+.save-btn:active{transform:scale(.94)}
+.card .head{padding-right:42px}
+.chip-fav{border-color:rgba(255,122,26,.35)}
+.chip-fav>span{display:inline-flex;align-items:center;gap:6px}
+.chip-fav svg{width:12px;height:12px;flex:none}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{padding:24px 22px;border-radius:18px;background:rgba(15,11,9,.84);border:1px solid var(--line)}
+.step-num{font-family:var(--font-display);font-style:italic;font-weight:900;font-size:46px;line-height:1;color:var(--orange);margin-bottom:12px}
+.step h3{margin:0 0 8px;font-size:18px;font-weight:700}
+.step p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.step code{font-family:Consolas,"Courier New",monospace;font-size:.92em;padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.07);color:#ffcf9e}
+.note{display:flex;gap:16px;align-items:flex-start;margin-top:16px;padding:16px 20px;border-left:3px solid var(--orange);border-radius:0 14px 14px 0;background:rgba(255,106,19,.08)}
+.note p{margin:0;font-size:14px;line-height:1.55;color:#d4c8c0}
+.note a{color:#ffb27a;font-weight:700;text-decoration:none}
+.note a:hover{color:#fff}
+.site-footer{margin-top:70px;border-top:1px solid rgba(255,255,255,.07);background:rgba(7,5,4,.74)}
+.footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding:28px 0 34px;font-size:13px;line-height:1.55;color:var(--dim)}
+.footer-inner a{color:#ffb27a;text-decoration:none;font-weight:600}
+.footer-inner a:hover{color:#fff}
+.footer-meta{display:flex;flex-direction:column;gap:8px;align-items:flex-end;text-align:right}
+.ico{text-decoration:none;color:inherit;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
+.ico:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.detail{margin-top:26px}
+body.detail-open main.wrap > section:not(.detail){display:none}
+body.detail-open .site-footer{display:none}
+.detail-back{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;font-size:14px;font-weight:700;color:#ffb27a;text-decoration:none}
+.detail-back:hover{color:#fff}
+.detail-card{position:relative;max-width:860px;padding:32px;border-radius:26px;border:1px solid rgba(255,122,26,.22);background:radial-gradient(700px 380px at 90% 0,rgba(255,106,19,.16),transparent 65%),linear-gradient(180deg,rgba(23,17,14,.94),rgba(13,9,8,.94));box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.detail-head{display:flex;gap:18px;align-items:flex-start;padding-right:46px}
+.detail-ico{width:112px;height:112px;border-radius:22px}
+.detail-ico svg{width:96px;height:96px}
+.detail-title{margin:0;font-family:var(--font-display);font-weight:900;font-style:italic;font-size:clamp(26px,4vw,42px);line-height:1.03;letter-spacing:-.01em;color:var(--white);overflow-wrap:anywhere}
+.detail-title em{font-style:normal;font-family:var(--font-body);font-weight:700;font-size:15px;color:#ffb27a;margin-left:8px;white-space:normal;overflow-wrap:anywhere}
+.detail-head .by{margin-top:9px;font-size:13.5px}
+.detail-desc{margin:22px 0 0;font-size:16.5px;line-height:1.65;color:#d8cdc5;overflow-wrap:anywhere}
+.detail-req{margin-top:18px}
+.detail-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:22px}
+.detail-meta div{padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);min-width:0}
+.detail-meta span{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.detail-meta b{display:block;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--white);overflow-wrap:anywhere}
+.detail-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07)}
+.detail-actions .dl{font-size:13px;padding:13px 22px}
+.detail-link{font-size:13px;font-weight:700;color:#ffb27a;text-decoration:none}
+.detail-link:hover{color:#fff}
+@media (max-width:960px){.steps{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .wrap{padding:0 14px}
+  .nav{display:none}
+  .pill{display:none}
+  .hero{padding:34px 24px 30px;border-radius:24px;margin-top:14px}
+  .sub{font-size:15.5px}
+  .grid{grid-template-columns:1fr}
+  .section{margin-top:46px}
+  .footer-meta{align-items:flex-start;text-align:left}
+  .footer-inner{padding:24px 0 28px}
+  .detail-card{padding:22px 18px;border-radius:20px}
+  .detail-head{gap:14px;padding-right:38px}
+  .detail-ico{width:84px;height:84px;border-radius:16px}
+  .detail-ico svg{width:64px;height:64px}
+  .detail-desc{font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){.card,.chip,.dl,.ico{transition:none}}
+</style>
+</head>
+<body id="top">
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="ModHub Files — наверх">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" shape-rendering="crispEdges">
+          <path d="M12 2 22 7 12 12 2 7Z" fill="#7cc646"/><path d="M2 7 12 12 12 22 2 17Z" fill="#7a5335"/><path d="M22 7 12 12 12 22 22 17Z" fill="#5a3c26"/><path d="M2 7 12 12 12 14 2 9Z" fill="#5ea834"/><path d="M22 7 12 12 12 14 22 9Z" fill="#4a8a2a"/>
+        </svg>
+      </span>
+      <span class="logo-text">MODHUB<span>.files</span></span>
+    </a>
+    <nav class="nav" aria-label="Навигация">
+      <a href="#files">Файлы</a>
+      <a href="#files" id="navFav" class="nav-fav">Избранное <b class="nav-badge" id="navFavCount" hidden>0</b></a>
+      <a href="#how">Как установить</a>
+      <a href="#license">Лицензии</a>
+      <a href="https://gojda4077-stack.github.io/modhub/" target="_blank" rel="noopener">Каталог ModHub ↗</a>
+    </nav>
+    <span class="pill"><i></i>скачать напрямую</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="detail" id="detail" hidden></section>
+  <section class="hero" aria-labelledby="pageTitle">
+    <p class="kicker">Моды, шейдеры и паки · Minecraft 1.21.1</p>
+    <h1 id="pageTitle">СКАЧИВАЙ <span class="orange">НАПРЯМУЮ</span></h1>
+    <p class="sub">61 файл: моды, шейдеры и ресурс-паки с открытыми лицензиями — MIT, LGPL, BSD, GPL, AGPL, MPL, Apache, ISC, Unlicense и CC BY-NC-SA. Файлы лежат прямо на этом сайте: нажимаешь «Скачать» — загрузка начинается сразу, без переходов на другие ресурсы.</p>
+    <ul class="facts">
+      <li>61 файл</li>
+      <li>Контрольные суммы SHA-1 сверены</li>
+      <li>Только открытые лицензии</li>
+    </ul>
+  </section>
+
+  <section class="section" id="files" aria-labelledby="filesTitle">
+    <div class="sec-head">
+      <h2 class="sec-title" id="filesTitle">ФАЙЛЫ <span style="color:var(--orange)">МОДОВ</span></h2>
+      <p class="sec-note">Моды — для Fabric 1.21.1, шейдеры — для Iris или OptiFine, ресурс-паки — для 1.21.1. Нажмите «Скачать» — файл загрузится с этого сайта, а закладка в углу карточки добавит его в избранное.</p>
+    </div>
+    <div class="toolbar">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Поиск по названию, автору или описанию…" aria-label="Поиск по файлам модов">
+      </label>
+      <div class="chips" id="chips" role="group" aria-label="Фильтр по лицензии"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="list"></div>
+    <div class="empty" id="empty" hidden><span id="emptyText">Ничего не найдено. Попробуйте изменить запрос или сбросить фильтр.</span></div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="howTitle">
+    <div class="sec-head">
+      <h2 class="sec-title" id="howTitle">КАК <span style="color:var(--orange)">УСТАНОВИТЬ</span></h2>
+      <p class="sec-note">Моды ставятся в папку mods, шейдеры — в shaderpacks, ресурс-паки — в resourcepacks. Iris Shaders требует Sodium — ссылка есть в его карточке.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="step-num">01</div>
+        <h3>Установите Fabric Loader</h3>
+        <p>Скачайте установщик Fabric Loader с официального сайта fabricmc.net и выберите Minecraft <b>1.21.1</b>. Запустите игру один раз, чтобы появилась папка <code>.minecraft</code>.</p>
+      </article>
+      <article class="step">
+        <div class="step-num">02</div>
+        <h3>Скачайте нужные .jar</h3>
+        <p>Нажмите «Скачать .jar» в карточке мода — файл сохранится с этого сайта. Один мод — один файл, ничего распаковывать не нужно.</p>
+      </article>
+      <article class="step">
+        <div class="step-num">03</div>
+        <h3>Положите файлы в mods</h3>
+        <p>Откройте <code>%appdata%\.minecraft\mods</code> (Windows) или <code>~/Library/Application Support/minecraft/mods</code> (macOS), скопируйте туда все .jar и запускайте игру через профиль Fabric 1.21.1. Шейдеры (.zip) кладите в <code>shaderpacks</code>, ресурс-паки (.zip) — в <code>resourcepacks</code>, не распаковывая.</p>
+      </article>
+    </div>
+    <div class="note">
+      <p><b>Про шейдеры:</b> Iris Shaders работает вместе с Sodium — скачайте Sodium на официальной странице <a href="https://modrinth.com/mod/sodium" target="_blank" rel="noopener">modrinth.com/mod/sodium ↗</a>, а сами шейдер-паки кладите в папку <code>shaderpacks</code>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="license" aria-labelledby="licTitle">
+    <div class="sec-head">
+      <h2 class="sec-title" id="licTitle">ЛИЦЕНЗИИ И <span style="color:var(--orange)">АВТОРЫ</span></h2>
+      <p class="sec-note">Здесь только файлы, которые авторы разрешают распространять по открытым лицензиям. Указаны автор, версия и ссылка на исходный код.</p>
+    </div>
+    <div class="note">
+      <p>Полные тексты лицензий, атрибуция и ссылки на исходники — в файле <a href="LICENSES.md" target="_blank" rel="noopener">LICENSES.md</a>. Файлы скачаны с Modrinth без изменений, контрольные суммы SHA-1 сверены. Minecraft — товарный знак Mojang Studios; сайт не связан с Mojang.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>ModHub Files — файлы модов с открытыми лицензиями.<br>Репозиторий: <a href="https://github.com/gojda4077-stack/modhub-files" target="_blank" rel="noopener">github.com/gojda4077-stack/modhub-files ↗</a></div>
+    <div class="footer-meta">
+      <a href="https://gojda4077-stack.github.io/modhub/" target="_blank" rel="noopener">Каталог ModHub — 86 дополнений ↗</a>
+      <span>© 2026 ModHub Files</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+"use strict";
+var FILES = [
+  { n:"Iris Shaders", a:"coderbot", f:"iris-fabric-1.8.14-beta.1-mc1.21.1.jar", v:"1.8.14-beta.1", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:2791343,
+    d:"Загрузчик шейдеров: преображает освещение, воду и небо, совместим с большинством шейдер-паков для OptiFine.",
+    proj:"https://modrinth.com/mod/iris", src:"https://github.com/IrisShaders/Iris", req:"Требует Sodium — скачайте его на официальной странице Modrinth.", reqUrl:"https://modrinth.com/mod/sodium" },
+  { n:"Lithium", a:"jellysquid3", f:"lithium-fabric-0.15.4-mc1.21.1.jar", v:"0.15.4", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:797454,
+    d:"Оптимизирует серверную логику и тики мира, не меняя ванильные механики. Полезен и в одиночной игре.",
+    proj:"https://modrinth.com/mod/lithium", src:"https://github.com/caffeinemc/lithium-fabric" },
+  { n:"Mod Menu", a:"Prospector", f:"modmenu-11.0.5.jar", v:"11.0.5", lic:"MIT", licId:"MIT", s:975846,
+    d:"Показывает список установленных модов в меню игры и открывает их настройки в один клик.",
+    proj:"https://modrinth.com/mod/modmenu", src:"https://github.com/TerraformersMC/ModMenu" },
+  { n:"Mouse Tweaks", a:"YaLTeR", f:"MouseTweaks-fabric-mc1.21-2.26.jar", v:"2.26", lic:"BSD-3-Clause", licId:"BSD-3-Clause", s:75984,
+    d:"Удобное управление инвентарём мышью: перетаскивание предметов и заполнение слотов без лишних кликов.",
+    proj:"https://modrinth.com/mod/mouse-tweaks", src:"https://github.com/YaLTeR/MouseTweaks" },
+  { n:"AppleSkin", a:"squeek502", f:"appleskin-fabric-mc1.21-3.0.6.jar", v:"3.0.6", lic:"Unlicense", licId:"Unlicense", s:1082585,
+    d:"Показывает насыщение и сытость, а также сколько голода восстановит еда, если её съесть.",
+    proj:"https://modrinth.com/mod/appleskin", src:"https://github.com/squeek502/AppleSkin" },
+  { n:"Cull Leaves", a:"Motschen", f:"cullleaves-fabric-4.1.1-1.21.1.jar", v:"4.1.1", lic:"MIT", licId:"MIT", s:92108,
+    d:"Отсекает невидимые части листвы — в густых лесах растёт FPS без потери картинки.",
+    proj:"https://modrinth.com/mod/cull-leaves", src:"https://github.com/TeamMidnightDust/CullLeaves" },
+  { n:"Freecam", a:"hashalite", f:"freecam-fabric-1.3.0-mc1.21.jar", v:"1.3.0", lic:"MIT", licId:"MIT", s:1130079,
+    d:"Свободная камера: можно отлететь от персонажа, пролететь сквозь блоки и осмотреть мир со стороны.",
+    proj:"https://modrinth.com/mod/freecam", src:"https://github.com/MinecraftFreecam/Freecam" },
+  { n:"ModernFix", a:"embeddedt", f:"modernfix-fabric-5.25.1-mc1.21.1.jar", v:"5.25.1", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:471258,
+    d:"Ускоряет запуск игры, снижает потребление памяти и исправляет часть ошибок в больших сборках.",
+    proj:"https://modrinth.com/mod/modernfix", src:"https://github.com/embeddedt/ModernFix" },
+  { n:"Zoomify (Zoom)", a:"isxander", f:"zoomify-2.15.2-1.21.1.jar", v:"2.15.2", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:872937,
+    d:"Гибкий зум с настройкой клавиш, плавности и уровней приближения.",
+    proj:"https://modrinth.com/mod/zoomify", src:"https://github.com/isXander/Zoomify" },
+  { n:"Litematica", a:"masa", f:"litematica-fabric-1.21-0.19.61.jar", v:"0.19.61", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:1642590,
+    d:"Схемы построек: сохраняет строения и показывает «призрачные» блоки для точного повторения.",
+    proj:"https://modrinth.com/mod/litematica", src:"https://github.com/sakura-ryoko/litematica" },
+  { n:"FallingTree", a:"Rakambda", f:"FallingTree-1.21.1-1.21.1.11.jar", v:"1.21.1.11", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:496356,
+    d:"Рубит дерево целиком с одного бревна — можно включить анимированное падение.",
+    proj:"https://modrinth.com/mod/fallingtree", src:"https://github.com/RakambdaOrg/FallingTree" },
+  { n:"Carry On", a:"Tschipp", f:"carryon-fabric-1.21.1-2.2.8.jar", v:"2.2.8", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:374793,
+    d:"Позволяет поднимать и переносить сундуки, печки, спаунеры и мобов: Shift + правая кнопка мыши.",
+    proj:"https://modrinth.com/mod/carry-on", src:"https://github.com/Tschipp/CarryOn" },
+  { n:"Sound Physics Remastered", a:"henkelmax", f:"sound-physics-remastered-fabric-1.21.1-1.5.5.jar", v:"1.5.5", lic:"GPL-3.0", licId:"GPL-3.0-only", s:208729,
+    d:"Реалистичная физика звука: эхо, отражения и поглощение в зависимости от материала блоков вокруг. Версия beta.",
+    proj:"https://modrinth.com/mod/sound-physics-remastered", src:"https://github.com/henkelmax/sound-physics-remastered" },
+  { n:"Sodium Extra", a:"FlashyReese", f:"sodium-extra-fabric-0.9.7-mc1.21.1.jar", v:"0.9.7", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:492969,
+    d:"Расширяет настройки Sodium: анимации, частицы, туман, небо, погода и другие визуальные опции.",
+    proj:"https://modrinth.com/mod/sodium-extra", src:"https://github.com/FlashyReese/sodium-extra-fabric", req:"Требует Sodium — скачайте его на официальной странице Modrinth.", reqUrl:"https://modrinth.com/mod/sodium" },
+  { n:"Reese's Sodium Options", a:"FlashyReese", f:"reeses-sodium-options-fabric-2.2.9-mc1.21.1.jar", v:"2.2.9", lic:"MIT", licId:"MIT", s:265239,
+    d:"Более удобное меню настроек Sodium: вкладки, поиск и компактная группировка параметров.",
+    proj:"https://modrinth.com/mod/reeses-sodium-options", src:"https://github.com/FlashyReese/reeses-sodium-options", req:"Требует Sodium — скачайте его на официальной странице Modrinth.", reqUrl:"https://modrinth.com/mod/sodium" },
+  { n:"Continuity", a:"Pepper_Bell", f:"continuity-3.0.0-1.21.jar", v:"3.0.0", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:1014044,
+    d:"Соединённые и эмиссивные текстуры как в OptiFine, но без самого OptiFine. Плюс встроенные ресурс-паки.",
+    proj:"https://modrinth.com/mod/continuity", src:"https://github.com/PepperCode1/Continuity" },
+  { n:"[EMF] Entity Model Features", a:"Traben", f:"entity_model_features-3.3.17-1.21-fabric.jar", v:"3.3.17", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:676268,
+    d:"Пользовательские модели мобов в формате OptiFine CEM для Fabric, Forge, NeoForge и Quilt.",
+    proj:"https://modrinth.com/mod/entity-model-features", src:"https://github.com/Traben-0/Entity_Model_Features" },
+  { n:"[ETF] Entity Texture Features", a:"Traben", f:"entity_texture_features-7.2.11-1.21-fabric.jar", v:"7.2.11", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:830397,
+    d:"Мерцающие и случайные текстуры сущностей через ресурс-пакеты, совместимые с форматом OptiFine.",
+    proj:"https://modrinth.com/mod/entitytexturefeatures", src:"https://github.com/Traben-0/Entity_Texture_Features" },
+  { n:"Jade", a:"Snownee", f:"Jade-1.21.1-Fabric-15.10.6.jar", v:"15.10.6", lic:"CC BY-NC-SA 4.0", licId:"CC-BY-NC-SA-4.0", s:740746,
+    d:"Подсказка сверху экрана с информацией о блоке или существе, на которое вы смотрите.",
+    proj:"https://modrinth.com/mod/jade", src:"https://github.com/Snownee/Jade" },
+  { n:"Chat Heads", a:"dzwdz", f:"chat_heads-0.15.7-fabric-1.21.jar", v:"0.15.7", lic:"MPL-2.0", licId:"MPL-2.0", s:86944,
+    d:"Добавляет головы игроков рядом с сообщениями в чате, чтобы сразу понимать, кто пишет.",
+    proj:"https://modrinth.com/mod/chat-heads", src:"https://github.com/dzwdz/chat_heads" },
+  { n:"e4mc", a:"vgskye", f:"e4mc-fabric-6.2.3.jar", v:"6.2.3", lic:"MIT", licId:"MIT", s:663705,
+    d:"Открывает локальный мир для друзей по ссылке без настройки роутера и пробросов портов.",
+    proj:"https://modrinth.com/mod/e4mc", src:"https://github.com/vgskye/e4mc-minecraft-architectury" },
+  { n:"VeinMiner", a:"Miraculixx", f:"veinminer-fabric-2.14.1-1.21.1.jar", v:"2.14.1", lic:"AGPL-3.0", licId:"AGPL-3.0-only", s:1300728,
+    d:"Одна жила — один удар: соседние блоки руды разрушаются автоматически, экономя время на добыче.",
+    proj:"https://modrinth.com/mod/veinminer", src:"https://github.com/MiraculixxT/Veinminer" },
+  { n:"Accurate Block Placement Reborn", a:"Kaddicus", f:"AccurateBlockPlacement-Reborn-1.4.10-mc-1.20.5-1.21.1.jar", v:"1.4.10", lic:"MIT", licId:"MIT", s:48156,
+    d:"Точная установка блоков на ходу: блок встаёт в нужное место, даже если вы быстро двигаетесь.",
+    proj:"https://modrinth.com/mod/accurate-block-placement-reborn", src:"https://github.com/KadTheHunter/AccurateBlockPlacement-Reborn" },
+  { n:"PatPat [Mod & Plugin]", a:"LopyMine", f:"PatPat-1.3.1-1.21.1-fabric.jar", v:"1.3.1", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:1235516,
+    d:"Позволяет погладить почти любое живое существо — от кролика до дракона — через Shift + правая кнопка мыши.",
+    proj:"https://modrinth.com/mod/patpat", src:"https://github.com/LopyMine/PatPat" },
+  { n:"Mellow", a:"TheCMK", f:"mellow-3.5.1.zip", v:"3.5.1", lic:"MIT", licId:"MIT", s:1973313, g:"Шейдер · Iris / OptiFine",
+    d:"Мягкое, живописное освещение без лишней нагрузки: объёмные тени и тёплые тона делают мир уютнее. Шейдерпак для Iris или OptiFine (папка shaderpacks).",
+    proj:"https://modrinth.com/shader/mellow", src:"https://codeberg.org/TheCMK/mellow-shader" },
+  { n:"MakeUp - Ultra Fast", a:"KDXavier", f:"makeup-ultra-fast-9.6b.zip", v:"9.6b", lic:"LGPL-3.0+", licId:"LGPL-3.0-or-later", s:406863, g:"Шейдер · Iris / OptiFine",
+    d:"Быстрый шейдер для слабых ПК: чёткая картинка, тени, отражения в воде, объёмные облака и настраиваемая цветовая палитра. Папка shaderpacks.",
+    proj:"https://modrinth.com/shader/makeup-ultra-fast-shaders", src:"https://github.com/javiergcim/MakeUpUltraFast" },
+  { n:"New Glowing Ores", a:"GridExpert", f:"new-glowing-ores-2.0-1.21-border.zip", v:"2.0 Border", lic:"CC BY-NC-SA 4.0", licId:"CC-BY-NC-SA-4.0", s:344937, g:"Ресурс-пак · 1.21.1",
+    d:"Заставляет все виды руд мягко светиться в темноте, а версия с границами добавляет контуры вокруг рудных блоков. Папка resourcepacks.",
+    proj:"https://modrinth.com/resourcepack/new-glowing-ores", src:"" },
+  { n:"Motschen's Better Leaves", a:"Motschen", f:"better-leaves-9.6.zip", v:"9.6", lic:"MIT", licId:"MIT", s:1977146, g:"Ресурс-пак · 1.21.1",
+    d:"Делает листву объёмнее и гуще, добавляя дополнительные слои к блокам листвы. Пак оптимизирован под высокий FPS.",
+    proj:"https://modrinth.com/resourcepack/better-leaves", src:"https://github.com/TeamMidnightDust/BetterLeavesLite" },
+  { n:"Marlowww+", a:"KhayHank", f:"marlowww-plus-1.21.11.zip", v:"1.21.11", lic:"GPL-3.0+", licId:"GPL-3.0-or-later", s:1903620, g:"Ресурс-пак · 1.21.1",
+    d:"Детализированный PvP-пак 32x: чёткие элитры, броня и снаряжение, обновлённые иконки инвентаря, шрифты и элементы интерфейса.",
+    proj:"https://modrinth.com/resourcepack/marlowww-plus", src:"" },
+  { n:"Fast Better Grass", a:"robotkoer", f:"fast-better-grass-26.2.zip", v:"26.2", lic:"MIT", licId:"MIT", s:10928, g:"Ресурс-пак · 1.21.1",
+    d:"Аналог опции Better Grass из OptiFine, реализованный ресурс-паком: трава выглядит естественнее, моды не нужны.",
+    proj:"https://modrinth.com/resourcepack/fast-better-grass", src:"https://github.com/Fabulously-Optimized/fabulously-optimized/tree/main/Resource%20Packs/Fast%20Better%20Grass" },
+  { n:"Default Dark Mode", a:"nebulr", f:"default-dark-mode-2026.12.0-1.21.2.zip", v:"2026.12.0", lic:"CC BY-NC-SA 4.0", licId:"CC-BY-NC-SA-4.0", s:750305, g:"Ресурс-пак · 1.21.1",
+    d:"Перекрашивает меню, инвентарь и другие окна в тёмные тона, сохраняя оригинальные текстуры игры.",
+    proj:"https://modrinth.com/resourcepack/default-dark-mode", src:"https://github.com/nebuIr/Default-Dark-Mode" },
+  { n:"Fabric API", a:"modmuss50", f:"fabric-api-0.116.19+1.21.1.jar", v:"0.116.19+1.21.1", lic:"Apache-2.0", licId:"Apache-2.0", s:2453994,
+    d:"Базовый API для модов на Fabric: события, сеть, рендер, предметы и утилиты. Ставьте его первым — без Fabric API большинство модов ниже не запустится.",
+    proj:"https://modrinth.com/mod/fabric-api", src:"https://github.com/FabricMC/fabric-api" },
+  { n:"FerriteCore", a:"malte0811", f:"ferritecore-7.0.3-fabric.jar", v:"7.0.3-fabric", lic:"MIT", licId:"MIT", s:123450,
+    d:"Снижает потребление оперативной памяти за счёт оптимизации хранения данных игры — заметно помогает большим сборкам.",
+    proj:"https://modrinth.com/mod/ferrite-core", src:"https://github.com/malte0811/FerriteCore" },
+  { n:"ImmediatelyFast", a:"RaphiMC", f:"ImmediatelyFast-Fabric-1.6.15+1.21.1.jar", v:"1.6.15", lic:"LGPL-3.0+", licId:"LGPL-3.0-or-later", s:342235,
+    d:"Ускоряет немедленный рендер: интерфейсы, текст, сущности и буферы. Заметно поднимает FPS в меню и при большом количестве мобов.",
+    proj:"https://modrinth.com/mod/immediatelyfast", src:"https://github.com/RaphiMC/ImmediatelyFast" },
+  { n:"Cloth Config API", a:"shedaniel", f:"cloth-config-15.0.166-fabric.jar", v:"15.0.166+fabric", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:1157952,
+    d:"Библиотека настроек для модов: единый интерфейс конфигурации. Нужна BetterF3, Visuality, Falling Leaves, More Culling и другим модам.",
+    proj:"https://modrinth.com/mod/cloth-config", src:"https://github.com/shedaniel/ClothConfig/" },
+  { n:"Architectury API", a:"MaxNeedsSnacks", f:"architectury-13.0.12-fabric.jar", v:"13.0.12+fabric", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:600949,
+    d:"API-прослойка для мультизагрузочных модов (Fabric / Forge / NeoForge). Требуется модам, которые её используют.",
+    proj:"https://modrinth.com/mod/architectury-api", src:"https://github.com/architectury/architectury", req:"Требует Fabric API — он есть на этом сайте." },
+  { n:"More Culling", a:"FX", f:"moreculling-fabric-1.21.1-1.0.11.jar", v:"1.0.11", lic:"GPL-3.0", licId:"GPL-3.0-only", s:333742,
+    d:"Улучшает отсечение невидимых объектов: скрывает лишние грани блоков и сущности за пределами экрана, повышая FPS.",
+    proj:"https://modrinth.com/mod/moreculling", src:"https://github.com/fxmorin/moreculling", req:"Требует Cloth Config API — он есть на этом сайте." },
+  { n:"Dynamic FPS", a:"juliand665", f:"dynamic-fps-3.11.4+minecraft-1.21.0-fabric.jar", v:"3.11.4", lic:"MIT", licId:"MIT", s:217532,
+    d:"Снижает потребление ресурсов, когда окно Minecraft свёрнуто, игра работает в фоне или вы отошли от компьютера.",
+    proj:"https://modrinth.com/mod/dynamic-fps", src:"https://go.lostluma.net/dynamic-fps-source", req:"Требует Fabric API — он есть на этом сайте." },
+  { n:"Krypton", a:"astei", f:"krypton-0.2.8.jar", v:"0.2.8", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:161045,
+    d:"Оптимизирует сетевой стек Minecraft: ускоряет вход на сервер, снижает задержки и нагрузку на сеть.",
+    proj:"https://modrinth.com/mod/krypton", src:"https://github.com/astei/krypton" },
+  { n:"Language Reload", a:"Jerozgen", f:"language-reload-1.7.6+1.21.1.jar", v:"1.7.6+1.21.1", lic:"MIT", licId:"MIT", s:75091,
+    d:"Ускоряет переключение и загрузку языков, а также добавляет цепочку запасных переводов для недостающих строк.",
+    proj:"https://modrinth.com/mod/language-reload", src:"https://github.com/Jerozgen/LanguageReload", req:"Требует Fabric API — он есть на этом сайте." },
+  { n:"Clumps", a:"jaredlll08", f:"Clumps-fabric-1.21.1-19.0.0.1.jar", v:"19.0.0.1", lic:"MIT", licId:"MIT", s:20723,
+    d:"Объединяет сферы опыта в одну большую — меньше сущностей и лагов при большом количестве опыта.",
+    proj:"https://modrinth.com/mod/clumps", src:"https://github.com/jaredlll08/Clumps", req:"Требует Fabric API — он есть на этом сайте." },
+  { n:"Searchables", a:"jaredlll08", f:"Searchables-fabric-1.21.1-1.0.2.jar", v:"1.0.2", lic:"MIT", licId:"MIT", s:79531,
+    d:"Библиотека поиска и фильтрации элементов по компонентам. Нужна для работы Controlling.",
+    proj:"https://modrinth.com/mod/searchables", src:"https://github.com/jaredlll08/searchables", req:"Требует Fabric API — он есть на этом сайте." },
+  { n:"Controlling", a:"jaredlll08", f:"Controlling-fabric-1.21.1-19.0.7.jar", v:"19.0.7", lic:"MIT", licId:"MIT", s:83680,
+    d:"Добавляет поиск и сортировку в меню назначения клавиш — быстро находите нужный бинд в огромных сборках.",
+    proj:"https://modrinth.com/mod/controlling", src:"https://github.com/jaredlll08/Controlling", req:"Требует Fabric API и Searchables — оба есть на этом сайте." },
+  { n:"Shulker Box Tooltip", a:"MisterPeModder", f:"shulkerboxtooltip-fabric-5.1.9+1.21.1.jar", v:"5.1.9+1.21.1-fabric", lic:"MIT", licId:"MIT", s:379091,
+    d:"Показывает содержимое шулкер-боксов и других контейнеров в подсказке прямо в инвентаре.",
+    proj:"https://modrinth.com/mod/shulkerboxtooltip", src:"https://github.com/MisterPeModder/ShulkerBoxTooltip", req:"Требует Fabric API — он есть на этом сайте." },
+  { n:"Debugify", a:"isxander", f:"Debugify-1.21.1+1.1.jar", v:"1.21.1+1.1", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:289699,
+    d:"Исправляет десятки багов, найденных на баг-трекере Minecraft, не меняя геймплей и не ломая ваниль.",
+    proj:"https://modrinth.com/mod/debugify", src:"https://github.com/isXander/Debugify/", req:"Требует Fabric API и YetAnotherConfigLib (YACL) — оба есть на этом сайте." },
+  { n:"BetterF3", a:"TreyRuffy", f:"BetterF3-11.0.3-Fabric-1.21.1.jar", v:"11.0.3", lic:"MIT", licId:"MIT", s:1810710,
+    d:"Заменяет экран отладки F3 на читаемый настраиваемый HUD: цвета, модули и понятные подписи.",
+    proj:"https://modrinth.com/mod/betterf3", src:"https://github.com/TreyRuffy/BetterF3", req:"Требует Cloth Config API — он есть на этом сайте." },
+  { n:"Model Gap Fix", a:"MehVahdJukaar", f:"modelfix-1.21-1.6-fabric.jar", v:"1.21-1.6", lic:"GPL-3.0", licId:"GPL-3.0-only", s:62761,
+    d:"Убирает просветы между моделями блоков и предметов, которые появляются из-за особенностей рендера.",
+    proj:"https://modrinth.com/mod/modelfix", src:"https://github.com/MehVahdJukaar/modefix-multi", req:"Требует Fabric API — он есть на этом сайте." },
+  { n:"Visuality", a:"PinkGoosik", f:"visuality-0.7.7+1.21.jar", v:"0.7.7+1.21", lic:"MIT", licId:"MIT", s:79452,
+    d:"Добавляет маленькие визуальные улучшения: больше частиц, блики, вспышки и другие приятные детали.",
+    proj:"https://modrinth.com/mod/visuality", src:"https://github.com/PinkGoosik/visuality", req:"Требует Fabric API и Cloth Config API — оба есть на этом сайте." },
+  { n:"Cubes Without Borders", a:"Kira-NT", f:"cwb-5.0.1+1.21.0.fabric.jar", v:"5.0.1+1.21.0.fabric", lic:"MIT", licId:"MIT", s:88303,
+    d:"Позволяет играть в Minecraft в полноэкранном окне без рамки — удобно на нескольких мониторах.",
+    proj:"https://modrinth.com/mod/cubes-without-borders", src:"https://github.com/Kira-NT/cubes-without-borders" },
+  { n:"Falling Leaves", a:"Fourmisain", f:"fallingleaves-1.17.1+1.21.1.jar", v:"1.17.1+1.21.1", lic:"MIT", licId:"MIT", s:170056,
+    d:"Добавляет частицы опадающих листьев с деревьев — чисто визуальный эффект, совместимый с шейдерами.",
+    proj:"https://modrinth.com/mod/fallingleaves", src:"https://github.com/Fourmisain/fallingleaves", req:"Требует Fabric API и Cloth Config API — оба есть на этом сайте." },
+  { n:"Polymorph", a:"TheIllusiveC4", f:"polymorph-fabric-1.1.0+1.21.1.jar", v:"1.1.0+1.21.1", lic:"LGPL-3.0+", licId:"LGPL-3.0-or-later", s:320928,
+    d:"Помогает выбрать рецепт, если у предмета несколько вариантов крафта: кнопка выбора появляется прямо в верстаке.",
+    proj:"https://modrinth.com/mod/polymorph", src:"https://github.com/illusivesoulworks/polymorph", req:"Требует Fabric API — он есть на этом сайте." },
+  { n:"Better Mount HUD", a:"Lortseam", f:"bettermounthud-1.2.4.jar", v:"1.2.4", lic:"GPL-3.0", licId:"GPL-3.0-only", s:21013,
+    d:"Улучшает HUD при езде на лошади, свинье и других животных: добавляет здоровье и полезную информацию.",
+    proj:"https://modrinth.com/mod/better-mount-hud", src:"https://github.com/Lortseam/better-mount-hud" },
+  { n:"Enhanced Block Entities", a:"FoundationGames", f:"enhancedblockentities-0.10.2+1.21.jar", v:"0.10.2+1.21", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:201157,
+    d:"Ускоряет рендер блоков-сущностей (сундуки, таблички, кровати) почти без потери визуала и улучшает их внешний вид.",
+    proj:"https://modrinth.com/mod/ebe", src:"https://github.com/FoundationGames/EnhancedBlockEntities", req:"Требует Fabric API — он есть на этом сайте." },
+  { n:"FastQuit", a:"contaria", f:"fastquit-3.0.0+1.20.6.jar", v:"3.0.0+1.20.6", lic:"MIT", licId:"MIT", s:58822,
+    d:"Позволяет вернуться в главное меню раньше, пока мир сохраняется в фоне — больше не нужно ждать сохранения.",
+    proj:"https://modrinth.com/mod/fastquit", src:"https://github.com/contariaa/FastQuit", req:"Требует Fabric API и Cloth Config API — оба есть на этом сайте." },
+  { n:"Athena", a:"ThatGravyBoat, CodexAdrian", f:"athena-fabric-1.21.1-4.0.6.jar", v:"4.0.6", lic:"MIT", licId:"MIT", s:88425,
+    d:"Соединённые текстуры (CTM) для блоков: камни, доски и другие блоки стыкуются без швов.",
+    proj:"https://modrinth.com/mod/athena-ctm", src:"https://github.com/terrarium-earth/Athena", req:"Требует Fabric API — он есть на этом сайте." },
+  { n:"Chat Animation [Smooth Chat]", a:"Ezzenix", f:"chatanimation-fabric-1.3.6+mc1.21.jar", v:"1.3.6+fabric-1.21", lic:"MIT", licId:"MIT", s:424499,
+    d:"Делает сообщения чата плавно появляющимися и исчезающими — приятная анимация вместо резкой смены строк.",
+    proj:"https://modrinth.com/mod/chatanimation", src:"https://github.com/Ezzenix/ChatAnimation" },
+  { n:"Your Options Shall Be Respected (YOSBR)", a:"shedaniel", f:"yosbr-0.1.2.jar", v:"0.1.2", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:17373,
+    d:"Сохраняет ваши настройки и не даёт обновлениям сборки их сбрасывать — опции остаются вашими.",
+    proj:"https://modrinth.com/mod/yosbr", src:"https://github.com/shedaniel/your-options-shall-be-respected" },
+  { n:"Particle Rain", a:"PigCart", f:"particlerain-4.0.5+1.21.1-fabric.jar", v:"4.0.5", lic:"MIT", licId:"MIT", s:630809,
+    d:"Заменяет дождь и снег на красивые частицы: капли, брызги и снежинки выглядят живее.",
+    proj:"https://modrinth.com/mod/particle-rain", src:"https://github.com/PigCart/particle-rain", req:"Требует Fabric API — он есть на этом сайте." },
+  { n:"BadOptimizations", a:"thosea", f:"BadOptimizations-3.0.1-1.20.6-1.21.8.jar", v:"3.0.1", lic:"ISC", licId:"ISC", s:122050,
+    d:"Набор оптимизаций вне рендера: кэширование освещения, текстур и другие ускорения загрузки и работы игры.",
+    proj:"https://modrinth.com/mod/badoptimizations", src:"https://github.com/imthosea/BadOptimizations/" },
+  { n:"EMI", a:"Emi", f:"emi-1.1.24+1.21.1+fabric.jar", v:"1.1.24+1.21.1+fabric", lic:"MIT", licId:"MIT", s:1098223,
+    d:"Просмотрщик предметов и рецептов: ищите предметы, смотрите крафты и рецепты прямо в инвентаре — аналог JEI и REI.",
+    proj:"https://modrinth.com/mod/emi", src:"https://github.com/emilyploszaj/emi/" },
+  { n:"YetAnotherConfigLib (YACL)", a:"isxander", f:"yet_another_config_lib_v3-3.8.2+1.21.1-fabric.jar", v:"3.8.2+1.21.1-fabric", lic:"LGPL-3.0+", licId:"LGPL-3.0-or-later", s:1131265,
+    d:"Современная библиотека настроек для Fabric-модов. Нужна, например, для Debugify и других модов на YACL.",
+    proj:"https://modrinth.com/mod/yacl", src:"https://github.com/isXander/YetAnotherConfigLib" }
+];
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]; }); }
+function plural(n, one, few, many){ var a = n % 10, b = n % 100; if (a === 1 && b !== 11) return one; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few; return many; }
+/* ---------- пиксельные иконки 16×16 для карточек ---------- */
+var ICON_HEX = {
+  k:"#14111c", D:"#2b2a37", d:"#454456", G:"#6f6e80", g:"#9a99a8", N:"#c9c9d4", W:"#ffffff", w:"#f2ede7",
+  r:"#ef4444", R:"#9f1d1d", a:"#fca5a5", o:"#ff8a2a", O:"#c2410c", y:"#ffd23f", Y:"#e08a00",
+  l:"#84cc16", L:"#4d7c0f", e:"#2d5016", z:"#bef264", c:"#67e8f9", C:"#0891b2",
+  j:"#93c5fd", i:"#dbeafe", b:"#3b82f6", B:"#1d4ed8", n:"#172554", p:"#d8b4fe", P:"#a855f7", v:"#6b21a8",
+  m:"#f472b6", M:"#db2777", f:"#fbcfe8", h:"#34d399", H:"#6ee7b7", E:"#0f766e",
+  t:"#d6a46a", T:"#a16207", u:"#6b3f1d", s:"#fcd9b6", S:"#e8a878"
+};
+function P(a, x, y, c){ x = Math.round(x); y = Math.round(y); if (x >= 0 && x < 16 && y >= 0 && y < 16) a[y][x] = c; }
+function R(a, x, y, w, h, c){ for (var j = 0; j < h; j++) for (var i = 0; i < w; i++) P(a, x + i, y + j, c); }
+function RR(a, x, y, w, h, c){ R(a, x + 1, y, w - 2, h, c); R(a, x, y + 1, w, h - 2, c); }
+function E(a, cx, cy, rx, ry, c){ for (var y = 0; y < 16; y++) for (var x = 0; x < 16; x++){ var dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry; if (dx * dx + dy * dy <= 1) a[y][x] = c; } }
+function L(a, x0, y0, x1, y1, c){
+  x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+  var dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1, dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1, err = dx + dy;
+  for (;;){ P(a, x0, y0, c); if (x0 === x1 && y0 === y1) break; var e2 = 2 * err; if (e2 >= dy){ err += dy; x0 += sx; } if (e2 <= dx){ err += dx; y0 += sy; } }
+}
+function TH(a, x0, y0, x1, y1, w, c){
+  var d = Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0)), n = Math.ceil(d * 2), r = w / 2;
+  for (var i = 0; i <= n; i++){
+    var t = i / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+    for (var dy = -r; dy <= r; dy += 0.5) for (var dx = -r; dx <= r; dx += 0.5) if (dx * dx + dy * dy <= r * r) P(a, x + dx, y + dy, c);
+  }
+}
+function T(a, pts, c){
+  var n = pts.length, y, x, i, j;
+  for (y = 0; y < 16; y++) for (x = 0; x < 16; x++){
+    var px = x + 0.5, py = y + 0.5, ins = false;
+    for (i = 0, j = n - 1; i < n; j = i++){
+      var xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+      if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi)) ins = !ins;
+    }
+    if (ins) a[y][x] = c;
+  }
+}
+function ARC(a, cx, cy, r0, r1, d0, d1, c){ for (var r = r0; r <= r1; r += 0.4) for (var d = d0; d <= d1; d += 1){ var t = d * Math.PI / 180; P(a, cx + r * Math.cos(t) - 0.5, cy + r * Math.sin(t) - 0.5, c); } }
+function ELL(a, cx, cy, rx, ry, c){ for (var d = 0; d <= 360; d += 2){ var t = d * Math.PI / 180; P(a, cx + rx * Math.cos(t) - 0.5, cy + ry * Math.sin(t) - 0.5, c); } }
+function OUT(a){
+  var b = [], y, x;
+  for (y = 0; y < 16; y++) b.push(a[y].slice());
+  for (y = 0; y < 16; y++) for (x = 0; x < 16; x++){
+    if (a[y][x] !== ".") continue;
+    if ((x > 0 && a[y][x - 1] !== ".") || (x < 15 && a[y][x + 1] !== ".") || (y > 0 && a[y - 1][x] !== ".") || (y < 15 && a[y + 1][x] !== ".")) b[y][x] = "k";
+  }
+  for (y = 0; y < 16; y++) a[y] = b[y];
+}
+
+var ICON_DRAW = {
+"Iris Shaders": function(a){
+  E(a, 8, 8, 7.3, 5.3, "k"); E(a, 8, 8, 6.4, 4.4, "w");
+  E(a, 8, 8, 3.7, 3.7, "c"); E(a, 8, 8, 2.8, 2.8, "C"); E(a, 8, 8, 1.9, 1.9, "b"); E(a, 8, 8, 1.1, 1.1, "k");
+  P(a, 6, 6, "W"); P(a, 7, 6, "W"); P(a, 6, 7, "W"); P(a, 5, 8, "W");
+},
+"Lithium": function(a){
+  T(a, [[10,1],[3,9],[7,9],[5,14],[14,6],[9,6]], "y");
+  P(a, 8, 3, "W"); P(a, 7, 4, "W"); P(a, 6, 5, "W"); P(a, 5, 6, "W"); P(a, 4, 8, "W");
+  P(a, 8, 9, "Y"); P(a, 7, 10, "Y"); P(a, 6, 11, "Y"); P(a, 11, 7, "Y"); P(a, 12, 6, "Y"); P(a, 10, 8, "Y");
+  OUT(a);
+},
+"Mod Menu": function(a){
+  RR(a, 1, 1, 14, 14, "k"); RR(a, 2, 2, 12, 12, "D");
+  R(a, 4, 4, 2, 2, "o"); R(a, 7, 4, 5, 2, "g");
+  R(a, 4, 7, 2, 2, "c"); R(a, 7, 7, 5, 2, "g");
+  R(a, 4, 10, 2, 2, "l"); R(a, 7, 10, 5, 2, "g");
+  P(a, 4, 4, "y"); P(a, 4, 7, "j"); P(a, 4, 10, "z");
+},
+"Mouse Tweaks": function(a){
+  RR(a, 4, 1, 8, 14, "k"); RR(a, 5, 2, 6, 12, "g");
+  RR(a, 5, 8, 6, 6, "G");
+  R(a, 5, 2, 2, 4, "N"); R(a, 9, 2, 2, 4, "N");
+  R(a, 7, 2, 2, 5, "d");
+  R(a, 7, 2, 2, 4, "y"); R(a, 7, 2, 2, 1, "Y");
+  R(a, 5, 6, 6, 1, "k");
+  P(a, 5, 2, "W"); P(a, 5, 3, "W"); P(a, 9, 2, "W"); P(a, 9, 3, "W");
+  P(a, 5, 8, "g"); P(a, 5, 9, "g");
+},
+"AppleSkin": function(a){
+  R(a, 7, 1, 2, 4, "k"); R(a, 7, 2, 1, 3, "u");
+  E(a, 11, 3, 2.7, 1.9, "k"); E(a, 11, 3, 1.8, 1.0, "l"); P(a, 10, 2, "z"); P(a, 11, 2, "z"); P(a, 12, 2, "z"); P(a, 12, 3, "L");
+  E(a, 8, 9, 5.5, 5.5, "k"); E(a, 8, 9, 4.6, 4.6, "r");
+  P(a, 7, 4, "R"); P(a, 8, 4, "R");
+  P(a, 5, 6, "W"); P(a, 4, 7, "W"); P(a, 5, 7, "a"); P(a, 4, 8, "a");
+  P(a, 11, 11, "R"); P(a, 12, 10, "R"); P(a, 11, 12, "R"); P(a, 10, 12, "R"); P(a, 12, 11, "R");
+},
+"Cull Leaves": function(a){
+  T(a, [[8,1],[11,3],[13,7],[12,11],[9,14],[8,15],[7,14],[4,11],[3,7],[5,3]], "l");
+  OUT(a);
+  R(a, 7, 3, 1, 10, "L");
+  L(a, 7, 5, 5, 4, "L"); L(a, 8, 6, 10, 5, "L"); L(a, 7, 8, 4, 7, "L"); L(a, 8, 9, 11, 8, "L"); L(a, 7, 11, 5, 10, "L"); L(a, 8, 12, 10, 11, "L");
+  P(a, 5, 4, "z"); P(a, 6, 3, "z"); P(a, 4, 5, "z"); P(a, 4, 6, "z"); P(a, 10, 4, "z"); P(a, 11, 5, "z");
+  P(a, 8, 14, "L"); P(a, 8, 15, "u");
+},
+"Freecam": function(a){
+  RR(a, 5, 2, 6, 3, "k"); RR(a, 6, 3, 4, 2, "d");
+  RR(a, 1, 5, 14, 8, "k"); RR(a, 2, 6, 12, 6, "d");
+  R(a, 3, 6, 2, 2, "o"); P(a, 3, 6, "y");
+  E(a, 8, 8.5, 3.3, 3.3, "k"); E(a, 8, 8.5, 2.5, 2.5, "c"); E(a, 8, 8.5, 1.6, 1.6, "C"); E(a, 8, 8.5, 0.8, 0.8, "k");
+  P(a, 6, 7, "W"); P(a, 7, 7, "W"); P(a, 6, 8, "W");
+},
+"ModernFix": function(a){
+  R(a, 6, 0, 4, 4, "k"); R(a, 6, 12, 4, 4, "k"); R(a, 0, 6, 4, 4, "k"); R(a, 12, 6, 4, 4, "k");
+  E(a, 8, 8, 5.5, 5.5, "k");
+  R(a, 7, 1, 2, 2, "G"); R(a, 7, 13, 2, 2, "G"); R(a, 1, 7, 2, 2, "G"); R(a, 13, 7, 2, 2, "G");
+  E(a, 8, 8, 4.5, 4.5, "G");
+  E(a, 8, 8, 2.5, 2.5, "k"); E(a, 8, 8, 1.7, 1.7, "D");
+  P(a, 5, 5, "N"); P(a, 6, 4, "N"); P(a, 4, 6, "N"); P(a, 5, 4, "g"); P(a, 4, 5, "g");
+  P(a, 10, 11, "d"); P(a, 11, 10, "d"); P(a, 10, 10, "d");
+},
+"Zoomify (Zoom)": function(a){
+  E(a, 6.5, 6.5, 5.6, 5.6, "k");
+  E(a, 6.5, 6.5, 4.7, 4.7, "o");
+  E(a, 6.5, 6.5, 3.7, 3.7, "k");
+  E(a, 6.5, 6.5, 2.9, 2.9, "c");
+  E(a, 6.5, 6.5, 2.1, 2.1, "j");
+  P(a, 5, 5, "W"); P(a, 4, 5, "W"); P(a, 5, 4, "W"); P(a, 4, 4, "i"); P(a, 9, 8, "i");
+  for (var d = 0; d <= 2; d++) L(a, 9 + d, 10, 13 + d, 14, "k");
+  for (var e = 0; e <= 1; e++) L(a, 10 + e, 11, 12 + e, 13, "o");
+},
+"Litematica": function(a){
+  T(a, [[8,1],[14,4.8],[8,8.6],[2,4.8]], "j");
+  T(a, [[2,5.4],[8,9.2],[8,14],[2,10.2]], "b");
+  T(a, [[8,9.2],[14,5.4],[14,10.2],[8,14]], "B");
+  L(a, 2, 5, 8, 9, "k"); L(a, 8, 9, 14, 5, "k"); L(a, 8, 9, 8, 14, "k");
+  P(a, 5, 4, "W"); P(a, 8, 3, "W"); P(a, 11, 4, "W");
+  P(a, 4, 8, "j"); P(a, 4, 10, "j"); P(a, 11, 8, "c"); P(a, 11, 10, "c");
+  OUT(a);
+},
+"FallingTree": function(a){
+  E(a, 8, 5, 5.5, 4.6, "k"); E(a, 8, 5, 4.6, 3.7, "L");
+  E(a, 8, 4.2, 4.0, 3.0, "l");
+  E(a, 6, 3.5, 1.9, 1.5, "z"); E(a, 10.5, 4.5, 1.5, 1.2, "l"); E(a, 8.5, 6.2, 1.6, 1.1, "z");
+  R(a, 6, 9, 4, 6, "k"); R(a, 7, 9, 2, 5, "T"); R(a, 7, 9, 1, 5, "t");
+  R(a, 5, 14, 6, 1, "k"); R(a, 6, 14, 4, 1, "T");
+},
+"Carry On": function(a){
+  RR(a, 2, 4, 12, 10, "k"); RR(a, 3, 5, 10, 8, "T");
+  R(a, 4, 5, 8, 1, "t");
+  R(a, 3, 8, 10, 1, "k");
+  R(a, 4, 9, 8, 1, "u");
+  R(a, 4, 12, 8, 1, "u");
+  R(a, 6, 7, 4, 4, "k"); R(a, 7, 8, 2, 2, "y"); P(a, 7, 8, "W"); P(a, 8, 9, "Y");
+},
+"Sound Physics Remastered": function(a){
+  RR(a, 1, 3, 6, 10, "k"); RR(a, 2, 4, 4, 8, "d");
+  E(a, 4, 8, 2.2, 2.2, "k"); E(a, 4, 8, 1.4, 1.4, "G"); E(a, 4, 8, 0.6, 0.6, "k");
+  P(a, 2, 4, "o");
+  ARC(a, 9.5, 8, 2.2, 2.7, -48, 48, "j");
+  ARC(a, 9.5, 8, 4.2, 4.7, -48, 48, "c");
+  ARC(a, 9.5, 8, 6.0, 6.5, -45, 45, "b");
+},
+"Sodium Extra": function(a){
+  E(a, 8, 10, 7.2, 7.2, "k");
+  E(a, 8, 10, 6.3, 6.3, "D");
+  for (var y = 11; y < 16; y++) for (var x = 0; x < 16; x++) a[y][x] = ".";
+  ARC(a, 8, 10, 4.4, 5.3, 188, 238, "l");
+  ARC(a, 8, 10, 4.4, 5.3, 242, 292, "y");
+  ARC(a, 8, 10, 4.4, 5.3, 296, 346, "r");
+  L(a, 8, 10, 11, 5, "W"); L(a, 9, 10, 11, 6, "o");
+  E(a, 8, 10, 1.8, 1.8, "k"); E(a, 8, 10, 1.0, 1.0, "o"); P(a, 8, 10, "y");
+  R(a, 4, 11, 8, 1, "k"); R(a, 5, 12, 6, 1, "k");
+},
+"Reese's Sodium Options": function(a){
+  function sw(y, kx, col){
+    RR(a, 1, y, 14, 4, "k"); R(a, 2, y + 1, 12, 2, "d");
+    if (kx > 2) R(a, 2, y + 1, kx - 2, 2, col);
+    RR(a, kx, y, 4, 4, "k"); R(a, kx + 1, y + 1, 2, 2, "W"); P(a, kx + 2, y + 2, "N");
+  }
+  sw(1, 9, "o"); sw(6, 3, "c"); sw(11, 7, "l");
+},
+"Continuity": function(a){
+  RR(a, 1, 1, 14, 14, "k");
+  RR(a, 2, 2, 12, 12, "C");
+  RR(a, 3, 3, 10, 10, "c");
+  R(a, 4, 3, 8, 1, "i");
+  L(a, 4, 11, 11, 4, "W"); L(a, 5, 11, 11, 5, "w"); L(a, 4, 8, 8, 4, "w"); L(a, 7, 11, 11, 7, "w");
+},
+"[EMF] Entity Model Features": function(a){
+  RR(a, 1, 1, 14, 14, "k");
+  RR(a, 2, 2, 12, 12, "l");
+  R(a, 2, 2, 6, 1, "z"); R(a, 2, 3, 3, 1, "z");
+  R(a, 2, 12, 12, 2, "L");
+  R(a, 4, 4, 3, 3, "k"); R(a, 9, 4, 3, 3, "k");
+  R(a, 7, 6, 2, 2, "k");
+  R(a, 5, 8, 6, 2, "k");
+  R(a, 5, 10, 2, 2, "k"); R(a, 9, 10, 2, 2, "k");
+},
+"[ETF] Entity Texture Features": function(a){
+  RR(a, 1, 1, 7, 7, "k"); RR(a, 2, 2, 5, 5, "o"); R(a, 3, 3, 2, 2, "y"); P(a, 6, 6, "O"); P(a, 3, 6, "O"); P(a, 6, 3, "Y");
+  RR(a, 8, 1, 7, 7, "k"); RR(a, 9, 2, 5, 5, "l"); R(a, 10, 3, 2, 1, "z"); R(a, 12, 5, 1, 2, "L"); P(a, 10, 6, "L");
+  P(a, 12, 3, "W"); P(a, 12, 4, "W"); P(a, 11, 4, "W"); P(a, 13, 4, "W"); P(a, 12, 5, "W");
+  RR(a, 1, 8, 7, 7, "k"); RR(a, 2, 9, 5, 5, "b"); R(a, 3, 10, 2, 2, "j"); R(a, 6, 12, 1, 2, "B"); P(a, 3, 13, "j");
+  RR(a, 8, 8, 7, 7, "k"); RR(a, 9, 9, 5, 5, "P"); R(a, 10, 10, 2, 2, "p"); R(a, 13, 12, 1, 2, "v"); P(a, 10, 13, "p");
+},
+"Jade": function(a){
+  T(a, [[5,1],[11,1],[15,6],[15,10],[11,15],[5,15],[1,10],[1,6]], "k");
+  T(a, [[5.5,2],[10.5,2],[14,6.5],[14,9.5],[10.5,14],[5.5,14],[2,9.5],[2,6.5]], "h");
+  T(a, [[6,4.5],[10,4.5],[12.5,7.5],[12.5,8.5],[10,11.5],[6,11.5],[3.5,8.5],[3.5,7.5]], "E");
+  T(a, [[6.6,5.4],[9.4,5.4],[11.5,7.8],[11.5,8.2],[9.4,10.6],[6.6,10.6],[4.5,8.2],[4.5,7.8]], "H");
+  P(a, 6, 6, "W"); P(a, 7, 6, "W"); P(a, 6, 7, "W"); P(a, 5, 8, "W");
+  P(a, 10, 10, "h"); P(a, 9, 10, "h");
+},
+"Chat Heads": function(a){
+  T(a, [[3,9],[8,9],[3,15]], "k"); T(a, [[4,9],[6.5,9],[4,13.5]], "w");
+  RR(a, 1, 1, 13, 10, "k"); RR(a, 2, 2, 11, 8, "w");
+  R(a, 3, 8, 9, 1, "N");
+  R(a, 4, 5, 2, 2, "o"); R(a, 7, 5, 2, 2, "o"); R(a, 10, 5, 2, 2, "o");
+  E(a, 11.5, 11.5, 3.7, 3.7, "k"); E(a, 11.5, 11.5, 2.9, 2.9, "s");
+  for (var y = 8; y < 16; y++) for (var x = 8; x < 16; x++){ if (a[y][x] === "s" && y <= 10) a[y][x] = "u"; if (a[y][x] === "s" && y === 11 && x <= 10) a[y][x] = "u"; }
+  P(a, 10, 12, "k"); P(a, 13, 12, "k");
+},
+"e4mc": function(a){
+  E(a, 8, 8, 6.8, 6.8, "k");
+  E(a, 8, 8, 6.0, 6.0, "b");
+  ELL(a, 8, 8, 5.9, 2.4, "j"); ELL(a, 8, 8, 2.6, 5.9, "j"); L(a, 2, 8, 14, 8, "j");
+  P(a, 6, 6, "o"); P(a, 7, 6, "o"); P(a, 6, 7, "o"); P(a, 10, 9, "o"); P(a, 11, 9, "o"); P(a, 11, 10, "o"); P(a, 10, 11, "o"); P(a, 12, 10, "o");
+  P(a, 5, 4, "W"); P(a, 6, 4, "W"); P(a, 4, 5, "W");
+},
+"VeinMiner": function(a){
+  TH(a, 3, 14.3, 9.4, 2.6, 2.6, "k");
+  TH(a, 3, 14.3, 9.4, 2.6, 1.3, "t");
+  ARC(a, 9.5, 6.2, 3.8, 5.4, 192, 348, "k");
+  ARC(a, 9.5, 6.2, 4.2, 5.0, 192, 348, "g");
+  ARC(a, 9.5, 6.2, 4.4, 4.9, 196, 240, "N");
+  ARC(a, 9.5, 6.2, 4.4, 4.9, 300, 344, "G");
+  P(a, 12, 10, "c"); P(a, 13, 11, "c"); P(a, 11, 12, "C");
+},
+"Accurate Block Placement Reborn": function(a){
+  E(a, 8, 8, 7, 7, "o");
+  E(a, 8, 8, 5.6, 5.6, ".");
+  R(a, 7, 0, 2, 3, "W"); R(a, 7, 13, 2, 3, "W"); R(a, 0, 7, 3, 2, "W"); R(a, 13, 7, 3, 2, "W");
+  E(a, 8, 8, 1.6, 1.6, "W");
+  OUT(a);
+},
+"PatPat [Mod & Plugin]": function(a){
+  E(a, 8, 10.8, 4.4, 3.9, "k"); E(a, 8, 10.8, 3.5, 3.0, "m");
+  E(a, 2.9, 7.2, 2.6, 2.8, "k"); E(a, 2.9, 7.2, 1.7, 1.9, "m");
+  E(a, 6.2, 4.3, 2.5, 2.8, "k"); E(a, 6.2, 4.3, 1.6, 1.9, "m");
+  E(a, 9.8, 4.3, 2.5, 2.8, "k"); E(a, 9.8, 4.3, 1.6, 1.9, "m");
+  E(a, 13.1, 7.2, 2.6, 2.8, "k"); E(a, 13.1, 7.2, 1.7, 1.9, "m");
+  P(a, 6, 9, "f"); P(a, 7, 9, "f"); P(a, 6, 10, "f");
+  P(a, 2, 6, "f"); P(a, 5, 3, "f"); P(a, 9, 3, "f"); P(a, 12, 6, "f");
+},
+"Mellow": function(a){
+  E(a, 8, 6.8, 4.6, 4.6, "O");
+  E(a, 8, 6.8, 3.9, 3.9, "y");
+  for (var y = 0; y < 16; y++) for (var x = 0; x < 16; x++){
+    if (a[y][x] === "y" && y >= 8) a[y][x] = y >= 10 ? "o" : "Y";
+  }
+  E(a, 3.6, 4.2, 2.6, 1.3, "W"); E(a, 5.2, 4.6, 1.8, 1.0, "w");
+  R(a, 0, 12, 16, 1, "k");
+  R(a, 0, 13, 16, 3, "b");
+  R(a, 1, 13, 5, 1, "B"); R(a, 8, 13, 3, 1, "y"); R(a, 12, 13, 2, 1, "B");
+  R(a, 3, 14, 6, 1, "o"); R(a, 11, 14, 3, 1, "B"); R(a, 1, 15, 4, 1, "B"); R(a, 9, 15, 4, 1, "o");
+},
+"MakeUp - Ultra Fast": function(a){
+  E(a, 7.5, 8.5, 6.3, 5.3, "k");
+  E(a, 7.5, 8.5, 5.4, 4.4, "t");
+  E(a, 11, 10.2, 1.9, 1.6, "k"); E(a, 11, 10.2, 1.1, 0.8, ".");
+  function blob(x, y, col, hi){ E(a, x, y, 1.7, 1.6, "k"); E(a, x, y, 1.1, 1.0, col); P(a, x - 0.4, y - 0.4, hi); }
+  blob(4.6, 5.6, "r", "a"); blob(7.6, 4.9, "y", "W"); blob(10.3, 5.8, "l", "z"); blob(3.4, 8.7, "b", "j"); blob(6.4, 8.6, "P", "p");
+},
+"New Glowing Ores": function(a){
+  RR(a, 1, 1, 14, 14, "C");
+  RR(a, 2, 2, 12, 12, "k");
+  RR(a, 3, 3, 10, 10, "G");
+  R(a, 4, 4, 2, 1, "g"); R(a, 9, 4, 2, 2, "g"); R(a, 5, 10, 2, 1, "d"); R(a, 10, 11, 1, 1, "d"); R(a, 4, 8, 1, 2, "d"); R(a, 11, 6, 1, 2, "g"); R(a, 8, 11, 2, 1, "g"); R(a, 7, 7, 1, 1, "d");
+  function ore(x, y){
+    P(a, x, y, "W"); P(a, x + 1, y, "i"); P(a, x - 1, y, "c"); P(a, x, y - 1, "c"); P(a, x, y + 1, "C");
+    P(a, x + 1, y + 1, "C"); P(a, x + 1, y - 1, "c"); P(a, x - 1, y + 1, "C"); P(a, x - 1, y - 1, "c");
+  }
+  ore(6, 6); ore(11, 5); ore(7, 10); ore(11, 11);
+},
+"Motschen's Better Leaves": function(a){
+  E(a, 5.3, 9, 4.4, 4.2, "k"); E(a, 5.3, 9, 3.5, 3.3, "L");
+  E(a, 10.8, 9.4, 4.4, 4.2, "k"); E(a, 10.8, 9.4, 3.5, 3.3, "l");
+  E(a, 8, 5.2, 4.6, 4.1, "k"); E(a, 8, 5.2, 3.7, 3.2, "l");
+  E(a, 7.2, 4.2, 1.8, 1.2, "z");
+  P(a, 3.6, 7.8, "l"); P(a, 4.3, 7.3, "l");
+  P(a, 10, 8.6, "z"); P(a, 11, 8.2, "z"); P(a, 12, 9, "L");
+  P(a, 5, 10, "e"); P(a, 6, 11, "e"); P(a, 10, 11, "L"); P(a, 11, 10, "e");
+},
+"Marlowww+": function(a){
+  L(a, 4, 11, 11, 4, "W"); L(a, 5, 11, 12, 4, "N"); L(a, 6, 11, 13, 4, "G");
+  T(a, [[10.5,4.5],[14.8,0.8],[14.5,5.0]], "N"); P(a, 11, 3, "W"); P(a, 12, 2, "W"); P(a, 13, 2, "N"); P(a, 14, 2, "N"); P(a, 14, 3, "G"); P(a, 13, 3, "N"); P(a, 12, 3, "W");
+  TH(a, 2.5, 8.5, 8.5, 14.5, 3.0, "k"); TH(a, 2.5, 8.5, 8.5, 14.5, 2.0, "y"); TH(a, 2.5, 8.5, 8.5, 14.5, 0.8, "W");
+  TH(a, 4.3, 12.1, 2.2, 14.2, 2.8, "k"); TH(a, 4.3, 12.1, 2.2, 14.2, 1.8, "T");
+  E(a, 2, 14.4, 1.7, 1.7, "k"); E(a, 2, 14.4, 1.0, 1.0, "y");
+},
+"Fast Better Grass": function(a){
+  T(a, [[1.5,13],[2.5,6],[5.5,12.5]], "L"); L(a, 2.5, 7, 3.5, 12, "l");
+  T(a, [[4.5,13],[6.5,2.5],[8.5,12.5]], "L"); L(a, 6.5, 4, 7, 12, "l");
+  T(a, [[8.5,13],[10.8,1.5],[12.5,12.5]], "l"); L(a, 10.6, 3, 11, 11, "z");
+  T(a, [[12,13],[13.8,5.5],[15,13]], "L"); L(a, 13.6, 7, 14, 11, "l");
+  RR(a, 2, 12, 12, 4, "k"); R(a, 3, 13, 10, 2, "T"); R(a, 3, 13, 10, 1, "t");
+  P(a, 5, 14, "u"); P(a, 9, 14, "u"); P(a, 11, 13, "u");
+  R(a, 3, 12, 10, 1, "l");
+  OUT(a);
+},
+"Default Dark Mode": function(a){
+  RR(a, 1, 1, 14, 14, "k"); RR(a, 2, 2, 12, 12, "n");
+  P(a, 4, 4, "W"); P(a, 11, 4, "y"); P(a, 12, 7, "j"); P(a, 4, 11, "j"); P(a, 12, 12, "W");
+  P(a, 10, 11, "y"); P(a, 11, 11, "y"); P(a, 12, 11, "y"); P(a, 11, 10, "y"); P(a, 11, 12, "y");
+  E(a, 6.8, 7.5, 4.1, 4.1, "k"); E(a, 6.8, 7.5, 3.3, 3.3, "y");
+  E(a, 9.4, 6.1, 3.6, 3.6, "k"); E(a, 9.4, 6.1, 2.8, 2.8, "n");
+  P(a, 4.6, 6, "W"); P(a, 5, 5, "W");
+  P(a, 4, 8, "Y"); P(a, 5, 9, "Y"); P(a, 6, 10, "Y");
+},
+"Fabric API": function(a){
+  RR(a, 1, 3, 6, 10, "k"); RR(a, 2, 4, 4, 8, "o");
+  RR(a, 9, 3, 6, 10, "k"); RR(a, 10, 4, 4, 8, "b");
+  R(a, 6, 7, 4, 2, "k"); R(a, 7, 7, 2, 2, "y");
+  P(a, 3, 5, "y"); P(a, 11, 5, "j"); P(a, 3, 10, "O"); P(a, 11, 10, "B");
+},
+"FerriteCore": function(a){
+  R(a, 2, 2, 4, 10, "k"); R(a, 10, 2, 4, 10, "k"); E(a, 8, 11, 6.2, 4.5, "k");
+  R(a, 3, 3, 2, 9, "r"); R(a, 11, 3, 2, 9, "r"); E(a, 8, 11, 5.2, 3.5, "r");
+  R(a, 6, 2, 4, 10, "."); E(a, 8, 11, 2.9, 2.0, ".");
+  R(a, 3, 3, 2, 2, "N"); R(a, 11, 3, 2, 2, "N");
+  P(a, 3, 6, "W"); P(a, 3, 7, "W"); P(a, 11, 6, "W"); P(a, 11, 7, "W");
+  P(a, 10, 13, "R"); P(a, 11, 12, "R"); P(a, 9, 13, "R");
+},
+"ImmediatelyFast": function(a){
+  T(a, [[1,2],[4,2],[9,8],[4,14],[1,14],[6,8]], "y");
+  T(a, [[6,2],[9,2],[14,8],[9,14],[6,14],[11,8]], "o");
+  P(a, 2, 3, "W"); P(a, 2, 4, "W"); P(a, 3, 3, "W"); P(a, 7, 3, "W"); P(a, 7, 4, "W");
+  OUT(a);
+},
+"Cloth Config API": function(a){
+  RR(a, 1, 1, 14, 14, "k"); RR(a, 2, 2, 12, 12, "b");
+  R(a, 3, 4, 10, 1, "j"); R(a, 3, 7, 10, 1, "B"); R(a, 3, 10, 10, 1, "j"); R(a, 3, 12, 10, 1, "B");
+  P(a, 3, 2, "y"); P(a, 6, 2, "y"); P(a, 9, 2, "y"); P(a, 12, 2, "y");
+  P(a, 3, 13, "y"); P(a, 6, 13, "y"); P(a, 9, 13, "y"); P(a, 12, 13, "y");
+},
+"Architectury API": function(a){
+  TH(a, 8, 2.5, 4, 13, 2.4, "k"); TH(a, 8, 2.5, 12, 13, 2.4, "k");
+  TH(a, 8, 2.5, 4, 13, 1.4, "N"); TH(a, 8, 2.5, 12, 13, 1.4, "N");
+  L(a, 5.5, 10, 10.5, 10, "o"); L(a, 5.5, 11, 10.5, 11, "y");
+  E(a, 8, 2.5, 2.0, 2.0, "k"); E(a, 8, 2.5, 1.2, 1.2, "y");
+},
+"More Culling": function(a){
+  TH(a, 8, 9, 4.5, 2, 2.4, "k"); TH(a, 8, 9, 11.5, 2, 2.4, "k");
+  TH(a, 8, 9, 4.5, 2, 1.4, "N"); TH(a, 8, 9, 11.5, 2, 1.4, "N");
+  P(a, 8, 9, "k"); P(a, 8, 8, "g");
+  E(a, 4.5, 12, 2.9, 2.9, "k"); E(a, 4.5, 12, 2.1, 2.1, "o"); E(a, 4.5, 12, 1.2, 1.2, ".");
+  E(a, 11.5, 12, 2.9, 2.9, "k"); E(a, 11.5, 12, 2.1, 2.1, "o"); E(a, 11.5, 12, 1.2, 1.2, ".");
+},
+"Dynamic FPS": function(a){
+  R(a, 7, 12, 2, 2, "k"); R(a, 5, 14, 6, 1, "k");
+  RR(a, 1, 2, 14, 10, "k"); RR(a, 2, 3, 12, 8, "D");
+  L(a, 3, 8, 4, 8, "l"); L(a, 4, 8, 5, 5, "l"); L(a, 5, 5, 6, 10, "l"); L(a, 6, 10, 7, 7, "l");
+  L(a, 7, 7, 9, 7, "l"); L(a, 9, 7, 10, 5, "l"); L(a, 10, 5, 11, 8, "l"); L(a, 11, 8, 13, 8, "l");
+  P(a, 3, 4, "g"); P(a, 4, 4, "g");
+},
+"Krypton": function(a){
+  var pts = [[3,4],[8,8],[12,4],[4,12],[12,12]];
+  var links = [[0,1],[1,2],[1,3],[3,4],[1,4]];
+  var i, p, q;
+  for (i = 0; i < links.length; i++){ p = pts[links[i][0]]; q = pts[links[i][1]]; L(a, p[0], p[1], q[0], q[1], "j"); }
+  var cols = ["c","o","c","c","c"];
+  for (i = 0; i < pts.length; i++){ E(a, pts[i][0], pts[i][1], 2.2, 2.2, "k"); E(a, pts[i][0], pts[i][1], 1.4, 1.4, cols[i]); }
+  P(a, 3, 4, "W"); P(a, 8, 8, "W");
+},
+"Language Reload": function(a){
+  ARC(a, 8, 8, 6.1, 6.8, 200, 330, "c");
+  ARC(a, 8, 8, 6.1, 6.8, 20, 150, "y");
+  T(a, [[13.5,5.2],[14.6,7.6],[12.2,7.4]], "c");
+  T(a, [[2.5,10.8],[1.4,8.4],[3.8,8.6]], "y");
+  L(a, 5, 11, 8, 4, "W"); L(a, 8, 4, 11, 11, "W"); R(a, 7, 8, 3, 1, "W");
+},
+"Clumps": function(a){
+  E(a, 9, 9, 5.0, 5.0, "k"); E(a, 9, 9, 4.2, 4.2, "l"); E(a, 9, 9, 3.2, 3.2, "z");
+  P(a, 7, 7, "W"); P(a, 8, 7, "W"); P(a, 7, 8, "W"); P(a, 10, 10, "l"); P(a, 11, 11, "l");
+  E(a, 3, 4, 2.3, 2.3, "k"); E(a, 3, 4, 1.5, 1.5, "z");
+  E(a, 13, 3.5, 2.0, 2.0, "k"); E(a, 13, 3.5, 1.2, 1.2, "l");
+  E(a, 2.8, 12, 2.0, 2.0, "k"); E(a, 2.8, 12, 1.2, 1.2, "l");
+},
+"Searchables": function(a){
+  RR(a, 1, 1, 11, 14, "k"); RR(a, 2, 2, 9, 12, "D");
+  R(a, 4, 4, 5, 1, "g"); R(a, 4, 7, 5, 1, "g"); R(a, 4, 10, 3, 1, "g");
+  E(a, 10.5, 10.5, 3.6, 3.6, "k"); E(a, 10.5, 10.5, 2.8, 2.8, "c"); E(a, 10.5, 10.5, 1.9, 1.9, "j");
+  TH(a, 12.5, 12.5, 14.5, 14.5, 2.6, "k"); TH(a, 12.5, 12.5, 14.5, 14.5, 1.6, "o");
+  P(a, 9, 9, "W"); P(a, 10, 9, "W");
+},
+"Controlling": function(a){
+  RR(a, 1, 3, 14, 10, "k"); RR(a, 2, 4, 12, 8, "G"); R(a, 3, 5, 10, 6, "N");
+  R(a, 5, 6, 4, 1, "o"); R(a, 5, 7, 1, 3, "o"); R(a, 5, 10, 4, 1, "o");
+  P(a, 5, 6, "y"); P(a, 6, 6, "y"); P(a, 3, 10, "g"); P(a, 12, 10, "g");
+},
+"Shulker Box Tooltip": function(a){
+  RR(a, 1, 2, 14, 5, "k"); R(a, 2, 3, 12, 3, "p"); R(a, 2, 5, 12, 1, "P");
+  P(a, 4, 4, "W"); P(a, 5, 4, "W");
+  RR(a, 2, 6, 12, 8, "k"); RR(a, 3, 7, 10, 6, "P");
+  R(a, 4, 12, 8, 1, "v"); R(a, 7, 7, 2, 2, "y"); P(a, 7, 7, "W");
+  P(a, 4, 8, "p"); P(a, 4, 9, "p");
+},
+"Debugify": function(a){
+  L(a, 6, 4, 4, 1, "k"); L(a, 10, 4, 12, 1, "k");
+  E(a, 8, 10, 4.8, 4.2, "k"); E(a, 8, 10, 4.0, 3.4, "r");
+  L(a, 8, 7, 8, 13, "k");
+  P(a, 5, 8, "k"); P(a, 5, 9, "k"); P(a, 11, 8, "k"); P(a, 11, 9, "k"); P(a, 6, 12, "k"); P(a, 10, 12, "k");
+  P(a, 6, 8, "W"); P(a, 6, 9, "W");
+  E(a, 8, 5.5, 2.4, 2.0, "k"); E(a, 8, 5.5, 1.7, 1.3, "D");
+  P(a, 7, 5, "W"); P(a, 9, 5, "W");
+},
+"BetterF3": function(a){
+  RR(a, 1, 2, 14, 12, "k"); RR(a, 2, 3, 12, 10, "D");
+  R(a, 3, 4, 5, 1, "l"); R(a, 3, 6, 8, 1, "c"); R(a, 3, 8, 6, 1, "y"); R(a, 3, 10, 9, 1, "g");
+  R(a, 11, 8, 1, 3, "o"); R(a, 12, 6, 1, 5, "o"); P(a, 11, 10, "y"); P(a, 12, 5, "y");
+},
+"Model Gap Fix": function(a){
+  RR(a, 1, 3, 6, 10, "k"); RR(a, 2, 4, 4, 8, "G");
+  RR(a, 9, 3, 6, 10, "k"); RR(a, 10, 4, 4, 8, "G");
+  P(a, 2, 4, "N"); P(a, 5, 4, "N"); P(a, 2, 11, "g"); P(a, 3, 7, "g"); P(a, 11, 5, "N"); P(a, 13, 10, "d");
+  R(a, 7, 8, 2, 1, "l"); R(a, 8, 7, 1, 3, "l");
+},
+"Visuality": function(a){
+  function star(x, y, s, c){
+    R(a, x - s, y, s * 2 + 1, 1, c); R(a, x, y - s, 1, s * 2 + 1, c);
+    P(a, x, y, "W"); P(a, x - 1, y, "W"); P(a, x + 1, y, "W"); P(a, x, y - 1, "W"); P(a, x, y + 1, "W");
+  }
+  star(5, 5, 2, "o"); star(11, 4, 1, "c"); star(10, 10, 2, "y"); star(4, 11, 1, "p");
+  P(a, 13, 8, "W"); P(a, 2, 3, "W"); P(a, 8, 13, "c"); P(a, 14, 12, "o");
+},
+"Cubes Without Borders": function(a){
+  RR(a, 1, 2, 14, 11, "k"); RR(a, 2, 3, 12, 9, "j");
+  TH(a, 6.5, 9.5, 10.5, 5.5, 2.2, "k"); TH(a, 6.5, 9.5, 10.5, 5.5, 1.2, "W");
+  T(a, [[10,4],[13,4],[13,7]], "W");
+  TH(a, 9.5, 6.5, 5.5, 10.5, 2.2, "k"); TH(a, 9.5, 6.5, 5.5, 10.5, 1.2, "W");
+  T(a, [[6,11],[3,11],[3,8]], "W");
+},
+"Falling Leaves": function(a){
+  T(a, [[2,2],[7,2],[9,5],[8,8],[4,8],[1,6]], "l");
+  L(a, 2, 6, 8, 3, "L"); L(a, 4, 7, 8, 5, "z");
+  T(a, [[9,8],[13,9],[15,12],[13,15],[10,14],[8,11]], "o");
+  L(a, 9, 10, 14, 13, "O");
+  P(a, 11, 3, "g"); P(a, 6, 11, "g"); P(a, 5, 13, "g"); P(a, 13, 5, "g"); P(a, 2, 11, "g");
+  OUT(a);
+},
+"Polymorph": function(a){
+  RR(a, 1, 2, 5, 5, "k"); RR(a, 2, 3, 3, 3, "o");
+  RR(a, 1, 9, 5, 5, "k"); RR(a, 2, 10, 3, 3, "c");
+  L(a, 6, 4, 9, 7, "g"); L(a, 6, 12, 9, 9, "g");
+  T(a, [[8,6],[10,7],[9,8]], "g"); T(a, [[8,10],[9,8],[10,9]], "g");
+  RR(a, 10, 5, 5, 6, "k"); RR(a, 11, 6, 3, 4, "P");
+  P(a, 12, 7, "W"); P(a, 13, 8, "W"); P(a, 12, 8, "W"); P(a, 11, 8, "W"); P(a, 12, 9, "W");
+},
+"Better Mount HUD": function(a){
+  T(a, [[2,15],[2,9],[4,5],[6,3],[6,1],[8,1],[8,3],[10,4],[13,7],[13,10],[11,11],[9,9],[7,10],[7,15]], "T");
+  OUT(a);
+  P(a, 4, 6, "u"); P(a, 4, 7, "u"); P(a, 5, 5, "u"); P(a, 5, 4, "u"); P(a, 6, 3, "u");
+  P(a, 9, 6, "k"); P(a, 12, 8, "k");
+  P(a, 6, 8, "t"); P(a, 5, 9, "t");
+  P(a, 11, 2, "r"); P(a, 13, 2, "r"); R(a, 11, 3, 3, 1, "r"); P(a, 12, 4, "r");
+},
+"Enhanced Block Entities": function(a){
+  RR(a, 1, 5, 11, 8, "k"); RR(a, 2, 6, 9, 6, "T");
+  R(a, 2, 6, 9, 1, "t"); R(a, 2, 8, 9, 1, "k"); R(a, 3, 9, 7, 1, "u");
+  R(a, 5, 7, 3, 3, "k"); R(a, 6, 8, 1, 2, "y");
+  R(a, 13, 3, 1, 5, "y"); R(a, 11, 5, 5, 1, "y");
+  P(a, 13, 5, "W"); P(a, 12, 5, "W"); P(a, 14, 5, "W"); P(a, 13, 4, "W"); P(a, 13, 6, "W");
+  P(a, 13, 11, "W"); P(a, 13, 12, "W");
+},
+"FastQuit": function(a){
+  RR(a, 1, 2, 8, 12, "k"); RR(a, 2, 3, 6, 10, "T");
+  R(a, 2, 3, 6, 1, "t"); P(a, 6, 8, "y"); P(a, 6, 9, "y");
+  R(a, 4, 5, 1, 2, "u"); R(a, 4, 9, 1, 2, "u");
+  TH(a, 8, 8, 12, 8, 3.2, "k"); T(a, [[11,4],[15,8],[11,12]], "k");
+  R(a, 9, 7, 3, 2, "c"); T(a, [[11.4,5.8],[14.2,8],[11.4,10.2]], "c");
+},
+"Athena": function(a){
+  RR(a, 3, 1, 10, 4, "k"); R(a, 4, 2, 8, 2, "N"); R(a, 4, 3, 8, 1, "g");
+  RR(a, 5, 5, 6, 7, "k"); R(a, 6, 6, 4, 5, "N");
+  R(a, 6, 6, 1, 5, "g"); R(a, 8, 6, 1, 5, "g");
+  RR(a, 2, 12, 12, 4, "k"); R(a, 3, 13, 10, 2, "N"); R(a, 3, 13, 10, 1, "g");
+  P(a, 4, 2, "W"); P(a, 5, 2, "W");
+},
+"Chat Animation [Smooth Chat]": function(a){
+  T(a, [[3,9],[8,9],[3,15]], "k"); T(a, [[4,9],[6.5,9],[4,13.5]], "w");
+  RR(a, 1, 1, 13, 10, "k"); RR(a, 2, 2, 11, 8, "w");
+  R(a, 4, 4, 7, 1, "o"); R(a, 4, 6, 5, 1, "g"); R(a, 4, 8, 6, 1, "N");
+  P(a, 11, 4, "y"); P(a, 12, 4, "y");
+},
+"Your Options Shall Be Respected (YOSBR)": function(a){
+  R(a, 5, 1, 6, 5, "k"); R(a, 6, 2, 4, 3, ".");
+  RR(a, 3, 5, 10, 9, "k"); RR(a, 4, 6, 8, 7, "y");
+  P(a, 4, 6, "W"); P(a, 5, 6, "W"); P(a, 4, 7, "W");
+  R(a, 7, 8, 2, 3, "k");
+},
+"Particle Rain": function(a){
+  E(a, 5, 5, 3.2, 2.4, "N"); E(a, 8.5, 4.3, 3.0, 2.6, "w"); E(a, 11.8, 5.2, 2.8, 2.2, "N");
+  R(a, 4, 5, 8, 3, "N"); R(a, 7, 4, 4, 4, "w");
+  OUT(a);
+  R(a, 4, 11, 1, 3, "c"); R(a, 7, 12, 1, 2, "j"); R(a, 10, 11, 1, 3, "c"); R(a, 13, 12, 1, 2, "j");
+  P(a, 5, 10, "o"); P(a, 9, 10, "y"); P(a, 12, 10, "o"); P(a, 2, 10, "c"); P(a, 6, 10, "W");
+},
+"BadOptimizations": function(a){
+  E(a, 8, 9, 5.8, 5.8, "k"); E(a, 8, 9, 5.0, 5.0, "N"); E(a, 8, 9, 4.1, 4.1, "w");
+  R(a, 7, 1, 2, 3, "k"); P(a, 7, 2, "g"); P(a, 8, 2, "g");
+  L(a, 8, 9, 8, 5, "o"); L(a, 8, 9, 11, 7, "o");
+  P(a, 8, 9, "k"); P(a, 8, 4, "r"); P(a, 5, 9, "g"); P(a, 11, 9, "g"); P(a, 8, 13, "g");
+},
+"EMI": function(a){
+  RR(a, 1, 2, 14, 13, "k");
+  RR(a, 2, 3, 12, 11, "P");
+  R(a, 2, 3, 3, 11, "v");
+  R(a, 6, 5, 7, 1, "p"); R(a, 6, 7, 5, 1, "p"); R(a, 6, 9, 6, 1, "p");
+  R(a, 10, 2, 2, 6, "o"); P(a, 10, 8, "."); P(a, 11, 8, "."); R(a, 10, 4, 2, 1, "y");
+  P(a, 6, 10, "p"); P(a, 7, 10, "p"); P(a, 8, 10, "p");
+},
+"YetAnotherConfigLib (YACL)": function(a){
+  RR(a, 1, 2, 14, 12, "k"); RR(a, 2, 3, 12, 10, "n");
+  R(a, 3, 4, 6, 1, "p"); P(a, 11, 4, "o"); P(a, 12, 4, "o");
+  R(a, 3, 6, 10, 1, "d");
+  RR(a, 8, 5, 4, 3, "k"); R(a, 9, 6, 2, 1, "c");
+  R(a, 3, 9, 10, 1, "d");
+  RR(a, 4, 8, 4, 3, "k"); R(a, 5, 9, 2, 1, "o");
+  R(a, 3, 12, 7, 1, "g");
+}
+};
+var ICON_CACHE = {};
+function pixelIcon(name){
+  if (ICON_CACHE[name]) return ICON_CACHE[name];
+  var a = [], i, j;
+  for (i = 0; i < 16; i++){ a.push([]); for (j = 0; j < 16; j++) a[i].push("."); }
+  if (ICON_DRAW[name]) ICON_DRAW[name](a);
+  else { RR(a, 2, 2, 12, 12, "k"); T(a, [[8,2],[14,6],[8,10],[2,6]], "l"); T(a, [[2,6.5],[8,10.5],[8,14],[2,10]], "T"); T(a, [[8,10.5],[14,6.5],[14,10],[8,14]], "u"); }
+  // Scale2x: 16×16 -> 32×32 со сглаженными диагоналями и округлениями
+  function at(x, y){ return (x < 0 || x > 15 || y < 0 || y > 15) ? "." : a[y][x]; }
+  var b = [];
+  for (i = 0; i < 32; i++){ b.push([]); for (j = 0; j < 32; j++) b[i].push("."); }
+  for (var y = 0; y < 16; y++) for (var x = 0; x < 16; x++){
+    var P0 = a[y][x], A = at(x, y - 1), B = at(x + 1, y), C = at(x - 1, y), D = at(x, y + 1);
+    b[y * 2][x * 2] = (C === A && C !== D && A !== B) ? A : P0;
+    b[y * 2][x * 2 + 1] = (A === B && A !== C && B !== D) ? B : P0;
+    b[y * 2 + 1][x * 2] = (D === C && D !== B && C !== A) ? C : P0;
+    b[y * 2 + 1][x * 2 + 1] = (B === D && B !== C && D !== A) ? D : P0;
+  }
+  var groups = {}, order = [], hi = "", sh = "", s = '<svg viewBox="0 0 32 32" width="64" height="64" aria-hidden="true" shape-rendering="crispEdges">';
+  function isDark(xx, yy){ var c = (xx < 0 || xx > 31 || yy < 0 || yy > 31) ? "." : b[yy][xx]; return c === "." || c === "k"; }
+  for (y = 0; y < 32; y++){
+    x = 0;
+    while (x < 32){
+      var ch = b[y][x];
+      if (ch === "."){ x++; continue; }
+      var x2 = x; while (x2 < 32 && b[y][x2] === ch) x2++;
+      if (!groups[ch]){ groups[ch] = ""; order.push(ch); }
+      groups[ch] += "M" + x + " " + y + "h" + (x2 - x) + "v1h-" + (x2 - x) + "z";
+      x = x2;
+    }
+  }
+  for (i = 0; i < order.length; i++){ var cc = order[i]; s += '<path fill="' + (ICON_HEX[cc] || "#ff8a2a") + '" d="' + groups[cc] + '"/>'; }
+  // объём: блик у верхней/левой кромки и тень у нижней/правой
+  for (y = 0; y < 32; y++) for (x = 0; x < 32; x++){
+    var c0 = b[y][x];
+    if (c0 === "." || c0 === "k") continue;
+    if (isDark(x, y - 1) || isDark(x - 1, y)) hi += "M" + x + " " + y + "h1v1h-1z";
+    else if (isDark(x, y + 1) || isDark(x + 1, y)) sh += "M" + x + " " + y + "h1v1h-1z";
+  }
+  if (hi) s += '<path fill="#fff" fill-opacity=".18" d="' + hi + '"/>';
+  if (sh) s += '<path fill="#000" fill-opacity=".22" d="' + sh + '"/>';
+  s += "</svg>";
+  ICON_CACHE[name] = s;
+  return s;
+}
+
+var GROUPS = [["all", "Все"], ["MIT", "MIT"], ["LGPL", "LGPL"], ["other", "Другие"]];
+function groupOf(lic){ if (lic === "MIT") return "MIT"; if (lic.indexOf("LGPL") === 0) return "LGPL"; return "other"; }
+var activeGroup = "all", query = "";
+var listEl = document.getElementById("list"), chipsEl = document.getElementById("chips"), countEl = document.getElementById("count"), emptyEl = document.getElementById("empty"), emptyTextEl = document.getElementById("emptyText"), qEl = document.getElementById("q"), navFavEl = document.getElementById("navFav"), navFavCountEl = document.getElementById("navFavCount");
+
+/* избранное: имена файлов хранятся в localStorage, как закладки на основном сайте */
+var FAV_KEY = "modhub-files-favs-v1";
+var fav = {};
+try {
+  var rawFav = window.localStorage.getItem(FAV_KEY);
+  var arrFav = rawFav ? JSON.parse(rawFav) : [];
+  if (Array.isArray(arrFav)) arrFav.forEach(function(f){ if (typeof f === "string") fav[f] = true; });
+} catch (e) {}
+function favCount(){ return Object.keys(fav).length; }
+function persistFav(){ try { window.localStorage.setItem(FAV_KEY, JSON.stringify(Object.keys(fav))); } catch (e) {} }
+function updateFavUI(){
+  var n = favCount();
+  var chipCount = document.getElementById("favChipCount");
+  if (chipCount) chipCount.textContent = n;
+  if (navFavCountEl){ navFavCountEl.textContent = n; navFavCountEl.hidden = n === 0; }
+}
+
+var BOOKMARK_PATH = "M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1Z";
+function matches(m){
+  if (activeGroup === "fav"){ if (!fav[m.f]) return false; }
+  else if (activeGroup !== "all" && groupOf(m.lic) !== activeGroup) return false;
+  var q = query.trim().toLowerCase(); if (!q) return true;
+  return (m.n + " " + m.a + " " + m.d + " " + m.lic + " " + m.licId).toLowerCase().indexOf(q) !== -1;
+}
+function cardHTML(m){
+  var kb = Math.round(m.s / 1024) + " КБ";
+  var ext = m.f.split(".").pop();
+  var on = !!fav[m.f], lab = on ? "Убрать из избранного" : "В избранное";
+  return '<article class="card">' +
+    '<button class="save-btn' + (on ? " is-saved" : "") + '" type="button" data-fav="' + esc(m.f) + '" aria-pressed="' + on + '" aria-label="' + lab + '" title="' + lab + '">' +
+      '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="' + BOOKMARK_PATH + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
+    '</button>' +
+    '<div class="head"><a class="ico" href="#mod=' + encodeURIComponent(m.f) + '" target="_blank" rel="noopener" aria-label="Открыть описание: ' + esc(m.n) + '" title="Открыть описание в новой вкладке">' + pixelIcon(m.n) + '</a><div><h3>' + esc(m.n) + '<em>v' + esc(m.v) + '</em></h3>' +
+    '<p class="by">автор: ' + esc(m.a) + ' · лицензия <b>' + esc(m.lic) + '</b> · ' + esc(m.g || "Fabric · 1.21.1") + '</p></div></div>' +
+    '<p class="desc">' + esc(m.d) + '</p>' +
+    (m.req ? '<p class="req">' + esc(m.req).replace("официальной странице Modrinth", '<a href="' + esc(m.reqUrl) + '" target="_blank" rel="noopener">официальной странице Modrinth ↗</a>') + '</p>' : "") +
+    '<div class="foot"><span class="size">' + kb + ' · .' + esc(ext) + '</span>' +
+    '<a class="dl" href="' + encodeURI(m.f) + '" download="' + esc(m.f) + '"><span>Скачать .' + esc(ext) + ' ↓</span></a></div>' +
+    '<div class="links"><a href="' + esc(m.proj) + '" target="_blank" rel="noopener">Modrinth ↗</a>' + (m.src ? '<a href="' + esc(m.src) + '" target="_blank" rel="noopener">Исходный код ↗</a>' : "") + '</div>' +
+  '</article>';
+}
+function setSaveState(btn, on){
+  btn.classList.toggle("is-saved", on);
+  btn.setAttribute("aria-pressed", String(on));
+  var lab = on ? "Убрать из избранного" : "В избранное";
+  btn.setAttribute("aria-label", lab); btn.title = lab;
+}
+function render(){
+  var list = FILES.filter(matches);
+  listEl.innerHTML = list.map(cardHTML).join("");
+  emptyEl.hidden = list.length !== 0;
+  if (!list.length){
+    if (activeGroup === "fav" && favCount() === 0) emptyTextEl.textContent = "В избранном пока ничего нет. Нажмите на закладку в углу карточки — файл появится здесь.";
+    else if (activeGroup === "fav") emptyTextEl.textContent = "Среди избранных по запросу «" + query.trim() + "» ничего нет.";
+    else emptyTextEl.textContent = "Ничего не найдено. Попробуйте изменить запрос или сбросить фильтр.";
+  }
+  countEl.textContent = list.length ? "Показано " + list.length + " из " + FILES.length + " " + plural(FILES.length, "файла", "файлов", "файлов") : "Ничего не найдено";
+}
+function renderChips(){
+  var html = GROUPS.map(function(g){
+    var n = g[0] === "all" ? FILES.length : FILES.filter(function(m){ return groupOf(m.lic) === g[0]; }).length;
+    return '<button class="chip" type="button" data-g="' + g[0] + '" aria-pressed="' + (g[0] === activeGroup) + '"><span>' + g[1] + " " + n + '</span></button>';
+  }).join("");
+  html += '<button class="chip chip-fav" type="button" data-g="fav" aria-pressed="' + (activeGroup === "fav") + '"><span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="' + BOOKMARK_PATH + '" fill="currentColor"/></svg>Избранное <b id="favChipCount">' + favCount() + '</b></span></button>';
+  chipsEl.innerHTML = html;
+}
+chipsEl.addEventListener("click", function(e){
+  var b = e.target.closest("[data-g]"); if (!b) return;
+  activeGroup = b.getAttribute("data-g");
+  chipsEl.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", String(c === b)); });
+  render();
+});
+function favClick(e){
+  var btn = e.target.closest("[data-fav]"); if (!btn) return;
+  var f = btn.getAttribute("data-fav");
+  if (fav[f]) delete fav[f]; else fav[f] = true;
+  persistFav(); updateFavUI();
+  setSaveState(btn, !!fav[f]);
+  if (activeGroup === "fav") render();
+}
+listEl.addEventListener("click", favClick);
+if (navFavEl){
+  navFavEl.addEventListener("click", function(){
+    activeGroup = "fav"; query = ""; qEl.value = "";
+    renderChips(); render(); updateFavUI();
+  });
+}
+qEl.addEventListener("input", function(){ query = qEl.value; render(); });
+renderChips(); render(); updateFavUI();
+
+/* ---------- страница описания мода (#mod=<файл>, открывается в новой вкладке) ---------- */
+var detailEl = document.getElementById("detail"), baseTitle = document.title;
+function detailHTML(m){
+  var kb = Math.round(m.s / 1024) + " КБ";
+  var ext = m.f.split(".").pop();
+  var on = !!fav[m.f], lab = on ? "Убрать из избранного" : "В избранное";
+  return '<a class="detail-back" href="#files">← Все файлы</a>' +
+    '<article class="detail-card">' +
+      '<button class="save-btn' + (on ? " is-saved" : "") + '" type="button" data-fav="' + esc(m.f) + '" aria-pressed="' + on + '" aria-label="' + lab + '" title="' + lab + '">' +
+        '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="' + BOOKMARK_PATH + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
+      '</button>' +
+      '<div class="detail-head"><span class="ico detail-ico">' + pixelIcon(m.n) + '</span><div>' +
+        '<h2 class="detail-title">' + esc(m.n) + '<em>v' + esc(m.v) + '</em></h2>' +
+        '<p class="by">автор: ' + esc(m.a) + ' · лицензия <b>' + esc(m.lic) + '</b> · ' + esc(m.g || "Fabric · 1.21.1") + '</p>' +
+      '</div></div>' +
+      '<p class="detail-desc">' + esc(m.d) + '</p>' +
+      (m.req ? '<p class="req detail-req">' + esc(m.req).replace("официальной странице Modrinth", '<a href="' + esc(m.reqUrl) + '" target="_blank" rel="noopener">официальной странице Modrinth ↗</a>') + '</p>' : "") +
+      '<div class="detail-meta">' +
+        '<div><span>Файл</span><b>' + esc(m.f) + '</b></div>' +
+        '<div><span>Размер</span><b>' + kb + ' · .' + esc(ext) + '</b></div>' +
+        '<div><span>Версия</span><b>' + esc(m.v) + '</b></div>' +
+        '<div><span>Лицензия</span><b>' + esc(m.licId || m.lic) + '</b></div>' +
+      '</div>' +
+      '<div class="detail-actions">' +
+        '<a class="dl" href="' + encodeURI(m.f) + '" download="' + esc(m.f) + '"><span>Скачать .' + esc(ext) + ' ↓</span></a>' +
+        '<a class="detail-link" href="' + esc(m.proj) + '" target="_blank" rel="noopener">Страница на Modrinth ↗</a>' +
+        (m.src ? '<a class="detail-link" href="' + esc(m.src) + '" target="_blank" rel="noopener">Исходный код ↗</a>' : "") +
+      '</div>' +
+    '</article>';
+}
+function openDetail(m){
+  detailEl.innerHTML = detailHTML(m);
+  detailEl.hidden = false;
+  document.body.classList.add("detail-open");
+  document.title = m.n + " — ModHub Files";
+  window.scrollTo(0, 0);
+}
+function closeDetail(){
+  var was = document.body.classList.contains("detail-open");
+  detailEl.hidden = true; detailEl.innerHTML = "";
+  if (was){
+    document.body.classList.remove("detail-open"); document.title = baseTitle; render();
+    var id = (window.location.hash || "").replace("#", "");
+    var el = id ? document.getElementById(id) : null;
+    if (el) el.scrollIntoView();
+  }
+}
+function findFileByHash(){
+  var h = window.location.hash || "";
+  if (h.indexOf("#mod=") !== 0) return null;
+  var f = "";
+  try { f = decodeURIComponent(h.slice(5)); } catch (e) { return null; }
+  for (var i = 0; i < FILES.length; i++) if (FILES[i].f === f) return FILES[i];
+  return null;
+}
+function route(){
+  var m = findFileByHash();
+  if (m){ openDetail(m); return; }
+  closeDetail();
+}
+detailEl.addEventListener("click", favClick);
+window.addEventListener("hashchange", route);
+route();
+
+/* ---------- фон: летающие блоки — дёрн, бедрок и плачущий обсидиан ---------- */
+(function(){
+  var canvas = document.getElementById("bg");
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0, DPR = 1, items = [], embers = [], time = 0, raf = null, lastTs = 0, resizeTimer = null;
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+
+  function rand(seed){
+    var a = seed >>> 0;
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function makeCanvas(size){ var c = document.createElement("canvas"); c.width = c.height = size; return c; }
+  function px(g, x, y, color){ g.fillStyle = color; g.fillRect(x, y, 1, 1); }
+  function pick(r, arr){ return arr[Math.min(arr.length - 1, Math.floor(r() * arr.length))]; }
+  function valueNoise(seed, grid){
+    var r = rand(seed), g = [];
+    for (var i = 0; i < grid * grid; i++) g.push(r());
+    return function(x, y){
+      var xf = Math.floor(x), yf = Math.floor(y), tx = x - xf, ty = y - yf;
+      tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty);
+      var x0 = ((xf % grid) + grid) % grid, y0 = ((yf % grid) + grid) % grid;
+      var x1 = (x0 + 1) % grid, y1 = (y0 + 1) % grid;
+      var a = g[y0 * grid + x0], b = g[y0 * grid + x1], c = g[y1 * grid + x0], d = g[y1 * grid + x1];
+      return a + (b - a) * tx + (c - a) * ty + (a - b - c + d) * tx * ty;
+    };
+  }
+
+  var TEX = {};
+  function buildTextures(){
+    var grassPal = ["#3c7622", "#478727", "#52972e", "#5ea834", "#6cb73c", "#7cc646", "#8bd253"];
+    var dirtPal = ["#5b3c25", "#68462b", "#734e31", "#7f5838", "#8a603e", "#966b46"];
+    var r1 = rand(101);
+    var grassTop = makeCanvas(16), g = grassTop.getContext("2d");
+    for (var y = 0; y < 16; y++) for (var x = 0; x < 16; x++){
+      px(g, x, y, grassPal[Math.min(grassPal.length - 1, Math.floor(Math.pow(r1(), 1.25) * grassPal.length))]);
+    }
+    function grassSide(seed){
+      var r = rand(seed), c = makeCanvas(16), gc = c.getContext("2d"), depth = [];
+      for (var i = 0; i < 16; i++) depth.push(2 + Math.floor(r() * 3));
+      for (var yy = 0; yy < 16; yy++) for (var xx = 0; xx < 16; xx++){
+        if (yy < depth[xx]) px(gc, xx, yy, pick(r, grassPal.slice(1, 5)));
+        else { var col = pick(r, dirtPal); if (r() < 0.045) col = r() < 0.5 ? "#8e857a" : "#7a7168"; px(gc, xx, yy, col); }
+      }
+      return c;
+    }
+
+    // бедрок: серые глыбы с трещинами
+    var bedPal = ["#131315", "#1c1c1f", "#27272b", "#333338", "#404046", "#4f4f56", "#616168", "#75757d", "#8c8c94"];
+    var bedA = valueNoise(2111, 4), bedB = valueNoise(2112, 8), r2 = rand(202);
+    var bedrock = makeCanvas(16), gb = bedrock.getContext("2d");
+    for (var by = 0; by < 16; by++) for (var bx = 0; bx < 16; bx++){
+      var bv = 0.68 * bedA(bx / 4, by / 4) + 0.32 * bedB(bx / 8, by / 8);
+      bv = 0.5 + (bv - 0.5) * 1.55 + (r2() - 0.5) * 0.16;
+      px(gb, bx, by, bedPal[Math.floor(Math.max(0, Math.min(0.999, bv)) * bedPal.length)]);
+    }
+    function crack(x0, y0, steps, dir, seed){
+      var rr = rand(seed), cx = x0, cy = y0;
+      for (var i = 0; i < steps; i++){
+        var wx = ((cx % 16) + 16) % 16, wy = ((cy % 16) + 16) % 16;
+        px(gb, wx, wy, "#0c0c0f");
+        if (rr() < 0.45) px(gb, (wx + 1) % 16, wy, "#77777f");
+        if (rr() < 0.55) cx += dir; else cy += 1;
+      }
+    }
+    crack(2, 2, 8, 1, 411); crack(9, 1, 7, -1, 412); crack(1, 10, 7, 1, 413); crack(11, 9, 6, 1, 414);
+    px(gb, 5, 6, "#9a9aa2"); px(gb, 12, 12, "#8f8f97"); px(gb, 3, 14, "#7c7c84"); px(gb, 14, 4, "#888890");
+
+    // плачущий обсидиан: тёмное стекло с малиново-фиолетовыми «слезами»
+    var cryPal = ["#0b0716", "#100a20", "#160e2b", "#1e133b", "#2a1a52", "#3c2373", "#5a2fa8", "#8a3fe0", "#d24cff", "#ff7af0"];
+    var cA = valueNoise(4111, 4), cB = valueNoise(4112, 8), rC = rand(404);
+    var crying = makeCanvas(16), gC = crying.getContext("2d");
+    for (var cy = 0; cy < 16; cy++) for (var cx = 0; cx < 16; cx++){
+      var cv = 0.64 * cA(cx / 4, cy / 4) + 0.36 * cB(cx / 8, cy / 8);
+      cv = 0.5 + (cv - 0.5) * 1.55 + (rC() - 0.5) * 0.1;
+      var vein = Math.sin((cx * 0.55 + cy * 0.95) * 1.3 + 0.7);
+      if (vein > 0.82) cv += 0.24;
+      px(gC, cx, cy, cryPal[Math.floor(Math.pow(Math.max(0, Math.min(0.999, cv)), 1.35) * cryPal.length)]);
+    }
+    var tears = [[3, 2, 4], [5, 1, 3], [10, 5, 4], [11, 6, 2], [9, 4, 2], [2, 9, 3], [3, 10, 2], [12, 11, 4], [13, 12, 2], [7, 12, 3], [8, 13, 2], [14, 2, 2], [1, 5, 2]];
+    tears.forEach(function(tl){
+      for (var k = 0; k < tl[2]; k++){
+        var yy = (tl[1] + k) % 16;
+        px(gC, tl[0], yy, k === 0 ? "#ff8af2" : (k === tl[2] - 1 ? "#a34bff" : "#e35bff"));
+      }
+    });
+    px(gC, 6, 6, "#ffd0fb"); px(gC, 12, 8, "#ffd0fb"); px(gC, 4, 13, "#ffd0fb"); px(gC, 15, 13, "#c084ff");
+
+    TEX.grass = { top: grassTop, left: grassSide(111), right: grassSide(121) };
+    TEX.bedrock = { top: bedrock, left: bedrock, right: bedrock };
+    TEX.crying = { top: crying, left: crying, right: crying };
+  }
+
+  function resizeCanvas(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+  }
+  function setupScene(){
+    resizeCanvas();
+    var rnd = rand(20261228);
+    var small = W < 720;
+    var base = Math.max(46, Math.min(88, Math.min(W, H) * 0.085));
+    if (small) base = Math.max(54, base);
+    var all = [
+      ["grass", .90, .14, 1.05, .9, 1.1],
+      ["crying", .76, .31, .62, .72, .8],
+      ["bedrock", .945, .53, .82, .78, 1.0],
+      ["grass", .69, .74, .85, .8, 1.05],
+      ["bedrock", .85, .88, .58, .55, .75],
+      ["crying", .60, .12, .5, .55, .7],
+      ["bedrock", .06, .20, .78, .48, .65],
+      ["crying", .035, .76, .85, .6, .8],
+      ["grass", .20, .95, .62, .42, .6],
+      ["crying", .37, .58, .45, .4, .55],
+      ["bedrock", .47, .94, .55, .4, .6],
+      ["grass", .985, .36, .48, .5, .7]
+    ];
+    var list = small ? all.slice(0, 7) : all;
+    items = list.map(function(a){
+      return {
+        type: a[0], x: a[1] * W, y: a[2] * H, r: base * a[3] * 0.55, alpha: a[4], depth: a[5],
+        rot: (rnd() * 2 - 1) * 0.45, rs: (rnd() * 2 - 1) * 0.24,
+        vx: (rnd() * 2 - 1) * 8, vy: (rnd() * 2 - 1) * 6,
+        bs: 0.3 + rnd() * 0.4, bob: 5 + rnd() * 9, ph: rnd() * Math.PI * 2
+      };
+    }).sort(function(p, q){ return p.depth - q.depth; });
+    embers = [];
+    var ec = small ? 16 : 30;
+    for (var i = 0; i < ec; i++){
+      embers.push({ x: rnd() * W, y: rnd() * H, s: 1 + Math.floor(rnd() * 3), vx: (rnd() * 2 - 1) * 7, vy: -(8 + rnd() * 20), a: 0.12 + rnd() * 0.42, ph: rnd() * 6.28 });
+    }
+  }
+  function facePath(g, x0, y0, ux, uy, vx, vy){ g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + ux, y0 + uy); g.lineTo(x0 + ux + vx, y0 + uy + vy); g.lineTo(x0 + vx, y0 + vy); g.closePath(); }
+  function drawFace(g, tex, x0, y0, ux, uy, vx, vy, shade){
+    g.save(); facePath(g, x0, y0, ux, uy, vx, vy); g.clip();
+    g.transform(ux / 16, uy / 16, vx / 16, vy / 16, x0, y0); g.imageSmoothingEnabled = false; g.drawImage(tex, 0, 0); g.restore();
+    if (shade > 0){ g.save(); facePath(g, x0, y0, ux, uy, vx, vy); g.fillStyle = "rgba(5,3,2," + shade + ")"; g.fill(); g.restore(); }
+  }
+  function drawBlock(g, it, cx, cy){
+    var r = it.r, w = r, h = r * 0.5, v = r * 1.04, def = TEX[it.type];
+    g.save(); g.translate(cx, cy); g.rotate(it.rot); g.globalAlpha = it.alpha;
+    drawFace(g, def.top, 0, -h, w, h, -w, h, 0);
+    drawFace(g, def.left, -w, 0, w, h, 0, v, 0.16);
+    drawFace(g, def.right, w, 0, -w, h, 0, v, it.type === "crying" ? 0.3 : 0.4);
+    g.globalAlpha = it.alpha * 0.28; g.strokeStyle = "rgba(255,238,224,.45)"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(-w, 0); g.lineTo(0, -h); g.lineTo(w, 0); g.stroke();
+    g.restore();
+  }
+  function updateScene(dt){
+    var m = 170;
+    for (var i = 0; i < items.length; i++){
+      var it = items[i];
+      it.x += it.vx * dt; it.y += it.vy * dt; it.rot += it.rs * dt;
+      if (it.x < -m) it.x = W + m; else if (it.x > W + m) it.x = -m;
+      if (it.y < -m) it.y = H + m; else if (it.y > H + m) it.y = -m;
+    }
+    for (var j = 0; j < embers.length; j++){
+      var e = embers[j]; e.x += e.vx * dt; e.y += e.vy * dt;
+      if (e.y < -10){ e.y = H + 10; e.x = (e.x * 1.37 + 97) % W; }
+      if (e.x < -10) e.x = W + 10; else if (e.x > W + 10) e.x = -10;
+    }
+  }
+  function drawScene(){
+    ctx.clearRect(0, 0, W, H);
+    var mx = mouse.x * 22, my = mouse.y * 16;
+    for (var j = 0; j < embers.length; j++){
+      var e = embers[j];
+      ctx.globalAlpha = e.a * (0.65 + 0.35 * Math.sin(time * 1.4 + e.ph));
+      ctx.fillStyle = "#ff8a2a"; ctx.fillRect(e.x + mx * 0.4, e.y + my * 0.4, e.s, e.s);
+    }
+    ctx.globalAlpha = 1;
+    for (var i = 0; i < items.length; i++){
+      var it = items[i];
+      var cx = it.x + mx * it.depth, cy = it.y + my * it.depth + Math.sin(time * it.bs + it.ph) * it.bob;
+      drawBlock(ctx, it, cx, cy);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function frame(ts){
+    if (!lastTs) lastTs = ts;
+    var dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
+    time += dt; updateScene(dt);
+    mouse.x += (mouse.tx - mouse.x) * 0.08; mouse.y += (mouse.ty - mouse.y) * 0.08;
+    drawScene(); raf = requestAnimationFrame(frame);
+  }
+  function start(){
+    if (raf){ cancelAnimationFrame(raf); raf = null; }
+    lastTs = 0; setupScene();
+    if (reduceMotion){ time = 0; drawScene(); } else { raf = requestAnimationFrame(frame); }
+  }
+  window.addEventListener("pointermove", function(e){
+    if (!W || !H) return;
+    mouse.tx = (e.clientX / W - 0.5) * 2; mouse.ty = (e.clientY / H - 0.5) * 2;
+  });
+  window.addEventListener("resize", function(){ clearTimeout(resizeTimer); resizeTimer = setTimeout(start, 160); });
+  document.addEventListener("visibilitychange", function(){
+    if (reduceMotion) return;
+    if (document.hidden){ if (raf){ cancelAnimationFrame(raf); raf = null; } }
+    else if (!raf){ lastTs = 0; raf = requestAnimationFrame(frame); }
+  });
+  buildTextures(); start();
+})();
+</script>
+</body>
+</html>
