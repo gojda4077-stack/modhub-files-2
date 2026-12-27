@@ -67,7 +67,7 @@ h1 .orange{color:var(--orange);text-shadow:0 0 44px rgba(255,106,19,.35)}
 .card{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:18px;background:linear-gradient(180deg,rgba(23,17,14,.92),rgba(14,10,9,.92));border:1px solid rgba(255,255,255,.07);cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s}
 .card:hover{border-color:rgba(255,122,26,.45);box-shadow:0 18px 44px rgba(0,0,0,.5);transform:translateY(-3px)}
 .head{display:flex;gap:13px;align-items:flex-start}
-.ico{flex:none;width:72px;height:72px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,122,26,.22),rgba(255,90,10,.05));border:1px solid rgba(255,122,26,.32)}
+.ico{flex:none;width:72px;height:72px;border-radius:17px;display:grid;place-items:center;background:radial-gradient(circle at 28% 22%,rgba(255,158,70,.3),transparent 58%),linear-gradient(145deg,rgba(255,122,26,.2),rgba(68,40,26,.16));border:1px solid rgba(255,138,48,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -12px 20px rgba(0,0,0,.22)}
 .card h3{margin:1px 0 0;font-size:18px;font-weight:700;line-height:1.22;letter-spacing:-.01em;color:var(--white);overflow-wrap:anywhere}
 .card h3 em{font-style:normal;font-weight:600;font-size:12.5px;color:#ffb27a;margin-left:6px;white-space:normal;overflow-wrap:anywhere}
 .by{margin:5px 0 0;font-size:12.5px;color:var(--dim)}
@@ -1408,13 +1408,127 @@ var ICON_DRAW = {
   R(a, 3, 12, 7, 1, "g");
 }
 };
+
+/* ---------- генератор уникальных пиксельных иконок для новых модов, шейдеров и ресурс-паков ---------- */
+var ICON_PALS = [
+  ["c","C","b"], ["y","Y","o"], ["l","L","e"], ["m","M","P"],
+  ["p","P","v"], ["h","H","E"], ["j","b","B"], ["a","r","R"],
+  ["t","T","u"], ["z","l","L"], ["i","j","b"], ["N","G","D"]
+];
+function iconHash(s){
+  var h = 2166136261 >>> 0;
+  for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h;
+}
+function drawGeneratedIcon(a, seed, group){
+  var h = iconHash(String(seed || ""));
+  var pal = ICON_PALS[h % ICON_PALS.length];
+  var base = pal[0], mid = pal[1], dark = pal[2];
+  var acc = ICON_PALS[(h >>> 8) % ICON_PALS.length][0];
+  var i, k, ang;
+  if (group === "shaders"){
+    var sp = ICON_PALS[h % 8]; base = sp[0]; mid = sp[1]; dark = sp[2];
+    var sv = (h >>> 4) % 5;
+    if (sv === 0){
+      R(a, 7, 1, 2, 2, base); R(a, 7, 13, 2, 2, base); R(a, 1, 7, 2, 2, base); R(a, 13, 7, 2, 2, base);
+      P(a, 3, 3, base); P(a, 4, 3, base); P(a, 3, 4, base);
+      P(a, 11, 3, base); P(a, 12, 3, base); P(a, 12, 4, base);
+      P(a, 3, 11, base); P(a, 3, 12, base); P(a, 4, 12, base);
+      P(a, 12, 11, base); P(a, 11, 12, base); P(a, 12, 12, base);
+      E(a, 8, 8, 4.8, 4.8, base); E(a, 8, 8, 3.2, 3.2, mid); E(a, 8, 8, 1.4, 1.4, "W");
+      P(a, 5, 5, "W");
+    } else if (sv === 1){
+      E(a, 8, 8, 6.4, 4.7, "w"); E(a, 8, 8, 4.1, 4.1, mid); E(a, 8, 8, 3.3, 3.3, base);
+      E(a, 8, 8, 2.3, 2.3, mid); E(a, 8, 8, 1.2, 1.2, dark);
+      P(a, 5, 6, "W"); P(a, 5, 7, "W"); P(a, 6, 6, "W");
+    } else if (sv === 2){
+      E(a, 8, 8, 5.8, 5.8, base);
+      E(a, 10.3, 6.4, 4.6, 4.6, ".");
+      P(a, 12, 3, base); P(a, 11, 3, base); P(a, 12, 4, mid);
+      P(a, 3, 5, mid); P(a, 4, 5, base);
+      P(a, 12, 11, base); P(a, 11, 12, mid);
+      P(a, 4, 11, base); P(a, 3, 12, mid);
+      P(a, 12, 7, "W");
+    } else if (sv === 3){
+      T(a, [[8,1],[13,8],[8,15],[3,8]], base);
+      T(a, [[8,1.8],[10.6,7.7],[8,13.4],[5.4,7.7]], mid);
+      L(a, 3, 8, 13, 8, dark);
+      L(a, 8, 2, 8, 14, dark);
+      P(a, 6, 5, "W"); P(a, 7, 4, "W"); P(a, 8, 3, "W");
+    } else {
+      E(a, 8, 8, 5.8, 5.8, base); E(a, 8, 8, 3.6, 3.6, mid);
+      E(a, 8, 8, 1.5, 1.5, "k");
+      for (k = 0; k < 6; k++){
+        ang = (k * 60 + (h >>> 8) % 60) * Math.PI / 180;
+        L(a, 8 + Math.cos(ang) * 1.2, 8 + Math.sin(ang) * 1.2, 8 + Math.cos(ang) * 5.1, 8 + Math.sin(ang) * 5.1, dark);
+      }
+      P(a, 5, 5, "W");
+    }
+  } else if (group === "packs"){
+    var top = pal[0], left = pal[1], right = pal[2];
+    T(a, [[8,1],[14,5],[14,10],[8,14],[2,10],[2,5]], top);
+    T(a, [[2,5.5],[8,8.5],[8,14],[2,10]], left);
+    T(a, [[14,5.5],[8,8.5],[8,14],[14,10]], right);
+    var pv = (h >>> 4) % 6;
+    if (pv === 1){
+      P(a, 5, 8, acc); P(a, 5, 9, acc); P(a, 10, 7, acc); P(a, 9, 10, acc); P(a, 11, 10, acc); P(a, 6, 11, acc);
+    } else if (pv === 2){
+      R(a, 4, 8, 3, 1, dark); R(a, 9, 8, 3, 1, dark); R(a, 3, 10, 4, 1, dark); R(a, 9, 11, 3, 1, dark); R(a, 4, 12, 2, 1, dark);
+    } else if (pv === 3){
+      P(a, 8, 3, acc); P(a, 7, 4, acc); P(a, 9, 4, acc); P(a, 6, 5, acc); P(a, 10, 5, acc); P(a, 8, 6, acc); P(a, 5, 6, acc); P(a, 11, 6, acc);
+    } else if (pv === 4){
+      P(a, 6, 5, "W"); P(a, 5, 6, "W"); P(a, 4, 7, "W"); P(a, 4, 8, "W"); P(a, 12, 9, "W"); P(a, 12, 10, "W");
+    } else if (pv === 5){
+      R(a, 5, 8, 2, 2, acc); P(a, 9, 10, acc); P(a, 10, 10, acc); P(a, 6, 6, acc); P(a, 8, 5, acc);
+    } else {
+      P(a, 4, 8, dark); P(a, 5, 8, dark); P(a, 5, 9, dark); P(a, 6, 9, dark); P(a, 10, 9, dark); P(a, 11, 9, dark);
+    }
+  } else {
+    var mv = (h >>> 4) % 8;
+    if (mv === 0){
+      R(a, 7, 1, 2, 2, base); R(a, 7, 13, 2, 2, base); R(a, 1, 7, 2, 2, base); R(a, 13, 7, 2, 2, base);
+      R(a, 3, 3, 2, 2, base); R(a, 11, 3, 2, 2, base); R(a, 3, 11, 2, 2, base); R(a, 11, 11, 2, 2, base);
+      E(a, 8, 8, 4.6, 4.6, base); E(a, 8, 8, 2.9, 2.9, mid); E(a, 8, 8, 1.4, 1.4, "k");
+      P(a, 5, 5, "W"); P(a, 10, 10, dark);
+    } else if (mv === 1){
+      R(a, 6, 1, 4, 2, mid); R(a, 6, 3, 4, 1, dark); R(a, 7, 3, 2, 3, base);
+      E(a, 8, 10, 4.5, 4.3, base); E(a, 8, 10.6, 2.8, 2.6, mid);
+      P(a, 6, 8, "W"); P(a, 5, 9, "W"); P(a, 10, 12, dark); P(a, 7, 12, "W"); P(a, 9, 8, acc);
+    } else if (mv === 2){
+      TH(a, 5, 10, 12, 3, 1.2, base); TH(a, 5.3, 10.2, 11.8, 3.6, 0.55, mid);
+      TH(a, 3, 13, 5, 11, 1.1, dark); L(a, 3, 9, 7, 13, mid); P(a, 2, 14, mid);
+    } else if (mv === 3){
+      T(a, [[8,1],[13,3.5],[13,8],[8,14.5],[3,8],[3,3.5]], base);
+      T(a, [[8,3],[11.4,4.3],[11.4,7.5],[8,12],[4.6,7.5],[4.6,4.3]], mid);
+      R(a, 7, 4, 2, 5, dark); R(a, 6, 6, 4, 1, dark);
+    } else if (mv === 4){
+      R(a, 3, 2, 10, 12, base); R(a, 3, 2, 2, 12, dark);
+      R(a, 5, 4, 6, 1, "w"); R(a, 5, 6, 5, 1, mid); R(a, 5, 8, 6, 1, mid); R(a, 5, 10, 4, 1, "w");
+      R(a, 10, 1, 2, 4, acc);
+    } else if (mv === 5){
+      T(a, [[8,1],[13,6],[8,15],[3,6]], base);
+      T(a, [[8,1.8],[10.6,6],[8,14.2],[5.4,6]], mid);
+      L(a, 3, 6, 13, 6, dark); P(a, 7, 4, "W"); P(a, 8, 3, "W");
+    } else if (mv === 6){
+      T(a, [[9,1],[4,9],[7,9],[5,15],[12,6.5],[8,6.5]], base);
+      T(a, [[8.7,2.5],[6,8],[8,8],[6.5,12.5],[10.5,7.5],[8.3,7.5]], mid);
+      P(a, 8, 3, "W"); P(a, 7, 4, "W");
+    } else {
+      T(a, [[8,1],[9.8,5.6],[14.7,5.8],[10.8,9],[12.1,14],[8,11.2],[3.9,14],[5.2,9],[1.3,5.8],[6.2,5.6]], base);
+      T(a, [[8,3.3],[9,6.2],[12,6.4],[9.6,8.4],[10.5,11.4],[8,9.7],[5.5,11.4],[6.4,8.4],[4,6.4],[7,6.2]], mid);
+      P(a, 8, 7, "W");
+    }
+  }
+  OUT(a);
+}
 var ICON_CACHE = {};
-function pixelIcon(name){
-  if (ICON_CACHE[name]) return ICON_CACHE[name];
+function pixelIcon(name, group, seed){
+  var cacheKey = name + "|" + (group || "") + "|" + (seed || "");
+  if (ICON_CACHE[cacheKey]) return ICON_CACHE[cacheKey];
   var a = [], i, j;
   for (i = 0; i < 16; i++){ a.push([]); for (j = 0; j < 16; j++) a[i].push("."); }
   if (ICON_DRAW[name]) ICON_DRAW[name](a);
-  else { RR(a, 2, 2, 12, 12, "k"); T(a, [[8,2],[14,6],[8,10],[2,6]], "l"); T(a, [[2,6.5],[8,10.5],[8,14],[2,10]], "T"); T(a, [[8,10.5],[14,6.5],[14,10],[8,14]], "u"); }
+  else drawGeneratedIcon(a, seed || name, group || "mods");
   // Scale2x: 16×16 -> 32×32 со сглаженными диагоналями и округлениями
   function at(x, y){ return (x < 0 || x > 15 || y < 0 || y > 15) ? "." : a[y][x]; }
   var b = [];
@@ -1440,17 +1554,17 @@ function pixelIcon(name){
     }
   }
   for (i = 0; i < order.length; i++){ var cc = order[i]; s += '<path fill="' + (ICON_HEX[cc] || "#ff8a2a") + '" d="' + groups[cc] + '"/>'; }
-  // объём: блик у верхней/левой кромки и тень у нижней/правой
+  // объём: мягкий блик у верхней/левой кромки и тень у нижней/правой
   for (y = 0; y < 32; y++) for (x = 0; x < 32; x++){
     var c0 = b[y][x];
     if (c0 === "." || c0 === "k") continue;
     if (isDark(x, y - 1) || isDark(x - 1, y)) hi += "M" + x + " " + y + "h1v1h-1z";
-    else if (isDark(x, y + 1) || isDark(x + 1, y)) sh += "M" + x + " " + y + "h1v1h-1z";
+    if (isDark(x, y + 1) || isDark(x + 1, y)) sh += "M" + x + " " + y + "h1v1h-1z";
   }
-  if (hi) s += '<path fill="#fff" fill-opacity=".18" d="' + hi + '"/>';
-  if (sh) s += '<path fill="#000" fill-opacity=".22" d="' + sh + '"/>';
+  if (hi) s += '<path fill="#fff" fill-opacity=".21" d="' + hi + '"/>';
+  if (sh) s += '<path fill="#000" fill-opacity=".25" d="' + sh + '"/>';
   s += "</svg>";
-  ICON_CACHE[name] = s;
+  ICON_CACHE[cacheKey] = s;
   return s;
 }
 
@@ -1496,7 +1610,7 @@ function cardHTML(m){
     '<button class="save-btn' + (on ? " is-saved" : "") + '" type="button" data-fav="' + esc(m.f) + '" aria-pressed="' + on + '" aria-label="' + lab + '" title="' + lab + '">' +
       '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="' + BOOKMARK_PATH + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
     '</button>' +
-    '<div class="head"><a class="ico" href="#mod=' + encodeURIComponent(m.f) + '" aria-label="Открыть описание: ' + esc(m.n) + '" title="Открыть описание">' + pixelIcon(m.n) + '</a><div><h3>' + esc(m.n) + '<em>v' + esc(m.v) + '</em></h3>' +
+    '<div class="head"><a class="ico" href="#mod=' + encodeURIComponent(m.f) + '" aria-label="Открыть описание: ' + esc(m.n) + '" title="Открыть описание">' + pixelIcon(m.n, groupOf(m), m.f) + '</a><div><h3>' + esc(m.n) + '<em>v' + esc(m.v) + '</em></h3>' +
     '<p class="by">автор: ' + esc(m.a) + ' · лицензия <b>' + esc(m.lic) + '</b> · ' + esc(m.g || "Fabric · 26.4.1") + '</p></div></div>' +
     '<p class="desc">' + esc(m.d) + '</p>' +
     (m.req ? '<p class="req">' + esc(m.req).replace("официальной странице Modrinth", '<a href="' + esc(m.reqUrl) + '" target="_blank" rel="noopener">официальной странице Modrinth ↗</a>') + '</p>' : "") +
@@ -1590,7 +1704,7 @@ function detailHTML(m, vi){
       }).join("") + '</div>'
     : "";
   return '<button class="detail-close" type="button" data-close="1" aria-label="Закрыть">×</button>' +
-    '<div class="detail-head"><span class="ico detail-ico">' + pixelIcon(m.n) + '</span><div>' +
+    '<div class="detail-head"><span class="ico detail-ico">' + pixelIcon(m.n, groupOf(m), m.f) + '</span><div>' +
       '<h2 class="detail-title" id="detailTitle">' + esc(m.n) + '<em id="detailVerBadge">v' + esc(ver.v) + '</em></h2>' +
       '<p class="by" id="detailBy">автор: ' + esc(m.a) + ' · лицензия <b>' + esc(m.lic) + '</b><span id="detailGame">' + (ver.g ? ' · ' + esc(ver.g) : "") + '</span></p>' +
     '</div></div>' +
