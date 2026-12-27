@@ -64,7 +64,7 @@ h1 .orange{color:var(--orange);text-shadow:0 0 44px rgba(255,106,19,.35)}
 .chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:var(--ink)}
 .count{margin:0 2px 14px;font-size:13px;color:#e2d8d0;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:18px;background:linear-gradient(180deg,rgba(23,17,14,.92),rgba(14,10,9,.92));border:1px solid rgba(255,255,255,.07);transition:border-color .18s,box-shadow .18s,transform .18s}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:18px;background:linear-gradient(180deg,rgba(23,17,14,.92),rgba(14,10,9,.92));border:1px solid rgba(255,255,255,.07);cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s}
 .card:hover{border-color:rgba(255,122,26,.45);box-shadow:0 18px 44px rgba(0,0,0,.5);transform:translateY(-3px)}
 .head{display:flex;gap:13px;align-items:flex-start}
 .ico{flex:none;width:72px;height:72px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,122,26,.22),rgba(255,90,10,.05));border:1px solid rgba(255,122,26,.32)}
@@ -130,6 +130,12 @@ body.modal-open{overflow:hidden}
 .detail-meta div{padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);min-width:0}
 .detail-meta span{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .detail-meta b{display:block;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--white);overflow-wrap:anywhere}
+.detail-versions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:20px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,122,26,.28);background:rgba(255,106,19,.07)}
+.ver-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-right:2px}
+.ver-opt{padding:9px 13px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#e8ded6;font:600 13px var(--font-body);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.ver-opt:hover{border-color:rgba(255,122,26,.6);color:#fff}
+.ver-opt.is-active{background:rgba(255,106,19,.22);border-color:var(--orange);color:var(--orange-hot)}
+.ver-opt:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .detail-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07)}
 .detail-actions .dl{font-size:13px;padding:13px 22px}
 .detail-link{font-size:13px;font-weight:700;color:#ffb27a;text-decoration:none}
@@ -517,11 +523,22 @@ var FILE_UPDATES = {
 "yet_another_config_lib_v3-3.8.2+1.21.1-fabric.jar": ["yet_another_config_lib_v3-3.9.12+26.4-fabric.jar","3.9.12+26.4-fabric",1127546,"Fabric · 26.4.1"]
 };
 FILES.forEach(function(m){
-  var u = FILE_UPDATES[m.f]; if (!u) return;
-  if (u[0]) m.f = u[0];
-  if (u[1]) m.v = u[1];
-  if (u[2]) m.s = u[2];
-  if (u[3]) m.g = u[3];
+  var prev = { f: m.f, v: m.v, s: m.s, g: m.g || "" };
+  var u = FILE_UPDATES[m.f];
+  if (!u){
+    m.versions = [{ f: m.f, v: m.v, s: m.s, g: m.g || "" }];
+    return;
+  }
+  if (u[0]){
+    if (u[1]) m.v = u[1];
+    if (u[2]) m.s = u[2];
+    if (u[3]) m.g = u[3];
+    m.f = u[0];
+    m.versions = [{ f: m.f, v: m.v, s: m.s, g: m.g || "" }, prev];
+  } else {
+    if (u[3]) m.g = u[3];
+    m.versions = [{ f: m.f, v: m.v, s: m.s, g: m.g || prev.g }];
+  }
 });
 
 function esc(s){ return String(s).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]; }); }
@@ -1130,7 +1147,7 @@ function cardHTML(m){
   var kb = Math.round(m.s / 1024) + " КБ";
   var ext = m.f.split(".").pop();
   var on = !!fav[m.f], lab = on ? "Убрать из избранного" : "В избранное";
-  return '<article class="card">' +
+  return '<article class="card" data-mod="' + esc(m.f) + '">' +
     '<button class="save-btn' + (on ? " is-saved" : "") + '" type="button" data-fav="' + esc(m.f) + '" aria-pressed="' + on + '" aria-label="' + lab + '" title="' + lab + '">' +
       '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="' + BOOKMARK_PATH + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
     '</button>' +
@@ -1184,6 +1201,12 @@ function favClick(e){
   if (activeGroup === "fav") render();
 }
 listEl.addEventListener("click", favClick);
+listEl.addEventListener("click", function(e){
+  if (e.target.closest("a,button,select,input,textarea,label")) return;
+  var card = e.target.closest(".card"); if (!card) return;
+  var f = card.getAttribute("data-mod"); if (!f) return;
+  window.location.hash = "mod=" + encodeURIComponent(f);
+});
 if (navFavEl){
   navFavEl.addEventListener("click", function(){
     activeGroup = "fav"; query = ""; qEl.value = "";
@@ -1195,25 +1218,42 @@ renderChips(); render(); updateFavUI();
 
 /* ---------- всплывающее окно описания мода (#mod=<файл>) ---------- */
 var detailEl = document.getElementById("detail"), detailCardEl = detailEl.querySelector(".detail-card");
-function detailHTML(m){
-  var kb = Math.round(m.s / 1024) + " КБ";
-  var ext = m.f.split(".").pop();
+var detailChoice = {}, detailCurrent = null;
+function modVersions(m){
+  return (m.versions && m.versions.length) ? m.versions : [{ f: m.f, v: m.v, s: m.s, g: m.g || "" }];
+}
+function versionOptionLabel(x, i){
+  return (i === 0 ? "Актуальная" : "Предыдущая") + (x.g ? " · " + x.g : "") + " · v" + x.v;
+}
+function detailHTML(m, vi){
+  var vs = modVersions(m);
+  vi = (vi >= 0 && vi < vs.length) ? vi : 0;
+  var ver = vs[vi];
+  var kb = Math.round(ver.s / 1024) + " КБ";
+  var ext = ver.f.split(".").pop();
   var on = !!fav[m.f], lab = on ? "Убрать из избранного" : "В избранное";
+  var verSel = vs.length > 1
+    ? '<div class="detail-versions" role="radiogroup" aria-label="Версия файла"><span class="ver-label">Версия</span>' +
+      vs.map(function(x, i){
+        return '<button type="button" class="ver-opt' + (i === vi ? ' is-active' : '') + '" data-ver="' + i + '" role="radio" aria-checked="' + (i === vi) + '">' + esc(versionOptionLabel(x, i)) + '</button>';
+      }).join("") + '</div>'
+    : "";
   return '<button class="detail-close" type="button" data-close="1" aria-label="Закрыть">×</button>' +
     '<div class="detail-head"><span class="ico detail-ico">' + pixelIcon(m.n) + '</span><div>' +
-      '<h2 class="detail-title" id="detailTitle">' + esc(m.n) + '<em>v' + esc(m.v) + '</em></h2>' +
-      '<p class="by">автор: ' + esc(m.a) + ' · лицензия <b>' + esc(m.lic) + '</b> · ' + esc(m.g || "Fabric · 26.4.1") + '</p>' +
+      '<h2 class="detail-title" id="detailTitle">' + esc(m.n) + '<em id="detailVerBadge">v' + esc(ver.v) + '</em></h2>' +
+      '<p class="by" id="detailBy">автор: ' + esc(m.a) + ' · лицензия <b>' + esc(m.lic) + '</b><span id="detailGame">' + (ver.g ? ' · ' + esc(ver.g) : "") + '</span></p>' +
     '</div></div>' +
     '<p class="detail-desc">' + esc(m.d) + '</p>' +
     (m.req ? '<p class="req detail-req">' + esc(m.req).replace("официальной странице Modrinth", '<a href="' + esc(m.reqUrl) + '" target="_blank" rel="noopener">официальной странице Modrinth ↗</a>') + '</p>' : "") +
+    verSel +
     '<div class="detail-meta">' +
-      '<div><span>Файл</span><b>' + esc(m.f) + '</b></div>' +
-      '<div><span>Размер</span><b>' + kb + ' · .' + esc(ext) + '</b></div>' +
-      '<div><span>Версия</span><b>' + esc(m.v) + '</b></div>' +
+      '<div><span>Файл</span><b id="detailFile">' + esc(ver.f) + '</b></div>' +
+      '<div><span>Размер</span><b id="detailSize">' + kb + ' · .' + esc(ext) + '</b></div>' +
+      '<div><span>Версия</span><b id="detailVersion">' + esc(ver.v) + '</b></div>' +
       '<div><span>Лицензия</span><b>' + esc(m.licId || m.lic) + '</b></div>' +
     '</div>' +
     '<div class="detail-actions">' +
-      '<a class="dl" href="' + encodeURI(m.f) + '" download="' + esc(m.f) + '"><span>Скачать .' + esc(ext) + ' ↓</span></a>' +
+      '<a class="dl" id="detailDl" href="' + encodeURI(ver.f) + '" download="' + esc(ver.f) + '"><span>Скачать .' + esc(ext) + ' ↓</span></a>' +
       '<button class="save-inline' + (on ? ' is-saved' : '') + '" type="button" data-fav="' + esc(m.f) + '" aria-pressed="' + on + '" aria-label="' + lab + '" title="' + lab + '">' +
         '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="' + BOOKMARK_PATH + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
         '<span class="save-label">' + (on ? "Убрать из избранного" : "В избранное") + '</span>' +
@@ -1222,8 +1262,35 @@ function detailHTML(m){
       (m.src ? '<a class="detail-link" href="' + esc(m.src) + '" target="_blank" rel="noopener">Исходный код ↗</a>' : "") +
     '</div>';
 }
+function applyDetailVersion(m, idx){
+  var vs = modVersions(m);
+  if (!(idx >= 0 && idx < vs.length)) idx = 0;
+  var ver = vs[idx];
+  var kb = Math.round(ver.s / 1024) + " КБ";
+  var ext = ver.f.split(".").pop();
+  detailChoice[m.f] = idx;
+  var em = detailCardEl.querySelector("#detailVerBadge"); if (em) em.textContent = "v" + ver.v;
+  var game = detailCardEl.querySelector("#detailGame"); if (game) game.textContent = ver.g ? " · " + ver.g : "";
+  var fEl = detailCardEl.querySelector("#detailFile"); if (fEl) fEl.textContent = ver.f;
+  var sEl = detailCardEl.querySelector("#detailSize"); if (sEl) sEl.textContent = kb + " · ." + ext;
+  var vEl = detailCardEl.querySelector("#detailVersion"); if (vEl) vEl.textContent = ver.v;
+  var dl = detailCardEl.querySelector("#detailDl");
+  if (dl){
+    dl.setAttribute("href", encodeURI(ver.f));
+    dl.setAttribute("download", ver.f);
+    var sp = dl.querySelector("span"); if (sp) sp.textContent = "Скачать ." + ext + " ↓";
+  }
+  var opts = detailCardEl.querySelectorAll(".ver-opt");
+  for (var j = 0; j < opts.length; j++){
+    var on = (parseInt(opts[j].getAttribute("data-ver"), 10) || 0) === idx;
+    opts[j].classList.toggle("is-active", on);
+    opts[j].setAttribute("aria-checked", String(on));
+  }
+}
 function openDetail(m){
-  detailCardEl.innerHTML = detailHTML(m);
+  detailCurrent = m;
+  var vi = detailChoice[m.f] || 0;
+  detailCardEl.innerHTML = detailHTML(m, vi);
   detailEl.hidden = false;
   document.body.classList.add("modal-open");
   detailCardEl.scrollTop = 0;
@@ -1234,6 +1301,7 @@ function closeDetail(){
   if (wasOpen){
     detailEl.hidden = true;
     detailCardEl.innerHTML = "";
+    detailCurrent = null;
     document.body.classList.remove("modal-open");
     render();
   }
@@ -1256,7 +1324,14 @@ function route(){
   closeDetail();
 }
 detailEl.addEventListener("click", favClick);
-detailEl.addEventListener("click", function(e){ if (e.target.closest("[data-close]")) closeDetail(); });
+detailEl.addEventListener("click", function(e){
+  var vb = e.target.closest("[data-ver]");
+  if (vb && detailCurrent){
+    applyDetailVersion(detailCurrent, parseInt(vb.getAttribute("data-ver"), 10) || 0);
+    return;
+  }
+  if (e.target.closest("[data-close]")) closeDetail();
+});
 document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !detailEl.hidden) closeDetail(); });
 window.addEventListener("hashchange", route);
 route();
