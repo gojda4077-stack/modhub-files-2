@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>ModHub Files — скачать моды, шейдеры и ресурс-паки для Minecraft 26.4.1</title>
-<meta name="description" content="ModHub Files — прямые ссылки на файлы модов, шейдеров и ресурс-паков Minecraft 26.4.1 с открытыми лицензиями: скачивание сразу с сайта, без переходов.">
+<meta name="color-scheme" content="dark light">
+<title>ModHub Files — моды, датапаки, шейдеры, ресурс-паки и карты для Minecraft 26.4.1</title>
+<meta name="description" content="ModHub Files — моды, датапаки, шейдеры, ресурс-паки и 100 карт Minecraft 26.4.1 с открытыми лицензиями: скачивание с сайта и Modrinth CDN.">
 <meta name="theme-color" content="#0b0807">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 22 7 12 12 2 7Z' fill='%237cc646'/%3E%3Cpath d='M2 7 12 12 12 22 2 17Z' fill='%237a5335'/%3E%3Cpath d='M22 7 12 12 12 22 22 17Z' fill='%235a3c26'/%3E%3C/svg%3E">
 <style>
@@ -167,6 +167,78 @@ body.modal-open{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.card,.chip,.dl,.ico,.detail-close,.save-inline{transition:none}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<style id="enhance-css">
+/* new UI: filters, builds, FAQ, modal extras, maps, theme, PWA */
+.select-row{display:flex;flex-wrap:wrap;gap:10px 14px}
+.sel{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.sel select{padding:9px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:#15100d;color:#fff8f2;font:600 13px var(--font-body);outline:none}
+.sel select:focus{border-color:var(--orange)}
+.tag-chips{gap:6px}
+.tag-chips .chip{padding:7px 12px;font-size:12px}
+.fav-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding-top:4px;border-top:1px solid rgba(255,255,255,.06)}
+.tool-btn{padding:8px 12px;border-radius:8px;border:1px solid rgba(255,122,26,.35);background:rgba(255,106,19,.08);color:#ffcf9e;font:700 12.5px var(--font-body);cursor:pointer;transition:background .15s,color .15s}
+.tool-btn:hover{background:rgba(255,106,19,.2);color:#fff}
+.fav-status{font-size:12.5px;color:#ffcf9e}
+.fav-link{flex:1 1 260px;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--line-orange);background:#120d0a;color:#fff8f2;font:12.5px var(--font-body)}
+.builds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.build-card{padding:22px;border-radius:18px;background:linear-gradient(180deg,rgba(23,17,14,.92),rgba(14,10,9,.92));border:1px solid rgba(255,255,255,.07)}
+.build-card h3{margin:0 0 8px;font-size:20px}
+.build-card p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.55}
+.build-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.build-list a{padding:5px 9px;border-radius:7px;border:1px solid rgba(255,122,26,.28);background:rgba(255,106,19,.07);color:#ffcf9e;font-size:12px;font-weight:600;text-decoration:none}
+.build-list a:hover{color:#fff;border-color:var(--orange)}
+.faq{margin-top:18px;display:grid;gap:10px}
+.faq details{padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(15,11,9,.82)}
+.faq summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--white)}
+.faq details p{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+.faq code{font-family:Consolas,"Courier New",monospace;font-size:.92em;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.07);color:#ffcf9e}
+.shots-box{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);padding:10px 14px}
+.shots-box summary{cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.shots-box .detail-shots{margin-top:10px}
+.detail-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.shot{display:block;aspect-ratio:16/10;border-radius:12px;border:1px solid rgba(255,255,255,.1);background-size:cover;background-position:center;background-color:#120d0a;text-decoration:none;transition:border-color .15s,transform .15s}
+.shot:hover{border-color:var(--orange);transform:translateY(-2px)}
+.detail-deps,.detail-similar{margin-top:18px}
+.detail-deps h3,.detail-similar h3{margin:0 0 9px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.dep-list,.similar-list{display:flex;flex-wrap:wrap;gap:8px}
+.dep-list a,.similar-list a{padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#ffcf9e;font-size:12.5px;font-weight:600;text-decoration:none}
+.dep-list a:hover,.similar-list a:hover{border-color:var(--orange);color:#fff}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{padding:3px 8px;border-radius:999px;border:1px solid rgba(255,122,26,.3);background:rgba(255,106,19,.08);color:#ffcf9e;font-size:11px;font-weight:700;letter-spacing:.02em}
+.map-shot{display:block;height:132px;border-radius:13px;border:1px solid rgba(255,255,255,.08);background-color:#170f0b;background-size:cover;background-position:center;background-image:radial-gradient(circle at 30% 25%,rgba(255,106,19,.28),transparent 60%),linear-gradient(145deg,rgba(255,122,26,.16),rgba(68,40,26,.12));transition:border-color .15s,filter .15s}
+.map-shot:hover{border-color:var(--orange);filter:brightness(1.08)}
+.map-card .head{padding-right:0}
+.theme-btn{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#ffcf9e;font-size:17px;line-height:1;cursor:pointer;flex:none}
+.theme-btn:hover{border-color:var(--orange);color:#fff}
+body.light{color:#24170f;background:linear-gradient(180deg,#fbf4ec 0%,#f4ebe1 50%,#efe4d9 100%)}
+body.light .veil{background:radial-gradient(ellipse at center,transparent 60%,rgba(255,255,255,.35) 100%)}
+body.light .site-header{background:linear-gradient(180deg,rgba(251,244,236,.94),rgba(251,244,236,.78));border-bottom-color:rgba(60,30,10,.1)}
+body.light .logo-text,body.light h1,body.light .sec-title,body.light .card h3,body.light .detail-title,body.light .build-card h3,body.light .step h3{color:#24170f}
+body.light .sub,body.light .desc,body.light .by,body.light .count,body.light .sec-note,body.light .steps p,body.light .note p,body.light .build-card p,body.light .faq details p,body.light .links,body.light .size,body.light .footer-inner{color:#5a4739}
+body.light .nav a{color:#4b382b}
+body.light .card,body.light .toolbar,body.light .step,body.light .build-card,body.light .faq details,body.light .detail-card{background:linear-gradient(180deg,#fffaf5,#f6ede3);border-color:rgba(80,40,10,.16);box-shadow:0 10px 28px rgba(80,40,10,.08)}
+body.light .hero{background:radial-gradient(640px 420px at 88% 20%,rgba(255,106,19,.18),transparent 64%),linear-gradient(100deg,rgba(255,250,245,.98) 0%,rgba(255,247,240,.94) 45%,rgba(255,240,228,.9) 100%);border-color:rgba(255,122,26,.25)}
+body.light .kicker{color:#b34700}
+body.light .search input,body.light .sel select,body.light .fav-link{background:#fff;color:#24170f;border-color:rgba(80,40,10,.2)}
+body.light .chip,body.light .tool-btn{background:#fff;color:#3e2b20;border-color:rgba(80,40,10,.2)}
+body.light .chip[aria-pressed="true"]{background:var(--orange);color:#160b04}
+body.light .req,body.light .note{background:rgba(255,106,19,.12);color:#7a3300}
+body.light .note a,body.light .req a,body.light .dl,body.light .links a,body.light .detail-link,body.light .footer-inner a,body.light .build-list a,body.light .dep-list a,body.light .similar-list a{color:#b54800}
+body.light .by b,body.light .card h3 em,body.light .detail-title em,body.light .tag,body.light .fav-status{color:#b54800}
+body.light .detail-backdrop{background:rgba(30,18,10,.45)}
+body.light .detail-close,body.light .save-btn,body.light .save-inline,body.light .theme-btn{background:#fff;color:#3e2b20;border-color:rgba(80,40,10,.2)}
+body.light .detail-meta div{background:rgba(80,40,10,.04);border-color:rgba(80,40,10,.12)}
+body.light .detail-meta b{color:#24170f}
+body.light .build-list a,body.light .dep-list a,body.light .similar-list a{background:rgba(255,106,19,.07);border-color:rgba(255,122,26,.3)}
+@media (max-width:760px){
+  .builds{grid-template-columns:1fr}
+  .detail-shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .theme-btn{order:5}
+  .map-shot{height:104px}
+}
+@media (prefers-reduced-motion:reduce){.shot,.map-shot{transition:none}}
+</style>
 </head>
 <body id="top">
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -183,33 +255,35 @@ body.modal-open{overflow:hidden}
     </a>
     <nav class="nav" aria-label="Навигация">
       <a href="#files">Файлы</a>
+      <a href="#builds">Сборки</a>
       <a href="#maps">Карты</a>
       <a href="#files" id="navFav" class="nav-fav">Избранное <b class="nav-badge" id="navFavCount" hidden>0</b></a>
-      <a href="#how">Как установить</a>
+      <a href="#guides">Гайды</a>
       <a href="#license">Лицензии</a>
       <a href="https://gojda4077-stack.github.io/modhub/" target="_blank" rel="noopener">Каталог ModHub ↗</a>
     </nav>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Переключить тему" title="Светлая тема">☀</button>
     <span class="pill"><i></i>скачать напрямую</span>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero" aria-labelledby="pageTitle">
-    <p class="kicker">Моды, шейдеры, паки и карты · Minecraft 26.4.1</p>
+    <p class="kicker">Моды, датапаки, шейдеры, паки и карты · Minecraft 26.4.1</p>
     <h1 id="pageTitle">СКАЧИВАЙ <span class="orange">НАПРЯМУЮ</span></h1>
-    <p class="sub">133 файла: моды, шейдеры и ресурс-паки с открытыми лицензиями — MIT, LGPL, BSD, GPL, AGPL, MPL, Apache, ISC, Unlicense и CC BY-NC-SA. Актуальные файлы лежат прямо на этом сайте, а дополнительные версии 1.21.11, 1.20 и 1.12.2 скачиваются напрямую с официального Modrinth CDN. Ниже — 100 карт Minecraft по жанрам.</p>
+    <p class="sub">148 файлов: 133 файла модов, шейдеров и ресурс-паков на сайте + 15 датапаков по ссылкам Modrinth CDN. Открытые лицензии — MIT, LGPL, BSD, GPL, AGPL, MPL, Apache, ISC, Unlicense и CC BY-NC-SA. Дополнительные версии 1.21.11, 1.20 и 1.12.2 скачиваются с Modrinth CDN. Ниже — подборки, карты и гайды.</p>
     <ul class="facts">
-      <li>133 файла</li>
+      <li>148 файлов</li>
       <li>100 карт</li>
-      <li>Контрольные суммы SHA-1 сверены</li>
+      <li>15 датапаков</li>
       <li>Только открытые лицензии</li>
     </ul>
   </section>
 
   <section class="section" id="files" aria-labelledby="filesTitle">
     <div class="sec-head">
-      <h2 class="sec-title" id="filesTitle">ФАЙЛЫ <span style="color:var(--orange)">МОДОВ</span></h2>
-      <p class="sec-note">Моды — для Fabric 26.4.1 (если мод пока поддерживает другую версию, она указана в его карточке), шейдеры — для Iris или OptiFine, ресурс-паки — для 26.4.1. Нажмите «Нажми сюда» в карточке — откроется окно с описанием и выбором версии; выберите версию и нажмите «Нажми сюда» ещё раз, чтобы скачать файл.</p>
+      <h2 class="sec-title" id="filesTitle">ФАЙЛЫ И <span style="color:var(--orange)">ДАТАПАКИ</span></h2>
+      <p class="sec-note">Моды — для Fabric, шейдеры — для Iris/OptiFine, ресурс-паки и датапаки — для указанных версий. Фильтруйте по версии, загрузчику и тегам, открывайте карточку для скриншотов, зависимостей и похожих файлов.</p>
     </div>
     <div class="toolbar">
       <label class="search">
@@ -217,16 +291,38 @@ body.modal-open{overflow:hidden}
         <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Поиск по названию, автору или описанию…" aria-label="Поиск по файлам модов">
       </label>
       <div class="chips" id="chips" role="group" aria-label="Фильтр по типу"></div>
+      <div class="select-row" aria-label="Фильтры и сортировка">
+        <label class="sel"><span>Версия</span><select id="verFilter"><option value="all">Все версии</option><option value="26.4.1">26.4.1</option><option value="1.21.11">1.21.11</option><option value="1.20">1.20</option><option value="1.12.2">1.12.2</option></select></label>
+        <label class="sel"><span>Загрузчик</span><select id="loaderFilter"><option value="all">Все</option><option value="fabric">Fabric</option><option value="iris">Iris / OptiFine</option><option value="datapack">Датапак</option><option value="pack">Ресурс-пак</option></select></label>
+        <label class="sel"><span>Сортировка</span><select id="sortBy"><option value="default">По умолчанию</option><option value="name">А–Я</option><option value="size-asc">Размер ↑</option><option value="size-desc">Размер ↓</option></select></label>
+      </div>
+      <div class="chips tag-chips" id="tagChips" role="group" aria-label="Теги"></div>
+      <div class="fav-tools">
+        <button class="tool-btn" type="button" id="favExport">Экспорт избранного</button>
+        <button class="tool-btn" type="button" id="favShare">Поделиться подборкой</button>
+        <button class="tool-btn" type="button" id="favImportBtn">Импорт</button>
+        <input type="file" id="favImportInput" accept=".json,application/json" aria-label="Файл избранного для импорта" hidden>
+        <span class="fav-status" id="favStatus" aria-live="polite"></span>
+        <input class="fav-link" id="favLinkOut" type="text" readonly hidden aria-label="Ссылка на подборку">
+      </div>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="grid" id="list"></div>
     <div class="empty" id="empty" hidden><span id="emptyText">Ничего не найдено. Попробуйте изменить запрос или сбросить фильтр.</span></div>
   </section>
 
+  <section class="section" id="builds" aria-labelledby="buildsTitle">
+    <div class="sec-head">
+      <h2 class="sec-title" id="buildsTitle">СБОРКИ <span style="color:var(--orange)">МОДОВ</span></h2>
+      <p class="sec-note">Готовые наборы для типичных задач: оптимизация, PvP, строительство и слабые ПК. Нажмите на мод в подборке, чтобы открыть его описание.</p>
+    </div>
+    <div class="builds" id="buildList"></div>
+  </section>
+
   <section class="section" id="maps" aria-labelledby="mapsTitle">
     <div class="sec-head">
       <h2 class="sec-title" id="mapsTitle">КАРТЫ <span style="color:var(--orange)">MINECRAFT</span></h2>
-      <p class="sec-note">100 карт в жанрах: скайблок, города, РП, паркур, прохождение, выживание, приключения, пазлы, хардкор, хоррор, PvP, мини-игры, прятки и зомби-апокалипсис. Карточки ведут на страницы карт на KLauncher.</p>
+      <p class="sec-note">100 карт в жанрах: скайблок, города, РП, паркур, прохождение, выживание, приключения, пазлы, хардкор, хоррор, PvP, мини-игры, прятки и зомби-апокалипсис. С превью, фильтром по версии и сортировкой; карточки ведут на страницы карт на KLauncher.</p>
     </div>
     <div class="toolbar">
       <label class="search">
@@ -234,15 +330,19 @@ body.modal-open{overflow:hidden}
         <input id="mapQ" type="search" autocomplete="off" spellcheck="false" placeholder="Поиск по названию, автору или жанру…" aria-label="Поиск по картам">
       </label>
       <div class="chips" id="mapChips" role="group" aria-label="Жанр карты"></div>
+      <div class="select-row" aria-label="Фильтры карт">
+        <label class="sel"><span>Версия MC</span><select id="mapVer"><option value="all">Все версии</option></select></label>
+        <label class="sel"><span>Сортировка</span><select id="mapSort"><option value="default">По умолчанию</option><option value="name">А–Я</option><option value="size-asc">Размер ↑</option><option value="size-desc">Размер ↓</option></select></label>
+      </div>
     </div>
     <p class="count" id="mapCount" aria-live="polite"></p>
     <div class="grid" id="mapList"></div>
     <div class="empty" id="mapEmpty" hidden><span id="mapEmptyText">Ничего не найдено. Попробуйте изменить запрос или сбросить фильтр.</span></div>
   </section>
 
-  <section class="section" id="how" aria-labelledby="howTitle">
+  <section class="section" id="guides" aria-labelledby="guidesTitle">
     <div class="sec-head">
-      <h2 class="sec-title" id="howTitle">КАК <span style="color:var(--orange)">УСТАНОВИТЬ</span></h2>
+      <h2 class="sec-title" id="guidesTitle">ГАЙДЫ И <span style="color:var(--orange)">УСТАНОВКА</span></h2>
       <p class="sec-note">Моды ставятся в папку mods, шейдеры — в shaderpacks, ресурс-паки — в resourcepacks. Iris Shaders требует Sodium — ссылка есть в его карточке.</p>
     </div>
     <div class="steps">
@@ -259,11 +359,18 @@ body.modal-open{overflow:hidden}
       <article class="step">
         <div class="step-num">03</div>
         <h3>Положите файлы в mods</h3>
-        <p>Откройте <code>%appdata%\.minecraft\mods</code> (Windows) или <code>~/Library/Application Support/minecraft/mods</code> (macOS), скопируйте туда все .jar и запускайте игру через профиль Fabric 26.4.1. Шейдеры (.zip) кладите в <code>shaderpacks</code>, ресурс-паки (.zip) — в <code>resourcepacks</code>, не распаковывая.</p>
+        <p>Откройте <code>%appdata%\.minecraft\mods</code> (Windows) или <code>~/Library/Application Support/minecraft/mods</code> (macOS), скопируйте туда все .jar и запускайте игру через профиль Fabric 26.4.1. Шейдеры (.zip) кладите в <code>shaderpacks</code>, ресурс-паки (.zip) — в <code>resourcepacks</code>, датапаки (.zip) — в <code>datapacks</code> вашего мира; не распаковывая.</p>
       </article>
     </div>
     <div class="note">
       <p><b>Про шейдеры:</b> Iris Shaders работает вместе с Sodium — скачайте Sodium на официальной странице <a href="https://modrinth.com/mod/sodium" target="_blank" rel="noopener">modrinth.com/mod/sodium ↗</a>, а сами шейдер-паки кладите в папку <code>shaderpacks</code>.</p>
+    </div>
+    <div class="faq" aria-label="Частые вопросы">
+      <details><summary>Как установить шейдеры Iris?</summary><p>Установите Fabric Loader, добавьте в <code>mods</code> Iris Shaders и Sodium, запустите игру, откройте Настройки → Графика → Наборы шейдеров и выберите скачанный .zip из папки <code>shaderpacks</code>.</p></details>
+      <details><summary>Куда класть ресурс-паки и датапаки?</summary><p>Ресурс-паки (.zip) — в <code>resourcepacks</code> и включите в настройках игры. Датапаки (.zip) — в папку <code>datapacks</code> внутри вашего мира (например, <code>.minecraft/saves/Мир/datapacks</code>), затем перезайдите в мир. Распаковывать архивы не нужно.</p></details>
+      <details><summary>Игра не запускается или вылетает — что делать?</summary><p>Проверьте, что установлена нужная версия Fabric и все моды поддерживают 26.4.1. Уберите несовместимые моды, проверьте наличие Fabric API и зависимостей из окна мода, посмотрите файл <code>logs/latest.log</code>.</p></details>
+      <details><summary>Почему у мода указаны версии 1.21.11, 1.20 или 1.12.2?</summary><p>Это дополнительные версии для старых сборок. Откройте окно мода, выберите нужную версию в блоке «Версия» и нажмите «Нажми сюда» — файл скачается с Modrinth CDN.</p></details>
+      <details><summary>Откуда файлы и безопасны ли они?</summary><p>Файлы на сайте взяты с Modrinth, их контрольные суммы SHA-1 сверены при загрузке; датапаки открываются по ссылкам Modrinth CDN, карты — на KLauncher. Полные лицензии и авторы — в <a href="LICENSES.md" target="_blank" rel="noopener">LICENSES.md</a>.</p></details>
     </div>
   </section>
 
@@ -694,7 +801,22 @@ var FILES = [
     proj:"https://modrinth.com/resourcepack/pvp-crosshair" },
   { n:"xali's Enhanced Vanilla", a:"xalixilax", f:"xali's Enhanced Vanilla -1.11.2b-rev.54d51d4.zip", v:"v1.11.2b", lic:"CC BY-NC 4.0", licId:"CC-BY-NC-4.0", s:807859, u:"https://cdn.modrinth.com/data/Srw5RQ6k/versions/dEGWry22/xali%27s%20Enhanced%20Vanilla%20-1.11.2b-rev.54d51d4.zip", g:"Ресурс-пак · 1.21",
     d:"Текстур-пак для тех, кто не любит текстур-паки — аккуратно улучшает ванильные текстуры.",
-    proj:"https://modrinth.com/resourcepack/xalis-enhanced-vanilla", src:"https://github.com/xalixilax/xali-s-Enhanced-Vanilla-16x" }
+    proj:"https://modrinth.com/resourcepack/xalis-enhanced-vanilla", src:"https://github.com/xalixilax/xali-s-Enhanced-Vanilla-16x" },
+  {"n":"Trek","a":"hotsuop","f":"Trek 26.4 B0.6.2.2.zip","v":"B0.6.2.2","lic":"MIT","licId":"MIT","s":5961306,"g":"Датапак · 26.4.1","d":"Новая генерация структур и построек для исследования ванильного мира.","proj":"https://modrinth.com/datapack/trek","u":"https://cdn.modrinth.com/data/h2jngREY/versions/EFOWTJsX/Trek%2026.4%20B0.6.2.2.zip","mc":["26.4","26.4.1"]},
+  {"n":"Elytra Trims","a":"KikuGie","f":"elytratrims-datapack-4.9.7.zip","v":"4.9.7+vanilla","lic":"LGPL-3.0","licId":"LGPL-3.0-or-later","s":49360,"g":"Датапак · 26.4.1","d":"Кастомизация элитр: отделка, узоры и баннеры прямо в игре.","proj":"https://modrinth.com/datapack/elytra-trims","u":"https://cdn.modrinth.com/data/XpzGz7KD/versions/pFRMxZxl/elytratrims-datapack-4.9.7.zip","mc":["1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","1.21.10","1.21.11","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"],"src":"https://codeberg.org/KikuGie/elytra-trims"},
+  {"n":"Lost Cities Modern Tweaks","a":"morriswmz","f":"lostcities-modern-tweaks-v7.0.0.zip","v":"7.0.0","lic":"MIT","licId":"MIT","s":347841,"g":"Датапак · 26.4.1","d":"Современные блоки и дополнительные здания для генерации Lost Cities.","proj":"https://modrinth.com/datapack/lost-cities-modern-tweaks","u":"https://cdn.modrinth.com/data/HdIQwHGq/versions/PG0phvE2/lostcities-modern-tweaks-v7.0.0.zip","mc":["26.4.1","26.4"]},
+  {"n":"Armor Stand Arms","a":"Jodek","f":"armor-stand-arms-v2.7.3.zip","v":"v2.7.3","lic":"MIT","licId":"MIT","s":42134,"g":"Датапак · 26.4.1","d":"Бронестойки автоматически получают руки при установке.","proj":"https://modrinth.com/datapack/armor-stand-arms","u":"https://cdn.modrinth.com/data/GWFnD2zx/versions/2a1b4QKo/armor-stand-arms-v2.7.3.zip","mc":["26.4","26.3","26.2","26.1.2","26.1.1","26.1","1.21.11","1.21.10","1.21.9","26.4.1-rc-1","26.4.1"],"src":"https://codeberg.org/jodeks-datapacks/armor-stand-arms"},
+  {"n":"Backpacks!","a":"EclipseStudios","f":"1.3.5-backpacks_dtpk-26.4.zip","v":"1.3.5","lic":"Apache-2.0","licId":"Apache-2.0","s":357463,"g":"Датапак · 26.4.1","d":"Красивые рюкзаки с покраской и улучшениями — переносной инвентарь.","proj":"https://modrinth.com/datapack/vanilla-backpacks","u":"https://cdn.modrinth.com/data/MGcd6kTf/versions/4H2qhEvh/1.3.5-backpacks_dtpk-26.4.zip","mc":["26.4","26.4.1"],"src":"https://github.com/Eclipse-Studios/backpacks"},
+  {"n":"2032 World Height","a":"Obydux","f":"2032-world-height.zip","v":"1.4+datapack","lic":"Unlicense","licId":"Unlicense","s":3397,"g":"Датапак · 26.4.1","d":"Увеличивает предел строительства по высоте до Y=2031 во всех измерениях.","proj":"https://modrinth.com/datapack/2032-world-height","u":"https://cdn.modrinth.com/data/JTNe4RSx/versions/wxst59x2/2032-world-height.zip","mc":["26.3","26.4","26.4.1"]},
+  {"n":"Default Skill Trees","a":"Pufferfish","f":"default_skill_trees-1.1-1.21.9.zip","v":"1.1","lic":"CC0-1.0","licId":"CC0-1.0","s":9523,"g":"Датапак · 26.4.1","d":"Стандартные деревья навыков для мода Pufferfish's Skills.","proj":"https://modrinth.com/datapack/default-skill-trees","u":"https://cdn.modrinth.com/data/4w7YR25f/versions/eMo1CjAc/default_skill_trees-1.1-1.21.9.zip","mc":["1.21.10","1.21.11","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4.1","26.4"]},
+  {"n":"Skippy Pearls","a":"Hexasan","f":"skippy_pearls_v2.0.zip","v":"v2.0+universal+Datapack","lic":"CC-BY-4.0","licId":"CC-BY-4.0","s":7033,"g":"Датапак · 26.4.1","d":"Эндер-жемчуг отскакивает от воды.","proj":"https://modrinth.com/datapack/skippy-pearls","u":"https://cdn.modrinth.com/data/KM7gMSY1/versions/ur6o81tI/skippy_pearls_v2.0.zip","mc":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2"]},
+  {"n":"Keep Head Names","a":"Fourmisain","f":"KeepHeadData_26.3.zip","v":"1.1.1","lic":"MIT","licId":"MIT","s":1297,"g":"Датапак · 26.4.1","d":"Сохраняет имена и описание (lore) на головах игроков.","proj":"https://modrinth.com/datapack/keepheadnames","u":"https://cdn.modrinth.com/data/2VmW47Rp/versions/foABnM8a/KeepHeadData_26.3.zip","mc":["26.3","26.4","26.4.1"],"src":"https://github.com/Fourmisain/KeepHeadNames"},
+  {"n":"No Enderman Grief","a":"Jodek","f":"no-enderman-grief-v3.1.2.zip","v":"v3.1.2","lic":"MIT","licId":"MIT","s":45305,"g":"Датапак · 26.4.1","d":"Эндермены больше не ломают и не крадут блоки.","proj":"https://modrinth.com/datapack/no-enderman-grief","u":"https://cdn.modrinth.com/data/ss02V75k/versions/27kLeVtF/no-enderman-grief-v3.1.2.zip","mc":["26.4","26.3","26.2","26.1.2","26.1.1","26.1","1.21.11","1.21.10","1.21.9","26.4.1"],"src":"https://codeberg.org/jodeks-datapacks/no-enderman-grief"},
+  {"n":"Jodek's Mob Heads","a":"Jodek","f":"mob-heads-v5.5.1.zip","v":"v5.5.1","lic":"MIT","licId":"MIT","s":3519657,"g":"Датапак · 26.2","d":"Каждый моб может дропнуть свою голову: настраиваемые шансы и достижения.","proj":"https://modrinth.com/datapack/mob-heads","u":"https://cdn.modrinth.com/data/82uI0waE/versions/prl6g088/mob-heads-v5.5.1.zip","mc":["26.2","26.1.2","26.1.1","26.1","1.21.11","1.21.10","1.21.9"],"src":"https://codeberg.org/jodeks-datapacks/mob-heads"},
+  {"n":"Better Babies","a":"GenMode","f":"better_babies.zip","v":"0.8.10","lic":"MIT","licId":"MIT","s":3278211,"g":"Датапак · 26.4.1","d":"Делает детёнышей мобов более милыми.","proj":"https://modrinth.com/datapack/better-babies","u":"https://cdn.modrinth.com/data/W9qgAZfz/versions/R368hHWV/better_babies.zip","mc":["26.1","26.1.1","26.1.2","26.2","26.3","26.4.1","26.4"]},
+  {"n":"Sleep","a":"Jodek","f":"sleep-v4.5.2.zip","v":"v4.5.2","lic":"MIT","licId":"MIT","s":44809,"g":"Датапак · 26.4.1","d":"Один игрок может уснуть за всех; показывает спящих и ускоряет время.","proj":"https://modrinth.com/datapack/sleep","u":"https://cdn.modrinth.com/data/WTzuSu8P/versions/VLuNTtf8/sleep-v4.5.2.zip","mc":["26.4","26.3","26.2","26.1.2","26.1.1","26.1","1.21.11","1.21.10","1.21.9","26.4.1"],"src":"https://codeberg.org/jodeks-datapacks/sleep"},
+  {"n":"Lucky Blocks","a":"lullaby","f":"Lucky Blocks v1.3.3 [26.3].zip","v":"1.3.3","lic":"AGPL-3.0","licId":"AGPL-3.0-or-later","s":70638,"g":"Датапак · 26.4.1","d":"Лаки-блоки в ванильном Minecraft без ресурс-пака.","proj":"https://modrinth.com/datapack/ly-lucky-blocks","u":"https://cdn.modrinth.com/data/eYz1XI70/versions/zbmz8DKR/Lucky%20Blocks%20v1.3.3%20%5B26.3%5D.zip","mc":["26.3","26.4.1","26.4"],"src":"https://github.com/lullaby6/data-packs"},
+  {"n":"Snowy Biomes: Enhanced","a":"e3l3rno","f":"snowy-biomes-enhanced-26.4-v2.6.zip","v":"2.6","lic":"LGPL-3.0","licId":"LGPL-3.0-only","s":219420,"g":"Датапак · 26.4.1","d":"Улучшенные снежные биомы: белеющая листва, плавный снег и другое.","proj":"https://modrinth.com/datapack/better-snowy-biome","u":"https://cdn.modrinth.com/data/qW8hUuD1/versions/ztgfpCwK/snowy-biomes-enhanced-26.4-v2.6.zip","mc":["26.4.1","26.4"]}
 ];
 
 /* обновление файлов до актуальных версий под Minecraft 26.4.1 (и максимально свежие доступные для остальных) */
@@ -906,6 +1028,166 @@ FILES.forEach(function(m){
   var extra = (typeof VERSION_OPTIONS !== "undefined" && VERSION_OPTIONS[m.f]) ? VERSION_OPTIONS[m.f] : [];
   m.versions = [cur].concat(extra);
 });
+
+var ENHANCE = {
+  "iris-fabric-1.12.5+mc26.4.1.jar": {"shots":[["https://cdn.modrinth.com/data/YL57xq9U/images/17f09a3d424d6e2005fcecc81838780a6847f8ce_350.webp","https://cdn.modrinth.com/data/YL57xq9U/images/d382106b9a2b943d06107c31c139c77849f1a0e8.png","A nice sunset"],["https://cdn.modrinth.com/data/YL57xq9U/images/44245979cecbf237a3b26f375a0dc4f3a21dcf3d_350.webp","https://cdn.modrinth.com/data/YL57xq9U/images/2fbd04f5d123577696e29b28bb7981a2bc95a0c8.png","Wide Mountain"],["https://cdn.modrinth.com/data/YL57xq9U/images/d69f13ea9889652c02f8cf91a3e55c8ef7cd6316_350.webp","https://cdn.modrinth.com/data/YL57xq9U/images/1c3d0dfbedf31dbee4e30e20c5329e5db9a881ae.png","Crying Obsidian Sky"]],"cats":["decoration","optimization"],"deps":[["Sodium","https://modrinth.com/mod/sodium",true]],"tags":["graphics"]},
+  "lithium-fabric-0.27.1+mc26.4.jar": {"shots":[],"cats":["optimization"],"deps":[],"tags":["performance"]},
+  "modmenu-22.0.0-rc.3.jar": {"shots":[["https://cdn.modrinth.com/data/mOgUt4GM/images/70fd54b0579f2de3ac45fa9650aca2ec8ff0882b_350.webp","https://cdn.modrinth.com/data/mOgUt4GM/images/ec97a9f09bc750dd7895414eac14f6252ca47621.png","Mod Menu Banner"],["https://cdn.modrinth.com/data/mOgUt4GM/images/92397b510671ef89974665cfa6309c5da081b8f8_350.webp","https://cdn.modrinth.com/data/mOgUt4GM/images/155dd2b006883b168b1279ec0ff21e753946518b.png","Mod Menu v11 Screenshot"],["https://cdn.modrinth.com/data/mOgUt4GM/images/5726bbaf7d0ea53e55b6e666af5d3e1861758334.png","https://cdn.modrinth.com/data/mOgUt4GM/images/5726bbaf7d0ea53e55b6e666af5d3e1861758334.png","Mod Menu"]],"cats":["utility"],"deps":[["Text Placeholder API","https://modrinth.com/mod/placeholder-api",true],["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "MouseTweaks-fabric-mc26.4-2.32.jar": {"shots":[],"cats":["storage","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "appleskin-fabric-mc26.4-3.0.10.jar": {"shots":[],"cats":["food","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "cullleaves-fabric-4.1.2+26.4.jar": {"shots":[["https://cdn.modrinth.com/data/GNxdLCoP/images/c73adc008394b5309576da02a7ae7edbed51010e_350.webp","https://cdn.modrinth.com/data/GNxdLCoP/images/f99b5d1296026b957c4bb9affdf7be4fc72cd8e3.png","Leaves with culling enabled"],["https://cdn.modrinth.com/data/GNxdLCoP/images/83f309920921914a8c9ba2fc4c4fff76f3096122_350.webp","https://cdn.modrinth.com/data/GNxdLCoP/images/83f309920921914a8c9ba2fc4c4fff76f3096122.png","The included 'Smart Leaves' pack"]],"cats":["optimization"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["performance"]},
+  "freecam-fabric-1.6.1+mc26.4.jar": {"shots":[],"cats":["utility"],"deps":[],"tags":["pvp","qol"]},
+  "modernfix-fabric-5.25.1-mc1.21.1.jar": {"shots":[["https://cdn.modrinth.com/data/nmDcB62a/images/9d42b40a72ac5354649791dd9515e8fac6b1834e_350.webp","https://cdn.modrinth.com/data/nmDcB62a/images/e9e46236d19c109f147bee72cededf4176c8a657.png","Lower memory usage"],["https://cdn.modrinth.com/data/nmDcB62a/images/2decaf4ab22bd38aa4ca39424bc1ec007fb70366_350.webp","https://cdn.modrinth.com/data/nmDcB62a/images/3c7be090404ebfed497b04aec8b4cd7cc1aac7ca.png",""]],"cats":["optimization","utility"],"deps":[],"tags":["performance"]},
+  "zoomify-2.17.2+mc26.4-universal.jar": {"shots":[["https://cdn.modrinth.com/data/w7ThoJFB/images/58587830dc7f5af65dca92af567d0e7906c54fda_350.webp","https://cdn.modrinth.com/data/w7ThoJFB/images/58587830dc7f5af65dca92af567d0e7906c54fda.webp","Zoom Example"]],"cats":["utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false],["YetAnotherConfigLib (YACL)","#mod=yet_another_config_lib_v3-3.9.12%2B26.4-fabric.jar",false],["Fabric Language Kotlin","https://modrinth.com/mod/fabric-language-kotlin",true],["KotlinLangForge","https://modrinth.com/mod/kotlin-lang-forge",true]],"tags":["graphics","pvp","qol"]},
+  "litematica-fabric-26.4.1-0.30.2.jar": {"shots":[["https://cdn.modrinth.com/data/bEpr0Arc/images/d4ccfcc269913e1da964cea3faad2328d0d1d9c1_350.webp","https://cdn.modrinth.com/data/bEpr0Arc/images/b2923b6fc497d8593246173468afb12aac83eec5.png","Material List Screen"],["https://cdn.modrinth.com/data/bEpr0Arc/images/d74e098eae116d3e28cf1ea74b9eaecf8d0ace8a_350.webp","https://cdn.modrinth.com/data/bEpr0Arc/images/6d3166863af5065598dac8f7dd6c1de9ebcb57a2.png","Material List HUD"],["https://cdn.modrinth.com/data/bEpr0Arc/images/c0ada999d888361d407e3dd04fad54bde6f2dc30_350.webp","https://cdn.modrinth.com/data/bEpr0Arc/images/8f3ec5ada9072619adc7853afea50e6b2dae3daf.png","Schematic Verifier Screen"]],"cats":["utility"],"deps":[["MaLiLib","https://modrinth.com/mod/malilib",true]],"tags":["build","qol"]},
+  "FallingTree-26.4.1-25.jar": {"shots":[],"cats":["utility"],"deps":[],"tags":["build","qol"]},
+  "carryon-fabric-26.4-2.13.1.jar": {"shots":[["https://cdn.modrinth.com/data/joEfVgkn/images/f5680a9c61d2832a006a4deb368943da5447ca8f_350.webp","https://cdn.modrinth.com/data/joEfVgkn/images/f0d53055c028635bc870db4956182099aa86ffce.png","Carrying a block from Actually Additions"],["https://cdn.modrinth.com/data/joEfVgkn/images/04ec2ebe857c9e607abd7a61572ade35e8398d60_350.webp","https://cdn.modrinth.com/data/joEfVgkn/images/958cb77e131078111c854cbc4d4d008da23fd5e0.png","Carrying a chest"],["https://cdn.modrinth.com/data/joEfVgkn/images/3268c845f023a98e8dc95249cac16396c70b5413_350.webp","https://cdn.modrinth.com/data/joEfVgkn/images/7f8a3e56fbe95513d92a65cc8f10784a1e31dd6a.png","Carrying a Wolf"]],"cats":["game-mechanics","storage","transportation","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["build","qol"]},
+  "sound-physics-remastered-fabric-1.5.5+26.4.1.jar": {"shots":[],"cats":["adventure","utility"],"deps":[],"tags":["graphics"]},
+  "sodium-extra-fabric-0.9.10+mc26.4.1.jar": {"shots":[],"cats":["cursed","optimization","utility"],"deps":[["Sodium","https://modrinth.com/mod/sodium",true]],"tags":["performance"]},
+  "reeses-sodium-options-fabric-2.2.9+mc26.4.jar": {"shots":[["https://cdn.modrinth.com/data/Bh37bMuy/images/ef92f9dbadd953c9acfbc0a5246921a8226dac1c_350.webp","https://cdn.modrinth.com/data/Bh37bMuy/images/ef92f9dbadd953c9acfbc0a5246921a8226dac1c.png","Default"],["https://cdn.modrinth.com/data/Bh37bMuy/images/0d3a148aad2cc5e33ea77308e533f432567b49db_350.webp","https://cdn.modrinth.com/data/Bh37bMuy/images/0d3a148aad2cc5e33ea77308e533f432567b49db.png","Disabled Color Themes"],["https://cdn.modrinth.com/data/Bh37bMuy/images/3537476814a78b92bad8e258af3a87408b8f5617_350.webp","https://cdn.modrinth.com/data/Bh37bMuy/images/3537476814a78b92bad8e258af3a87408b8f5617.png","Disabled Version Labels"]],"cats":["utility"],"deps":[["Sodium","https://modrinth.com/mod/sodium",true]],"tags":["performance"]},
+  "continuity-3.0.1+26.3.jar": {"shots":[],"cats":["decoration","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["graphics"]},
+  "entity_model_features-3.3.16-26.4-fabric.jar": {"shots":[["https://cdn.modrinth.com/data/4I1XuqiY/images/0d52b75f8798bf5b66da4462a996e30b9857e592_350.webp","https://cdn.modrinth.com/data/4I1XuqiY/images/a243ddc1979faacf3745a6fa74d6e46218f1dff9.png","pig2"],["https://cdn.modrinth.com/data/4I1XuqiY/images/092d4ec0365dce5573f13b07bc33f48bbde1dc5b_350.webp","https://cdn.modrinth.com/data/4I1XuqiY/images/9afb8d0168dfc5ce99b2d3796b114a2d6986dcd3.png","Custom player model - posing"],["https://cdn.modrinth.com/data/4I1XuqiY/images/aa95c26e40d7e935785c7c4e2a4a4011430b9701_350.webp","https://cdn.modrinth.com/data/4I1XuqiY/images/2f32dbeadc25e46ef6c56f0e47e5eb5d305c8ea2.png","Fresh Animations 1.8 - working"]],"cats":["mobs","utility","decoration"],"deps":[["[ETF] Entity Texture Features","#mod=entity_texture_features-7.2.10-26.4-fabric.jar",false]],"tags":["qol"]},
+  "entity_texture_features-7.2.10-26.4-fabric.jar": {"shots":[["https://cdn.modrinth.com/data/BVzZfTc1/images/5260909bc44abcade39ce46ec57d0edf6107ffb0_350.webp","https://cdn.modrinth.com/data/BVzZfTc1/images/5260909bc44abcade39ce46ec57d0edf6107ffb0.png","examples"],["https://cdn.modrinth.com/data/BVzZfTc1/images/525bb5f97b5122cb4d72c9bc5b6b56e0c4f9b8ec.png","https://cdn.modrinth.com/data/BVzZfTc1/images/525bb5f97b5122cb4d72c9bc5b6b56e0c4f9b8ec.png","skin features example"],["https://cdn.modrinth.com/data/BVzZfTc1/images/a09dfc1fb6a3a41b0bb296b8fad7a1f332c2ac62_350.webp","https://cdn.modrinth.com/data/BVzZfTc1/images/bfb592538f8206a6a2d72d19c90714bea91b0e07.png","Kinetic hosting"]],"cats":["decoration","utility"],"deps":[],"tags":["qol"]},
+  "Jade-mc26.4-Fabric-26.4.3.jar": {"shots":[["https://cdn.modrinth.com/data/nvQzSEkH/images/4b47304960861088536652dfcc9dbf42ef59ce5e.png","https://cdn.modrinth.com/data/nvQzSEkH/images/4b47304960861088536652dfcc9dbf42ef59ce5e.png","Item storage"],["https://cdn.modrinth.com/data/nvQzSEkH/images/0bf8da81675d890d2bccba0ed0f51a0fabef5267.png","https://cdn.modrinth.com/data/nvQzSEkH/images/0bf8da81675d890d2bccba0ed0f51a0fabef5267.png","Redstone support"],["https://cdn.modrinth.com/data/nvQzSEkH/images/25295e11ad9a003df27cea972bffb1c1323d5e52.png","https://cdn.modrinth.com/data/nvQzSEkH/images/25295e11ad9a003df27cea972bffb1c1323d5e52.png","Horse stats"]],"cats":["utility","library"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "chat_heads-1.3.5-fabric-26.4.jar": {"shots":[["https://cdn.modrinth.com/data/Wb5oqrBJ/images/fd0ce2a3eeff2bfb68e0cac9bcd5f116202e2427.png","https://cdn.modrinth.com/data/Wb5oqrBJ/images/fd0ce2a3eeff2bfb68e0cac9bcd5f116202e2427.png","Before Line"],["https://cdn.modrinth.com/data/Wb5oqrBJ/images/cdc4ed5d0e7d341ba07785a666a686fe21ed9b8c_350.webp","https://cdn.modrinth.com/data/Wb5oqrBJ/images/cdc4ed5d0e7d341ba07785a666a686fe21ed9b8c.png","3Dness"],["https://cdn.modrinth.com/data/Wb5oqrBJ/images/f91872038d1499978e27f1f81684e41cb32db8e9.png","https://cdn.modrinth.com/data/Wb5oqrBJ/images/f91872038d1499978e27f1f81684e41cb32db8e9.png","Before Name"]],"cats":["decoration","social"],"deps":[],"tags":["qol"]},
+  "e4mc-fabric-6.2.3-modern.jar": {"shots":[],"cats":["social","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "veinminer-fabric-2.14.1.jar": {"shots":[["https://cdn.modrinth.com/data/OhduvhIc/images/5acfafbf81a06e44c1c10a288279a2a379c31662.gif","https://cdn.modrinth.com/data/OhduvhIc/images/5acfafbf81a06e44c1c10a288279a2a379c31662.gif","Block Groups"],["https://cdn.modrinth.com/data/OhduvhIc/images/f4c0ad7fa3b8b579753c1f757e80151798717c68.gif","https://cdn.modrinth.com/data/OhduvhIc/images/f4c0ad7fa3b8b579753c1f757e80151798717c68.gif","Veinminer Effect"],["https://cdn.modrinth.com/data/OhduvhIc/images/5ed63b5c5bfffadc782bde4a140ec8674f2d49a4.png","https://cdn.modrinth.com/data/OhduvhIc/images/5ed63b5c5bfffadc782bde4a140ec8674f2d49a4.png","Banner"]],"cats":["equipment","game-mechanics","utility","cursed","technology"],"deps":[["Fabric Language Kotlin","https://modrinth.com/mod/fabric-language-kotlin",true],["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["build","qol"]},
+  "AccurateBlockPlacement-Reborn-1.4.13+mc-26.3-26.4.jar": {"shots":[["https://cdn.modrinth.com/data/kzwxhsjp/images/dc8101e79d3b912dd4784fe460c8b22f438a2563_350.webp","https://cdn.modrinth.com/data/kzwxhsjp/images/87757576994efa4cdea2ba35929deed096fff63f.png","Mod Showcase Still"],["https://cdn.modrinth.com/data/kzwxhsjp/images/94a4de623aca8c5afdc07edca76ed663127d93b2.gif","https://cdn.modrinth.com/data/kzwxhsjp/images/94a4de623aca8c5afdc07edca76ed663127d93b2.gif","Mod Showcase"]],"cats":["game-mechanics","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["build","qol"]},
+  "PatPat-1.3.3+26.4+fabric.jar": {"shots":[["https://cdn.modrinth.com/data/dw7LChq9/images/36eccdc1018fa8432f3e003cb500b0457e1383ab_350.webp","https://cdn.modrinth.com/data/dw7LChq9/images/36eccdc1018fa8432f3e003cb500b0457e1383ab.webp","Banner v1"],["https://cdn.modrinth.com/data/dw7LChq9/images/023219bd796527e960d28cf91d2db2470458dcc9_350.webp","https://cdn.modrinth.com/data/dw7LChq9/images/023219bd796527e960d28cf91d2db2470458dcc9.webp","Patting Fish"],["https://cdn.modrinth.com/data/dw7LChq9/images/6645593e4bc0d01bdf9516a9ad12fc4bde8e2a73_350.webp","https://cdn.modrinth.com/data/dw7LChq9/images/6645593e4bc0d01bdf9516a9ad12fc4bde8e2a73.webp","Patting Friend"]],"cats":["cursed","mobs","social","decoration","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["build","qol"]},
+  "mellow-3.5.1.zip": {"shots":[["https://cdn.modrinth.com/data/BUxf36AP/images/df1fcff4703e11d9f45c49658699068ba6478362_350.webp","https://cdn.modrinth.com/data/BUxf36AP/images/b2c0f12ee532c026930cd03390c101dcebd0d2e8.png",""],["https://cdn.modrinth.com/data/BUxf36AP/images/b17fd16806b3c89970687bbef003d69e4e86bdc2_350.webp","https://cdn.modrinth.com/data/BUxf36AP/images/440a5d10b803ec4bb58fd0913cbfaf72c0ea92f1.png",""],["https://cdn.modrinth.com/data/BUxf36AP/images/48b170eabc4c7d4696117645cacc972e0dfe9d82_350.webp","https://cdn.modrinth.com/data/BUxf36AP/images/f8b9fda5f7ae483cd47971b85d28416a6f298a1d.png",""]],"cats":["atmosphere","fantasy","potato","bloom"],"deps":[],"tags":["graphics"]},
+  "makeup-ultra-fast-9.6b.zip": {"shots":[["https://cdn.modrinth.com/data/izsIPI7a/images/732391d62be670e515230820ef596bc0df5549d4_350.webp","https://cdn.modrinth.com/data/izsIPI7a/images/921bc83a354e2e3b66de9f7348a95af72e99e30e.jpeg","MakeUp 8.x"],["https://cdn.modrinth.com/data/izsIPI7a/images/eb2673d1b6d4976537f9c615c476b3f541de37ad_350.webp","https://cdn.modrinth.com/data/izsIPI7a/images/74ba2f7928155d65f601f60cec903979e39588b8.jpeg","Town"],["https://cdn.modrinth.com/data/izsIPI7a/images/2613eff50caef14bda92fd1da38741d38670c68b_350.webp","https://cdn.modrinth.com/data/izsIPI7a/images/bdd03d7b879fe8c030062f8e9d3d46eead3e5c25.jpeg","Lake - Daylight"]],"cats":["potato","semi-realistic","shadows","atmosphere","bloom","fantasy","foliage","low"],"deps":[],"tags":["graphics"]},
+  "new-glowing-ores-2.0-1.21-border.zip": {"shots":[["https://cdn.modrinth.com/data/oL18adaQ/images/888ea09dc35f83ec0abc688e5aaac28fe509c53d_350.webp","https://cdn.modrinth.com/data/oL18adaQ/images/888ea09dc35f83ec0abc688e5aaac28fe509c53d.png","Deepslate emerald ore"],["https://cdn.modrinth.com/data/oL18adaQ/images/293c5b6ac00a647d39a47afc369c5ad7234f471f_350.webp","https://cdn.modrinth.com/data/oL18adaQ/images/293c5b6ac00a647d39a47afc369c5ad7234f471f.png","Deepslate diamond ore"],["https://cdn.modrinth.com/data/oL18adaQ/images/e9e4b9e250431a2e2108b6a821c536d0c58a56ef_350.webp","https://cdn.modrinth.com/data/oL18adaQ/images/e9e4b9e250431a2e2108b6a821c536d0c58a56ef.png","Deepslate iron ore"]],"cats":["blocks","decoration","utility","16x","modded","tweaks","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "better-leaves-9.6.zip": {"shots":[["https://cdn.modrinth.com/data/uvpymuxq/images/769f109a7d5a753ea93c8520bbaaace9f3059ea2_350.webp","https://cdn.modrinth.com/data/uvpymuxq/images/769f109a7d5a753ea93c8520bbaaace9f3059ea2.jpeg","Enter the Dappled Forest"],["https://cdn.modrinth.com/data/uvpymuxq/images/29429796c741fb6dcde86a8f4a17034135d56686_350.webp","https://cdn.modrinth.com/data/uvpymuxq/images/eb25ed9b51d7e1c6722629f1c7c14331732d9012.png","Extensive Mod Compatibility"],["https://cdn.modrinth.com/data/uvpymuxq/images/f77ee8c99782e2f5b1754fb8189acf70bb4ed2ca_350.webp","https://cdn.modrinth.com/data/uvpymuxq/images/64fcef994f8efdf9cc03028689302e32d40a9e36.jpeg","Perfect for cinematics"]],"cats":["models","realistic","vanilla-like","modded","tweaks"],"deps":[],"tags":["graphics"]},
+  "marlowww-plus-1.21.11.zip": {"shots":[["https://cdn.modrinth.com/data/roQwWt6y/images/07dee7170c6817e73410f647a19c1568112c88f0_350.webp","https://cdn.modrinth.com/data/roQwWt6y/images/07dee7170c6817e73410f647a19c1568112c88f0.png","Marlowww Pack"]],"cats":["32x","combat","fonts","blocks","decoration","equipment","gui","themed"],"deps":[],"tags":["graphics"]},
+  "Fast Better Grass.zip": {"shots":[["https://cdn.modrinth.com/data/dspVZXKP/images/0d10827b2f42346f1ae7420e797ad34b4e2c881a_350.webp","https://cdn.modrinth.com/data/dspVZXKP/images/e9584118adb3e46eda88564bcee9b8c955ef48ff.png","Supported blocks"],["https://cdn.modrinth.com/data/dspVZXKP/images/ecdba620a0e62fcdae0b14cb467cab0bcaab26c7_350.webp","https://cdn.modrinth.com/data/dspVZXKP/images/7428f15c6dc5c9c7627df2706896bee569113dde.png","Supported blocks"],["https://cdn.modrinth.com/data/dspVZXKP/images/44b46fae71c21058a904311d99f63d4881d24b1c_350.webp","https://cdn.modrinth.com/data/dspVZXKP/images/331e0145f1969df5f38c94a597f9bdb457e29db2.png","Village"]],"cats":["decoration","models","tweaks","128x","16x","256x","32x","48x"],"deps":[],"tags":["graphics"]},
+  "Default-Dark-Mode-26.4-2026.12.0.zip": {"shots":[["https://cdn.modrinth.com/data/6SLU7tS5/images/72dad114b1d88964780d933d83e31e382c37cc48_350.webp","https://cdn.modrinth.com/data/6SLU7tS5/images/a58f52d97dfd0df8f5b5c22f2856955a088bf5b5.png",""],["https://cdn.modrinth.com/data/6SLU7tS5/images/aaee235fb4b1bb64bf0393d46b444e7aaf0c2526_350.webp","https://cdn.modrinth.com/data/6SLU7tS5/images/aaee235fb4b1bb64bf0393d46b444e7aaf0c2526.png","Title Screen"],["https://cdn.modrinth.com/data/6SLU7tS5/images/94b76598aa76061ad707c0bf7a6b09c3cf99556d_350.webp","https://cdn.modrinth.com/data/6SLU7tS5/images/94b76598aa76061ad707c0bf7a6b09c3cf99556d.png","Loading Screen"]],"cats":["gui","modded","vanilla-like","16x","core-shaders","simplistic","themed","tweaks"],"deps":[],"tags":["graphics"]},
+  "fabric-api-0.170.1+26.4.1.jar": {"shots":[],"cats":["library"],"deps":[],"tags":["qol"]},
+  "ferritecore-9.0.0-fabric.jar": {"shots":[],"cats":["optimization","utility"],"deps":[],"tags":["performance"]},
+  "ImmediatelyFast-Fabric-1.18.1+26.4.1.jar": {"shots":[],"cats":["optimization"],"deps":[],"tags":["performance"]},
+  "cloth-config-fabric-26.4.173.jar": {"shots":[["https://cdn.modrinth.com/data/9s6osm5g/images/baa0dc605540953f5262f24109ec7837c090a04c.png","https://cdn.modrinth.com/data/9s6osm5g/images/baa0dc605540953f5262f24109ec7837c090a04c.png","Example Config Screen"]],"cats":["library"],"deps":[],"tags":["qol"]},
+  "architectury-fabric-23.3.6.jar": {"shots":[],"cats":["library"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "moreculling-fabric-26.4-1.10.0-beta.1.jar": {"shots":[["https://cdn.modrinth.com/data/51shyZVL/images/0bf9a362086fc489a48c89aa97ece4ba3000f53f_350.webp","https://cdn.modrinth.com/data/51shyZVL/images/0bf9a362086fc489a48c89aa97ece4ba3000f53f.png","[Vanilla] Block Culling"],["https://cdn.modrinth.com/data/51shyZVL/images/4c966271f02d0a7713069e94c933406e8e5b9097_350.webp","https://cdn.modrinth.com/data/51shyZVL/images/de0105f432d0eafe919947cca1d2164e37f419dc.png","[MoreCulling] Block Culling"],["https://cdn.modrinth.com/data/51shyZVL/images/80416ac9e448a2294495ca7fb7a6c73a30da4fc8_350.webp","https://cdn.modrinth.com/data/51shyZVL/images/80416ac9e448a2294495ca7fb7a6c73a30da4fc8.png","[Vanilla] Map Culling"]],"cats":["library","optimization","utility"],"deps":[["Cloth Config API","#mod=cloth-config-fabric-26.4.173.jar",false]],"tags":["performance"]},
+  "dynamic-fps-3.11.11+minecraft-26.4.0-fabric.jar": {"shots":[["https://cdn.modrinth.com/data/LQ3K71Q1/images/c573174da856093809d5fba6a36539fcf986c40b.png","https://cdn.modrinth.com/data/LQ3K71Q1/images/c573174da856093809d5fba6a36539fcf986c40b.png","Main Config Screen"],["https://cdn.modrinth.com/data/LQ3K71Q1/images/dec5db3fb1b64d8e95292a9c93fa257e2dd0aaa2.png","https://cdn.modrinth.com/data/LQ3K71Q1/images/dec5db3fb1b64d8e95292a9c93fa257e2dd0aaa2.png","Per Status Config"],["https://cdn.modrinth.com/data/LQ3K71Q1/images/e8cc9af2ed7fced3b342f82e94f65fdde63eca17.png","https://cdn.modrinth.com/data/LQ3K71Q1/images/e8cc9af2ed7fced3b342f82e94f65fdde63eca17.png","Sound Categories"]],"cats":["management","optimization","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["performance"]},
+  "krypton-0.3.3.jar": {"shots":[],"cats":["optimization","utility"],"deps":[],"tags":["performance"]},
+  "language-reload-1.7.8+26.3.jar": {"shots":[["https://cdn.modrinth.com/data/uLbm7CG6/images/926db41c3a630e8cbe3491a3dcb0d9dca4d61013.gif","https://cdn.modrinth.com/data/uLbm7CG6/images/926db41c3a630e8cbe3491a3dcb0d9dca4d61013.gif","Switching"],["https://cdn.modrinth.com/data/uLbm7CG6/images/22abcabc8352aaf2f8b6852cdd0e04ac323b0753.gif","https://cdn.modrinth.com/data/uLbm7CG6/images/22abcabc8352aaf2f8b6852cdd0e04ac323b0753.gif","Searching"],["https://cdn.modrinth.com/data/uLbm7CG6/images/d254fe9c1c4329e1942c6fb55df07dd089befab2_350.webp","https://cdn.modrinth.com/data/uLbm7CG6/images/d254fe9c1c4329e1942c6fb55df07dd089befab2.png","Multilingual Item Search"]],"cats":["optimization","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "Clumps-fabric-26.4.1-26.4.1.1.jar": {"shots":[],"cats":["storage","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["performance","qol"]},
+  "Searchables-fabric-26.4.1-1.0.1.jar": {"shots":[],"cats":["library","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "Controlling-fabric-26.4.1-26.4.1.jar": {"shots":[],"cats":["utility"],"deps":[["Searchables","#mod=Searchables-fabric-26.4.1-1.0.1.jar",false],["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "shulkerboxtooltip-fabric-5.4.4+26.4.jar": {"shots":[["https://cdn.modrinth.com/data/2M01OLQq/images/f6884b3a8e2e15f461d92319a40556b8e6318a6c_350.webp","https://cdn.modrinth.com/data/2M01OLQq/images/a90b59a21b4694d688010dedb4ce4a26321d9beb.png","Compact Preview"],["https://cdn.modrinth.com/data/2M01OLQq/images/d1b03a93579cee0fdcaec485b5da10bf3c9a5355_350.webp","https://cdn.modrinth.com/data/2M01OLQq/images/d8badb9ee0a06b5e9a9ba47e9beed211730c3192.png","Other Containers Preview"],["https://cdn.modrinth.com/data/2M01OLQq/images/7ea418388ba5e9c533fcea16851c09cab4ea52f0_350.webp","https://cdn.modrinth.com/data/2M01OLQq/images/437f67b3c053f691e268571c8f059aa7f3697dd9.png","Full Preview"]],"cats":["storage","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "debugify-26.4.1.0.jar": {"shots":[],"cats":["optimization","utility"],"deps":[],"tags":["qol"]},
+  "BetterF3-20.0.0-Fabric-26.3.jar": {"shots":[["https://cdn.modrinth.com/data/8shC1gFX/images/00ee650b0a73429b729db674eac8970a43ece48f_350.webp","https://cdn.modrinth.com/data/8shC1gFX/images/546fc6d22a9adeb148ea1f278eaec9a55640aa56.png","F3 Menu"]],"cats":["decoration","game-mechanics","utility"],"deps":[["Cloth Config API","#mod=cloth-config-fabric-26.4.173.jar",false],["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "modelfix-1.21.10-1.12-fabric.jar": {"shots":[],"cats":["optimization","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "visuality-0.8.0+26.4.jar": {"shots":[["https://cdn.modrinth.com/data/rI0hvYcd/images/de799e77e1b32e8627927636aee0614b293f505b_350.webp","https://cdn.modrinth.com/data/rI0hvYcd/images/de799e77e1b32e8627927636aee0614b293f505b.webp","Slime Goo"],["https://cdn.modrinth.com/data/rI0hvYcd/images/6194bcc6e1cdce7bac684b6a57958b0a9b7f33f2_350.webp","https://cdn.modrinth.com/data/rI0hvYcd/images/6194bcc6e1cdce7bac684b6a57958b0a9b7f33f2.webp","Soulsand"],["https://cdn.modrinth.com/data/rI0hvYcd/images/38173312be30b5ca050b48370a06ca561769ef09_350.webp","https://cdn.modrinth.com/data/rI0hvYcd/images/38173312be30b5ca050b48370a06ca561769ef09.webp","Rain Drops"]],"cats":["decoration"],"deps":[["Cloth Config API","#mod=cloth-config-fabric-26.4.173.jar",false],["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["graphics"]},
+  "cwb-5.0.1+26.3.jar": {"shots":[["https://cdn.modrinth.com/data/ETlrkaYF/images/b359ea368791493eb62786ac91a59cee3a5bd7f7.webp","https://cdn.modrinth.com/data/ETlrkaYF/images/b359ea368791493eb62786ac91a59cee3a5bd7f7.webp","Icon"],["https://cdn.modrinth.com/data/ETlrkaYF/images/ec7266be71352f61f4e3d7dd030660a905d8a11d_350.webp","https://cdn.modrinth.com/data/ETlrkaYF/images/ec7266be71352f61f4e3d7dd030660a905d8a11d.webp","Video Settings"],["https://cdn.modrinth.com/data/ETlrkaYF/images/66d48a400c0b17d85916e646da3f16d26d96dddb.webp","https://cdn.modrinth.com/data/ETlrkaYF/images/66d48a400c0b17d85916e646da3f16d26d96dddb.webp","Video Settings (Sodium)"]],"cats":["utility","optimization"],"deps":[],"tags":["qol"]},
+  "fallingleaves-2.0.9+26.4.jar": {"shots":[],"cats":["decoration"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false],["Cloth Config API","#mod=cloth-config-fabric-26.4.173.jar",false]],"tags":["graphics"]},
+  "polymorph-fabric-1.2.0+1.21.1.jar": {"shots":[["https://cdn.modrinth.com/data/tagwiZkJ/images/d6122b7dd0dc7283795513be933a544aa49c3c8d.gif","https://cdn.modrinth.com/data/tagwiZkJ/images/d6122b7dd0dc7283795513be933a544aa49c3c8d.gif","Crafting Select"]],"cats":["utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "bettermounthud-1.3.1.jar": {"shots":[],"cats":["utility"],"deps":[],"tags":["qol"]},
+  "enhancedblockentities-0.11.3+1.21.4.jar": {"shots":[],"cats":["optimization","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["performance","graphics"]},
+  "fastquit-3.1.5+mc26.2.jar": {"shots":[["https://cdn.modrinth.com/data/x1hIzbuY/images/52bff14362bfc74718600d334b19971e7fab9f5d.gif","https://cdn.modrinth.com/data/x1hIzbuY/images/52bff14362bfc74718600d334b19971e7fab9f5d.gif","FastQuit in action"]],"cats":["optimization","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false],["Cloth Config API","#mod=cloth-config-fabric-26.4.173.jar",false]],"tags":["qol"]},
+  "athena-4.9.0.jar": {"shots":[["https://cdn.modrinth.com/data/b1ZV3DIJ/images/3ce1f3286c1565a4a6a5ddc00c8e70b9461cfe85_350.webp","https://cdn.modrinth.com/data/b1ZV3DIJ/images/3ce1f3286c1565a4a6a5ddc00c8e70b9461cfe85.png","Full Cube CTM"],["https://cdn.modrinth.com/data/b1ZV3DIJ/images/0fda53621e26bde6429cbaa204bbe3c0c9ceb02a_350.webp","https://cdn.modrinth.com/data/b1ZV3DIJ/images/fc9c6f39314cbea0850cd996380ba9f41039563c.png","Pillar CTM"],["https://cdn.modrinth.com/data/b1ZV3DIJ/images/03b87ef5dee117cbb346d6fb84c1634b4cc69ec2_350.webp","https://cdn.modrinth.com/data/b1ZV3DIJ/images/d856f4fd32368180e7fc2f13ad821672421107ed.png","Mural CTM"]],"cats":["decoration","library"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "chatanimation-fabric-1.3.7+mc26.4.jar": {"shots":[["https://cdn.modrinth.com/data/DnNYdJsx/images/fd431cb3c6f7b0ac326f4ca861311cce7bb8c37d.gif","https://cdn.modrinth.com/data/DnNYdJsx/images/fd431cb3c6f7b0ac326f4ca861311cce7bb8c37d.gif","Preview"],["https://cdn.modrinth.com/data/DnNYdJsx/images/e6e59f7d4eccfda4d3d9be80900256afa91b5f11_350.webp","https://cdn.modrinth.com/data/DnNYdJsx/images/e6e59f7d4eccfda4d3d9be80900256afa91b5f11.png","Settings"],["https://cdn.modrinth.com/data/DnNYdJsx/images/2cf50766cb0c983c2dc4290e86a5bb58f1113d85.gif","https://cdn.modrinth.com/data/DnNYdJsx/images/2cf50766cb0c983c2dc4290e86a5bb58f1113d85.gif","Preview"]],"cats":["decoration","social","utility"],"deps":[],"tags":["qol"]},
+  "yosbr-0.1.2.jar": {"shots":[],"cats":["utility"],"deps":[],"tags":["qol"]},
+  "particlerain-4.0.5+26.4-fabric.jar": {"shots":[["https://cdn.modrinth.com/data/nrikgvxm/images/f2c6adb15f6e20529a018cec992de390d5c0c15c.gif","https://cdn.modrinth.com/data/nrikgvxm/images/f2c6adb15f6e20529a018cec992de390d5c0c15c.gif","streaks"],["https://cdn.modrinth.com/data/nrikgvxm/images/7022231f3fe77219004b9f4c5048eebf91965afb_350.webp","https://cdn.modrinth.com/data/nrikgvxm/images/7022231f3fe77219004b9f4c5048eebf91965afb.png","rain using a modded biome's tint"],["https://cdn.modrinth.com/data/nrikgvxm/images/1908ca46743f6e4c82b04eb93c991dfca734a43e_350.webp","https://cdn.modrinth.com/data/nrikgvxm/images/1908ca46743f6e4c82b04eb93c991dfca734a43e.png","fog appearing in a modded river biome"]],"cats":["decoration"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["performance","graphics"]},
+  "BadOptimizations-3.0.2-26.1-4.jar": {"shots":[],"cats":["optimization"],"deps":[],"tags":["performance"]},
+  "emi-1.1.24+1.21.1+fabric.jar": {"shots":[["https://cdn.modrinth.com/data/fRiHVvU7/images/f2b77d788411f94dbd81e503d3be70426cbe12d6_350.webp","https://cdn.modrinth.com/data/fRiHVvU7/images/0d3b5b33d0016b21834ce6f3602169f7c48de13f.png","EMI"],["https://cdn.modrinth.com/data/fRiHVvU7/images/f3c8b452eae6dde028c37e3a3e3792459468d865.png","https://cdn.modrinth.com/data/fRiHVvU7/images/f3c8b452eae6dde028c37e3a3e3792459468d865.png","Recipe Tree"]],"cats":["library","utility"],"deps":[],"tags":["qol"]},
+  "yet_another_config_lib_v3-3.9.12+26.4-fabric.jar": {"shots":[["https://cdn.modrinth.com/data/1eAoo2KR/images/5862570281f5109119c11f21a1bba52b6a2ab17f_350.webp","https://cdn.modrinth.com/data/1eAoo2KR/images/5862570281f5109119c11f21a1bba52b6a2ab17f.png","Preview"]],"cats":["library","management","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "CustomSkinLoader_Universal-15.2.jar": {"shots":[],"cats":["decoration"],"deps":[],"tags":["qol"]},
+  "CraftPresence-2.7.1+26.4-fabric.jar": {"shots":[["https://cdn.modrinth.com/data/DFqQfIBR/images/8b5eca589751e35ebf63f344a7ef7a674586fa44_350.webp","https://cdn.modrinth.com/data/DFqQfIBR/images/40ce05eb588f87f83593eff6ff29567f1b92629d.png","Main Menu Display"],["https://cdn.modrinth.com/data/DFqQfIBR/images/8d9458a22fa9f498a1ff5b5a1f3d1c36802d3007_350.webp","https://cdn.modrinth.com/data/DFqQfIBR/images/197bbd5158cb5ddf43bf1d64be1aa650d8482e4d.png","Overworld Display"],["https://cdn.modrinth.com/data/DFqQfIBR/images/ac40602b01b61db45f23e81a9630e12652d36217_350.webp","https://cdn.modrinth.com/data/DFqQfIBR/images/ac40602b01b61db45f23e81a9630e12652d36217.png","Nether Display"]],"cats":["library","utility"],"deps":[["UniLib","#mod=UniLib-1.2.1%2B26.4-fabric.jar",false]],"tags":["qol"]},
+  "UniLib-1.2.1+26.4-fabric.jar": {"shots":[],"cats":["library","utility"],"deps":[],"tags":["qol"]},
+  "Ksyxis-1.4.6.jar": {"shots":[["https://cdn.modrinth.com/data/2ecVyZ49/images/32930342feb1c4f34c743607f45082fd9d0ee3d9_350.webp","https://cdn.modrinth.com/data/2ecVyZ49/images/32930342feb1c4f34c743607f45082fd9d0ee3d9.png","Ksyxis Banner"],["https://cdn.modrinth.com/data/2ecVyZ49/images/29616478c139468d8ce3321e33e62dc6a0ae0226.gif","https://cdn.modrinth.com/data/2ecVyZ49/images/29616478c139468d8ce3321e33e62dc6a0ae0226.gif","Speed Comparison"]],"cats":["optimization","utility","worldgen","management"],"deps":[],"tags":["performance"]},
+  "NoExpensive-26.4.1-1.11.1.jar": {"shots":[],"cats":["utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false],["Fabric Language Kotlin","https://modrinth.com/mod/fabric-language-kotlin",true],["MineConf","https://modrinth.com/mod/mineconf",true]],"tags":["qol"]},
+  "OneKeyMiner-26.4.1-1.10.2.jar": {"shots":[["https://cdn.modrinth.com/data/MxjO3Kkh/images/200f2e9a92a7f15c51721928545896a1f839e3c2_350.webp","https://cdn.modrinth.com/data/MxjO3Kkh/images/e4af3849ef2c1acbcfa316aa9c0359daf36004b6.png",""]],"cats":["utility"],"deps":[["Fabric Language Kotlin","https://modrinth.com/mod/fabric-language-kotlin",true],["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false],["MineConf","https://modrinth.com/mod/mineconf",true]],"tags":["build","qol"]},
+  "SpeedRunIGT-14.2+26.3.x.jar": {"shots":[],"cats":["utility"],"deps":[],"tags":["qol"]},
+  "norecipebook-4.4+26.4.jar": {"shots":[["https://cdn.modrinth.com/data/TvL1V8O5/images/954ce86422641cd42c5540c91ca6a2a80c55e875.png","https://cdn.modrinth.com/data/TvL1V8O5/images/954ce86422641cd42c5540c91ca6a2a80c55e875.png","Inventory: Vanilla"],["https://cdn.modrinth.com/data/TvL1V8O5/images/5bdf095e0f5c5c66a337790d7f3ac336dc624e16.png","https://cdn.modrinth.com/data/TvL1V8O5/images/5bdf095e0f5c5c66a337790d7f3ac336dc624e16.png","Inventory: NoRecipeBook"],["https://cdn.modrinth.com/data/TvL1V8O5/images/2215eaede2e34eb4b828e845ceba2b55b1f870b8.png","https://cdn.modrinth.com/data/TvL1V8O5/images/2215eaede2e34eb4b828e845ceba2b55b1f870b8.png","Craftingtable: Vanilla"]],"cats":["utility"],"deps":[],"tags":["qol"]},
+  "mod-loading-screen-1.0.5.jar": {"shots":[["https://cdn.modrinth.com/data/xAGJ6rQS/images/3375260b03a5b638adef2d7a047b1cc89aac3700_350.webp","https://cdn.modrinth.com/data/xAGJ6rQS/images/f748b54cebd875e8d1c16842baa562829e1dee12.png","Fabric Loading Screen"],["https://cdn.modrinth.com/data/xAGJ6rQS/images/4e6e6aa3544a4a572eaff49eadbdd005eb2ecc69_350.webp","https://cdn.modrinth.com/data/xAGJ6rQS/images/4e6e6aa3544a4a572eaff49eadbdd005eb2ecc69.png","Quilt Loading Screen"]],"cats":["management","utility"],"deps":[],"tags":["qol"]},
+  "WindowsPriorityBoost-1.0.0.jar": {"shots":[],"cats":["optimization"],"deps":[],"tags":["performance"]},
+  "thorough-keybindings-3.2.1+fabric-unobf.jar": {"shots":[["https://cdn.modrinth.com/data/X7gTlDx5/images/03e0054e6ab210dd56ab2d337fd917f4d87be0fa.png","https://cdn.modrinth.com/data/X7gTlDx5/images/03e0054e6ab210dd56ab2d337fd917f4d87be0fa.png","Controls Menu before 1.7"],["https://cdn.modrinth.com/data/X7gTlDx5/images/619d1290fd9d26d4a9c5a8c57bd5918e6d45b0ac.png","https://cdn.modrinth.com/data/X7gTlDx5/images/619d1290fd9d26d4a9c5a8c57bd5918e6d45b0ac.png","Miscellaneous Keybindings before 1.7"],["https://cdn.modrinth.com/data/X7gTlDx5/images/893421fc3c1dfbfda34e4d160e58118d6bdb795f_350.webp","https://cdn.modrinth.com/data/X7gTlDx5/images/893421fc3c1dfbfda34e4d160e58118d6bdb795f.png","Debug Key Combinations"]],"cats":["utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "g1axcrystaloptimizer-1.0.7.jar": {"shots":[["https://cdn.modrinth.com/data/Xqnzyc08/images/2dcf0890fd47aeaa6e57c82d6b828bc4f9051cc7.png","https://cdn.modrinth.com/data/Xqnzyc08/images/2dcf0890fd47aeaa6e57c82d6b828bc4f9051cc7.png","Mod Icon"],["https://cdn.modrinth.com/data/Xqnzyc08/images/7767bacd211b1067e496cee460a32039e95a3b0f.gif","https://cdn.modrinth.com/data/Xqnzyc08/images/7767bacd211b1067e496cee460a32039e95a3b0f.gif","90 MS WITH MOD COMPARISION ( ASIA PRAC)"],["https://cdn.modrinth.com/data/Xqnzyc08/images/d9e6880b21ff5314f430337592de27b417fd1a0c.gif","https://cdn.modrinth.com/data/Xqnzyc08/images/d9e6880b21ff5314f430337592de27b417fd1a0c.gif","90 MS WITHOUT MOD COMPARISION ( ASIA PRAC)"]],"cats":["game-mechanics","utility","equipment","technology"],"deps":[],"tags":["pvp"]},
+  "zume-1.2.2.jar": {"shots":[["https://cdn.modrinth.com/data/o6qsdrrQ/images/3d498c690124cccb463a01a9b73699fdd7409baa_350.webp","https://cdn.modrinth.com/data/o6qsdrrQ/images/3d498c690124cccb463a01a9b73699fdd7409baa.webp","First-Person Zoom (Inactive)"],["https://cdn.modrinth.com/data/o6qsdrrQ/images/f05adfcffb1981aa0ca8e8dbc8ddc802e029d10b_350.webp","https://cdn.modrinth.com/data/o6qsdrrQ/images/f05adfcffb1981aa0ca8e8dbc8ddc802e029d10b.webp","First-Person Zoom (Active)"],["https://cdn.modrinth.com/data/o6qsdrrQ/images/a23a371a834bbf19e77c11e5b7aab6d30c96530b_350.webp","https://cdn.modrinth.com/data/o6qsdrrQ/images/a23a371a834bbf19e77c11e5b7aab6d30c96530b.webp","Third-Person Zoom (Inactive)"]],"cats":["utility"],"deps":[],"tags":["qol"]},
+  "ViaVersion-5.13.3-SNAPSHOT.jar": {"shots":[],"cats":["utility"],"deps":[],"tags":["qol"]},
+  "ViaBackwards-5.13.3-SNAPSHOT.jar": {"shots":[],"cats":["utility"],"deps":[["ViaVersion","#mod=ViaVersion-5.13.3-SNAPSHOT.jar",false]],"tags":["qol"]},
+  "ViaFabric-0.4.22+207-26.x.jar": {"shots":[],"cats":["utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "TAB v6.3.0.jar": {"shots":[["https://cdn.modrinth.com/data/gG7VFbG0/images/bc7a08eb063415e584ea79960878927f9b1cc068.png","https://cdn.modrinth.com/data/gG7VFbG0/images/bc7a08eb063415e584ea79960878927f9b1cc068.png",""],["https://cdn.modrinth.com/data/gG7VFbG0/images/77831c5a20385f91a5c6e5a672343f7d6d4c4ac1.png","https://cdn.modrinth.com/data/gG7VFbG0/images/77831c5a20385f91a5c6e5a672343f7d6d4c4ac1.png",""],["https://cdn.modrinth.com/data/gG7VFbG0/images/0303154a8f4d80a7b92c3dc9e8cbb3aa60c7052f.png","https://cdn.modrinth.com/data/gG7VFbG0/images/0303154a8f4d80a7b92c3dc9e8cbb3aa60c7052f.png",""]],"cats":["decoration"],"deps":[],"tags":["qol"]},
+  "enchlevel-langpatch-3.15.1.jar": {"shots":[],"cats":["library"],"deps":[],"tags":["qol"]},
+  "ViaRewind-4.2.2-SNAPSHOT.jar": {"shots":[],"cats":["utility"],"deps":[["ViaVersion","#mod=ViaVersion-5.13.3-SNAPSHOT.jar",false],["ViaBackwards","#mod=ViaBackwards-5.13.3-SNAPSHOT.jar",false]],"tags":["qol"]},
+  "vaultpatcher-all-1.5.4.jar": {"shots":[],"cats":["library","utility"],"deps":[],"tags":["qol"]},
+  "perspectivenametag-fabric-1.2.0+26.2.jar": {"shots":[["https://cdn.modrinth.com/data/7vrSE44N/images/09f10de42677d7bef66c59ed4d6d579b305ae507.png","https://cdn.modrinth.com/data/7vrSE44N/images/09f10de42677d7bef66c59ed4d6d579b305ae507.png",""]],"cats":["decoration","utility"],"deps":[],"tags":["pvp","qol"]},
+  "replymod-1.4.0.jar": {"shots":[],"cats":["social","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "realmsfix-3.0.2.jar": {"shots":[],"cats":["utility"],"deps":[],"tags":["qol"]},
+  "crafting+-26.2.jar": {"shots":[["https://cdn.modrinth.com/data/sjUk6lfU/images/68712f8c9740849b61e5f6b40eebae7f9ef27aa3.png","https://cdn.modrinth.com/data/sjUk6lfU/images/68712f8c9740849b61e5f6b40eebae7f9ef27aa3.png","Better Minecart Crafting"],["https://cdn.modrinth.com/data/sjUk6lfU/images/90615341eae0d8a4f1aa0455fe6cfdf1c0f836be.png","https://cdn.modrinth.com/data/sjUk6lfU/images/90615341eae0d8a4f1aa0455fe6cfdf1c0f836be.png","Any logs to chests"],["https://cdn.modrinth.com/data/sjUk6lfU/images/9c9778edf6e6dc9f0aa05a6c78b68a87bca925c1.png","https://cdn.modrinth.com/data/sjUk6lfU/images/9c9778edf6e6dc9f0aa05a6c78b68a87bca925c1.png","Any stone"]],"cats":["adventure","game-mechanics","utility","management"],"deps":[],"tags":["build","qol"]},
+  "nostalgic-fishing-1.21.7.0.jar": {"shots":[["https://cdn.modrinth.com/data/HhcsfmGU/images/0e5b2c83ebf32288aec8ebd1304a26cfea5f2ca6.png","https://cdn.modrinth.com/data/HhcsfmGU/images/0e5b2c83ebf32288aec8ebd1304a26cfea5f2ca6.png","Fishing Loot"]],"cats":["adventure","game-mechanics","utility"],"deps":[],"tags":["qol"]},
+  "more-blocks-1.21.5.1.jar": {"shots":[["https://cdn.modrinth.com/data/CayfySyq/images/ba26ae90085e2927f3af813f267c643d64110c8d_350.webp","https://cdn.modrinth.com/data/CayfySyq/images/9bdf4740725efe43829d7e7eb435a8452e679a69.png",""],["https://cdn.modrinth.com/data/CayfySyq/images/f5b249994ad5498905b80474b01433db27cce48b_350.webp","https://cdn.modrinth.com/data/CayfySyq/images/966ffabc928f93d9fad6b696d8d61b41b7ab28ae.png",""],["https://cdn.modrinth.com/data/CayfySyq/images/2000f78c5bf6d15d075096422a4c7d0e31d0a910.png","https://cdn.modrinth.com/data/CayfySyq/images/2000f78c5bf6d15d075096422a4c7d0e31d0a910.png",""]],"cats":["adventure","game-mechanics","utility"],"deps":[],"tags":["build","qol"]},
+  "hit-tracker-5.7-RELEASE.jar": {"shots":[["https://cdn.modrinth.com/data/yIWYRtVH/images/ae18565519521ef1620d9d00e94a22be1b4f8357_350.webp","https://cdn.modrinth.com/data/yIWYRtVH/images/ae18565519521ef1620d9d00e94a22be1b4f8357.png","Hittracking"],["https://cdn.modrinth.com/data/yIWYRtVH/images/36f9b02693bf87b3728b3c98a3536cb1b4c3ec64.png","https://cdn.modrinth.com/data/yIWYRtVH/images/36f9b02693bf87b3728b3c98a3536cb1b4c3ec64.png","near zoom"],["https://cdn.modrinth.com/data/yIWYRtVH/images/9d605598db212f7ae7725a9c1c3de6d4a602acd1_350.webp","https://cdn.modrinth.com/data/yIWYRtVH/images/9d605598db212f7ae7725a9c1c3de6d4a602acd1.png","Setting (keybind : H)"]],"cats":["equipment","game-mechanics","utility","management","optimization","social","technology"],"deps":[],"tags":["pvp","qol"]},
+  "librarian-3.1.4.jar": {"shots":[["https://cdn.modrinth.com/data/7T5E5Dnt/images/b0120207262c68c7d534e96f0cdfa54a51d7940b_350.webp","https://cdn.modrinth.com/data/7T5E5Dnt/images/b0120207262c68c7d534e96f0cdfa54a51d7940b.png","Accidental overwrite protection prompt"],["https://cdn.modrinth.com/data/7T5E5Dnt/images/e89aae8e1f50f79b56eddc00208bbd5706ba6077.gif","https://cdn.modrinth.com/data/7T5E5Dnt/images/e89aae8e1f50f79b56eddc00208bbd5706ba6077.gif","Renamable pages"],["https://cdn.modrinth.com/data/7T5E5Dnt/images/57a1e26527b2703c20e226b965c51b86b5c6a42c_350.webp","https://cdn.modrinth.com/data/7T5E5Dnt/images/57a1e26527b2703c20e226b965c51b86b5c6a42c.png","Infinite saved hotbar capacity"]],"cats":["game-mechanics","storage","utility"],"deps":[["Ornithe Standard Libraries","https://modrinth.com/mod/osl",true],["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false],["Legacy Fabric API","https://modrinth.com/mod/legacy-fabric-api",true]],"tags":["qol"]},
+  "simple_translate-26.2-fabric-2.2.2.jar": {"shots":[["https://cdn.modrinth.com/data/FA8IDhfO/images/df0f60e956619ad456fb84867379b80ede5cdd41_350.webp","https://cdn.modrinth.com/data/FA8IDhfO/images/df0f60e956619ad456fb84867379b80ede5cdd41.png","整屏 GUI 翻译 / Whole-screen GUI translation"],["https://cdn.modrinth.com/data/FA8IDhfO/images/c02a2b60c4bef209fe6f45862682e04898808213_350.webp","https://cdn.modrinth.com/data/FA8IDhfO/images/c02a2b60c4bef209fe6f45862682e04898808213.png","Distant Horizons 翻译前 / Distant Horizons before translation"],["https://cdn.modrinth.com/data/FA8IDhfO/images/edb83ca8a0f6d5d5372cc914c8025ff912c21078.png","https://cdn.modrinth.com/data/FA8IDhfO/images/edb83ca8a0f6d5d5372cc914c8025ff912c21078.png","聊天翻译 - 原文"]],"cats":["utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "mobhealthbar-fabric-26.2-1.1.0.jar": {"shots":[["https://cdn.modrinth.com/data/vkF3wHJJ/images/f76ab70c2e9b0237a6ec3c43945ce77232f9775d.png","https://cdn.modrinth.com/data/vkF3wHJJ/images/f76ab70c2e9b0237a6ec3c43945ce77232f9775d.png","Zombie Health"],["https://cdn.modrinth.com/data/vkF3wHJJ/images/6d7f7d6c72c7de3b9529afa9938b357d224fa89a_350.webp","https://cdn.modrinth.com/data/vkF3wHJJ/images/6d7f7d6c72c7de3b9529afa9938b357d224fa89a.png","Skeleton Health"]],"cats":["mobs","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "storagebox-1.4.9-26.3.jar": {"shots":[],"cats":["storage"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "nightvision-fabric+26.2.jar": {"shots":[["https://cdn.modrinth.com/data/HjrBSPqN/images/ad138ec902c3319ec9c5f65a28f162600a0b7511_350.webp","https://cdn.modrinth.com/data/HjrBSPqN/images/ad138ec902c3319ec9c5f65a28f162600a0b7511.png","Vanilla Lighting"],["https://cdn.modrinth.com/data/HjrBSPqN/images/01a1145d0337b758ee68f7b1a7c6ab05c39b95fc_350.webp","https://cdn.modrinth.com/data/HjrBSPqN/images/01a1145d0337b758ee68f7b1a7c6ab05c39b95fc.png","Night Vision"]],"cats":["game-mechanics","utility"],"deps":[["Fabric API","#mod=fabric-api-0.170.1%2B26.4.1.jar",false]],"tags":["qol"]},
+  "miniature-shader-2.19.zip": {"shots":[["https://cdn.modrinth.com/data/UaS8ROxa/images/beec07b07d81705fadb724a4ffa45851a43c0d3b_350.webp","https://cdn.modrinth.com/data/UaS8ROxa/images/beec07b07d81705fadb724a4ffa45851a43c0d3b.png","Night"],["https://cdn.modrinth.com/data/UaS8ROxa/images/c58e9242e2023df43e1ec1d58daa978e51f2ea15_350.webp","https://cdn.modrinth.com/data/UaS8ROxa/images/85be3936e6ae267ec08f5be8155e185b0068cef8.png","Bees"],["https://cdn.modrinth.com/data/UaS8ROxa/images/21f85c1d28d0b4e58437095b3381e07556ce5f92_350.webp","https://cdn.modrinth.com/data/UaS8ROxa/images/3a2375b76b269c3ea00f6c9383e758b45bbde8c3.png","Underwater"]],"cats":["potato","reflections","shadows","atmosphere","low","path-tracing","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "VanillAA.zip": {"shots":[["https://cdn.modrinth.com/data/W3QK7DQz/images/36a6880e44889f45b63e733f6e42a09f0584edde_350.webp","https://cdn.modrinth.com/data/W3QK7DQz/images/85a95cfc675c3699a681c4642b412d065aed592f.png","pack.png"]],"cats":["potato","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "Bloop-1.8.0-Alpha-3.zip": {"shots":[["https://cdn.modrinth.com/data/Q6RQF9Oa/images/3a22211758cd239d8ca003d3335451291c56d0cd_350.webp","https://cdn.modrinth.com/data/Q6RQF9Oa/images/03a58817e021aa2990661f896daff2f011482816.jpeg",""],["https://cdn.modrinth.com/data/Q6RQF9Oa/images/1c82e2f3bb71d3e6bdcbd1fdabde7470543219f7_350.webp","https://cdn.modrinth.com/data/Q6RQF9Oa/images/79bddb2606da0905738fa48e996251cd6f480257.jpeg",""],["https://cdn.modrinth.com/data/Q6RQF9Oa/images/fffaec035f6c2e7a51e951bd17a4085764643f61_350.webp","https://cdn.modrinth.com/data/Q6RQF9Oa/images/77456938251a7d2d7410aec7d150be460523a9b1.jpeg",""]],"cats":["high","potato","vanilla-like","atmosphere","bloom","colored-lighting","fantasy","foliage"],"deps":[],"tags":["graphics"]},
+  "§lE-LITE shaders 5.1.5.zip": {"shots":[["https://cdn.modrinth.com/data/LTvf5Tji/images/20136478b4568176829c5af5b16b2f7a32dc8540_350.webp","https://cdn.modrinth.com/data/LTvf5Tji/images/20136478b4568176829c5af5b16b2f7a32dc8540.jpeg","E-LITE shaders 5"],["https://cdn.modrinth.com/data/LTvf5Tji/images/e1566b9f6ff88a89289062f72367f69879672aab_350.webp","https://cdn.modrinth.com/data/LTvf5Tji/images/e1566b9f6ff88a89289062f72367f69879672aab.jpeg","Walkway."],["https://cdn.modrinth.com/data/LTvf5Tji/images/eae3cffa3c5c352cf35383cae1bcc5262e014f70_350.webp","https://cdn.modrinth.com/data/LTvf5Tji/images/eae3cffa3c5c352cf35383cae1bcc5262e014f70.jpeg","Cherry blossoms."]],"cats":["potato","semi-realistic","shadows","atmosphere","bloom","foliage","low","pbr"],"deps":[],"tags":["graphics"]},
+  "Body Camera Shader - V1.6.2.zip": {"shots":[["https://cdn.modrinth.com/data/by2i3tnt/images/1222216726185ba65c14bcca5e2fc972a4056bf4_350.webp","https://cdn.modrinth.com/data/by2i3tnt/images/a09aab30d233ef693af35563f12220de9420c585.png","Body Camera Shader"],["https://cdn.modrinth.com/data/by2i3tnt/images/c5331ac7775045914f4dfb84a4e78fba51459d0f_350.webp","https://cdn.modrinth.com/data/by2i3tnt/images/4c70f8d78db53443e7b2e53645503c25ab9e8754.png","Depth of Field"],["https://cdn.modrinth.com/data/by2i3tnt/images/3be877330d71e58a1b2941356fa5fd02a8db7a29_350.webp","https://cdn.modrinth.com/data/by2i3tnt/images/b075d9637b3c491b396b5fb7924f2dd3b2103be6.png","Auto Exposure"]],"cats":["atmosphere","realistic","screenshot","bloom","colored-lighting","high","low","medium"],"deps":[],"tags":["graphics"]},
+  "RenderPearl v2.8.0-beta.4.zip": {"shots":[["https://cdn.modrinth.com/data/BrRak9pu/images/fcbf34eba771c9bc63f09a342e0c583a574bad60_350.webp","https://cdn.modrinth.com/data/BrRak9pu/images/fcbf34eba771c9bc63f09a342e0c583a574bad60.png","Fast shadow map-based sunlight"],["https://cdn.modrinth.com/data/BrRak9pu/images/ca4c103984c68ebd3706560e472201e85fd56c62_350.webp","https://cdn.modrinth.com/data/BrRak9pu/images/ca4c103984c68ebd3706560e472201e85fd56c62.png","Colored block light with BRDF reflections"],["https://cdn.modrinth.com/data/BrRak9pu/images/4758d0b259188bf15980f6afd002fe96f2a236d0_350.webp","https://cdn.modrinth.com/data/BrRak9pu/images/4758d0b259188bf15980f6afd002fe96f2a236d0.png","Colored block light with BRDF reflections"]],"cats":["colored-lighting","pbr","shadows","atmosphere","low","medium","semi-realistic","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "Arc_v0.15.2.zip": {"shots":[["https://cdn.modrinth.com/data/yY9oI7oz/images/52b53beeeff18cf06b7b3c7ba760e18d4eed5596_350.webp","https://cdn.modrinth.com/data/yY9oI7oz/images/fffd3a7f819eae4521b44f665a1668c38d021c57.png",""],["https://cdn.modrinth.com/data/yY9oI7oz/images/d9a5cb9ac0fc2e280a551702866e3486c0d4b9a7_350.webp","https://cdn.modrinth.com/data/yY9oI7oz/images/0e4f037ac7150dfe1a66a166927024a806783263.png","Colored Lighting"],["https://cdn.modrinth.com/data/yY9oI7oz/images/723643aee7ba0ae7f68f6fd2e8c382d1a4c27bbb_350.webp","https://cdn.modrinth.com/data/yY9oI7oz/images/ba69c4b989d585a1ebf94b14bb649166104bee63.png","Dynamic Lighting"]],"cats":["colored-lighting","pbr","semi-realistic","atmosphere","bloom","foliage","high","low"],"deps":[],"tags":["graphics"]},
+  "Pixel-Perfect-1-5-2a.zip": {"shots":[["https://cdn.modrinth.com/data/D5k8BTVz/images/fc3346d702f5f9adef1e08855caf06d3dd89846c_350.webp","https://cdn.modrinth.com/data/D5k8BTVz/images/fc3346d702f5f9adef1e08855caf06d3dd89846c.webp","Jungle Cliffside"],["https://cdn.modrinth.com/data/D5k8BTVz/images/946806e31ca0a4cf878f286d7c384dc668517b2d_350.webp","https://cdn.modrinth.com/data/D5k8BTVz/images/946806e31ca0a4cf878f286d7c384dc668517b2d.webp","Mountain"],["https://cdn.modrinth.com/data/D5k8BTVz/images/e578a257c105e97db6f79f24028e06f804d58953_350.webp","https://cdn.modrinth.com/data/D5k8BTVz/images/e44db17580cd3c1143e5488c57822c0bab5200d2.png","Mesa and Desert"]],"cats":["fantasy","foliage","vanilla-like","high","medium","shadows"],"deps":[],"tags":["graphics"]},
+  "Cursed Fog - V1.0.10.zip": {"shots":[["https://cdn.modrinth.com/data/sAZ9WsJP/images/e063b82c6de7df7e6bf4da896cf4b5f6aa17b357.webp","https://cdn.modrinth.com/data/sAZ9WsJP/images/e063b82c6de7df7e6bf4da896cf4b5f6aa17b357.webp","Image"],["https://cdn.modrinth.com/data/sAZ9WsJP/images/165d9ca8f9a1255d9cb5a582bdba5ec00204fe00_350.webp","https://cdn.modrinth.com/data/sAZ9WsJP/images/165d9ca8f9a1255d9cb5a582bdba5ec00204fe00.jpeg","Day"],["https://cdn.modrinth.com/data/sAZ9WsJP/images/957b7b8e34b8a77f17b347a499c08a2052941c35_350.webp","https://cdn.modrinth.com/data/sAZ9WsJP/images/957b7b8e34b8a77f17b347a499c08a2052941c35.jpeg","Backrooms"]],"cats":["atmosphere","cursed","semi-realistic","bloom","colored-lighting","high","low","medium"],"deps":[],"tags":["graphics"]},
+  "Builder's QOL Shaders V2.11.0.zip": {"shots":[["https://cdn.modrinth.com/data/6NnvPzWJ/images/66fe80b2f4be8344ed2ce96a0d4208ac09d0a4cd_350.webp","https://cdn.modrinth.com/data/6NnvPzWJ/images/8a6700007587b711765a7afb8a5ac3468b32722c.png","The Overworld"],["https://cdn.modrinth.com/data/6NnvPzWJ/images/a58c91a22fe85c001355ea9f0ff6b99280c1d2f4_350.webp","https://cdn.modrinth.com/data/6NnvPzWJ/images/dd183916d5ec4bf84acae20fa1e8ad60e73a8fa1.png","The Nether"],["https://cdn.modrinth.com/data/6NnvPzWJ/images/87482da1f65a0a78c3f2d08eeb436c71e5b5817a_350.webp","https://cdn.modrinth.com/data/6NnvPzWJ/images/9817d0110658d4f90665246d6397c2056209e58c.png","The End"]],"cats":["potato","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "BVS - Best Vanilla Shader 1.9.3.zip": {"shots":[["https://cdn.modrinth.com/data/chKtnjkM/images/b55b2e990e66035d1925c49bf025c7b9d1354b8f.webp","https://cdn.modrinth.com/data/chKtnjkM/images/b55b2e990e66035d1925c49bf025c7b9d1354b8f.webp","Image"],["https://cdn.modrinth.com/data/chKtnjkM/images/46679475fc5da38e5a52b70feb55edf9af3c38bc_350.webp","https://cdn.modrinth.com/data/chKtnjkM/images/46679475fc5da38e5a52b70feb55edf9af3c38bc.png","BVS"],["https://cdn.modrinth.com/data/chKtnjkM/images/509e587520b632a8115c9ba232c9b0bf960d1d84_350.webp","https://cdn.modrinth.com/data/chKtnjkM/images/509e587520b632a8115c9ba232c9b0bf960d1d84.jpeg","SSR"]],"cats":["pbr","shadows","vanilla-like","colored-lighting","foliage","high","low","medium"],"deps":[],"tags":["graphics"]},
+  "CTR-VCR_v1.4.5.zip": {"shots":[["https://cdn.modrinth.com/data/XaonJnsc/images/c6811a1d2ddbd2841eda9363adbac62af4f63d0e.gif","https://cdn.modrinth.com/data/XaonJnsc/images/c6811a1d2ddbd2841eda9363adbac62af4f63d0e.gif","CTR VCR logo"],["https://cdn.modrinth.com/data/XaonJnsc/images/ef049a118b6270b40933f71a5ddca36ecda5acee.gif","https://cdn.modrinth.com/data/XaonJnsc/images/ef049a118b6270b40933f71a5ddca36ecda5acee.gif","night CTR VCR logo"],["https://cdn.modrinth.com/data/XaonJnsc/images/dc909441d83cfa8d2201f6644b0a587d33520c00.gif","https://cdn.modrinth.com/data/XaonJnsc/images/dc909441d83cfa8d2201f6644b0a587d33520c00.gif","Pixel Size Sliders"]],"cats":["cursed","potato","semi-realistic","bloom","low","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "Ebin-Resurrected-v1.5.6.zip": {"shots":[["https://cdn.modrinth.com/data/VP9picRm/images/3894c8f5fcdff9b07f6f8c514b7d4a6c877b8adc_350.webp","https://cdn.modrinth.com/data/VP9picRm/images/642d711648b1274615c6e318e2221f8c73c2e752.png",""],["https://cdn.modrinth.com/data/VP9picRm/images/b889bfbdc6c421b40452d5cf40e444c571f2d8f4_350.webp","https://cdn.modrinth.com/data/VP9picRm/images/b8bb136e3f88bfab2a5fa754e2965225381a5302.png",""],["https://cdn.modrinth.com/data/VP9picRm/images/13114a13b9883a129b12b7188207580565fd218a_350.webp","https://cdn.modrinth.com/data/VP9picRm/images/c7e562980cba4ded5673a7a90760227145fe8159.png",""]],"cats":["low","reflections","shadows","atmosphere","bloom","pbr","semi-realistic"],"deps":[],"tags":["graphics"]},
+  "Glimmer-v1.5.3.zip": {"shots":[["https://cdn.modrinth.com/data/PgdT4v4a/images/49b2e0133939eebe500b57d850da119ebed6246d_350.webp","https://cdn.modrinth.com/data/PgdT4v4a/images/49b2e0133939eebe500b57d850da119ebed6246d.jpeg",""],["https://cdn.modrinth.com/data/PgdT4v4a/images/9327833ebb17d41e7831dc887d506062d9cb8284_350.webp","https://cdn.modrinth.com/data/PgdT4v4a/images/9327833ebb17d41e7831dc887d506062d9cb8284.jpeg",""],["https://cdn.modrinth.com/data/PgdT4v4a/images/e967dff68740125c992c69f152c92f3dfaa1fc2d_350.webp","https://cdn.modrinth.com/data/PgdT4v4a/images/e967dff68740125c992c69f152c92f3dfaa1fc2d.jpeg",""]],"cats":["low","reflections","shadows","atmosphere","bloom","semi-realistic"],"deps":[],"tags":["graphics"]},
+  "flashlight-shader.zip": {"shots":[["https://cdn.modrinth.com/data/xJNabPID/images/43b9a8686012819747c3b3720ed171ddfb877926_350.webp","https://cdn.modrinth.com/data/xJNabPID/images/43b9a8686012819747c3b3720ed171ddfb877926.png","Pathway"],["https://cdn.modrinth.com/data/xJNabPID/images/e51c7445e3580f6224866945776906942311a688_350.webp","https://cdn.modrinth.com/data/xJNabPID/images/e51c7445e3580f6224866945776906942311a688.png","The Backrooms"],["https://cdn.modrinth.com/data/xJNabPID/images/1fa262d07b775466b9e2a4dd01c2fabf6ad5bbfb_350.webp","https://cdn.modrinth.com/data/xJNabPID/images/1fa262d07b775466b9e2a4dd01c2fabf6ad5bbfb.png","Carnival"]],"cats":["atmosphere","potato","vanilla-like","cursed"],"deps":[],"tags":["graphics"]},
+  "EclipseShaders.zip": {"shots":[["https://cdn.modrinth.com/data/s8ZCVd1a/images/3177d7afe9048dd413191eb09cb0c294c1be6cb7_350.webp","https://cdn.modrinth.com/data/s8ZCVd1a/images/3177d7afe9048dd413191eb09cb0c294c1be6cb7.png","Sunrise"],["https://cdn.modrinth.com/data/s8ZCVd1a/images/99b294b8b1de36b47007a1c3e429002c2574eb71_350.webp","https://cdn.modrinth.com/data/s8ZCVd1a/images/99b294b8b1de36b47007a1c3e429002c2574eb71.png","Village Fountain"],["https://cdn.modrinth.com/data/s8ZCVd1a/images/a86d7cf1279aadd0ede51c2b8110bbc48a2af38b_350.webp","https://cdn.modrinth.com/data/s8ZCVd1a/images/a86d7cf1279aadd0ede51c2b8110bbc48a2af38b.png","Canal"]],"cats":["medium","reflections","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "Alpha Piscium v2.0.0-Beta1.zip": {"shots":[["https://cdn.modrinth.com/data/bvDpxd8c/images/09197f461f5334f8a708591e358b5637be744a22_350.webp","https://cdn.modrinth.com/data/bvDpxd8c/images/09197f461f5334f8a708591e358b5637be744a22.webp","Specular GI Update #7"],["https://cdn.modrinth.com/data/bvDpxd8c/images/49efe92648abc766f98450635e03a3b3ff9e5e2c_350.webp","https://cdn.modrinth.com/data/bvDpxd8c/images/49efe92648abc766f98450635e03a3b3ff9e5e2c.webp","Specular GI Update #6"],["https://cdn.modrinth.com/data/bvDpxd8c/images/61cdc5c0ccf385ff50f3b59c879eeaae9b2939a2_350.webp","https://cdn.modrinth.com/data/bvDpxd8c/images/61cdc5c0ccf385ff50f3b59c879eeaae9b2939a2.webp","Specular GI Update #5"]],"cats":["high","path-tracing","realistic","atmosphere","bloom","colored-lighting","pbr","reflections"],"deps":[],"tags":["graphics"]},
+  "musk_rose_shaders-4.1.zip": {"shots":[["https://cdn.modrinth.com/data/HpOC6pyc/images/bbc90d7b4d9dcad38b4a88674c1bc1f57c1f9669_350.webp","https://cdn.modrinth.com/data/HpOC6pyc/images/77754f5f4c8ecea4ff4a1054326942c686f04b45.jpeg","#1"],["https://cdn.modrinth.com/data/HpOC6pyc/images/7b319ef116ccb3400317be0db608b15f7654bcc9_350.webp","https://cdn.modrinth.com/data/HpOC6pyc/images/17d4b1db9a7aae78808d75680feecbb76bb4f6df.jpeg","#2"],["https://cdn.modrinth.com/data/HpOC6pyc/images/d5cd2b6dbdb74d60f5909e6d2d122d44487e0085_350.webp","https://cdn.modrinth.com/data/HpOC6pyc/images/dcb902ab16a387825bcf84d71c51f0ce7358176d.jpeg","#3"]],"cats":["atmosphere","semi-realistic","bloom","foliage","medium","pbr","reflections","shadows"],"deps":[],"tags":["graphics"]},
+  "TrueLightFX Lite v5.7.zip": {"shots":[["https://cdn.modrinth.com/data/2euhaJq5/images/430bab68699b65cdd08ae4742cd48f20a81bb39b_350.webp","https://cdn.modrinth.com/data/2euhaJq5/images/430bab68699b65cdd08ae4742cd48f20a81bb39b.png",""],["https://cdn.modrinth.com/data/2euhaJq5/images/9dc6b33899d52c58dd13c481ca71f9fd38e04e2c_350.webp","https://cdn.modrinth.com/data/2euhaJq5/images/9dc6b33899d52c58dd13c481ca71f9fd38e04e2c.png",""],["https://cdn.modrinth.com/data/2euhaJq5/images/b03c543eb15d89ae04bdf0b58605bcfdc9dd2c19_350.webp","https://cdn.modrinth.com/data/2euhaJq5/images/b03c543eb15d89ae04bdf0b58605bcfdc9dd2c19.png",""]],"cats":["atmosphere","low","vanilla-like","medium","reflections","shadows"],"deps":[],"tags":["graphics"]},
+  "春 v2 261019.zip": {"shots":[["https://cdn.modrinth.com/data/68DAChCV/images/c39b58ffa5e4ed9871878746f791523077ded2e3_350.webp","https://cdn.modrinth.com/data/68DAChCV/images/c39b58ffa5e4ed9871878746f791523077ded2e3.png",""],["https://cdn.modrinth.com/data/68DAChCV/images/31664077a0e0c9643596e6d1efcc0f3ff326d215_350.webp","https://cdn.modrinth.com/data/68DAChCV/images/31664077a0e0c9643596e6d1efcc0f3ff326d215.jpeg",""],["https://cdn.modrinth.com/data/68DAChCV/images/bb8347c46a37811b6d477ba92e6f52fad7de051f_350.webp","https://cdn.modrinth.com/data/68DAChCV/images/bb8347c46a37811b6d477ba92e6f52fad7de051f.png",""]],"cats":["atmosphere","colored-lighting","path-tracing","high","pbr","reflections","semi-realistic","shadows"],"deps":[],"tags":["graphics"]},
+  "SodiumTranslations.zip": {"shots":[["https://cdn.modrinth.com/data/yfDziwn1/images/41175c3da02a8737e1a474e47ff172e96d550149.png","https://cdn.modrinth.com/data/yfDziwn1/images/41175c3da02a8737e1a474e47ff172e96d550149.png","Spanish"],["https://cdn.modrinth.com/data/yfDziwn1/images/823a027682b4464c98fc962fffe538fac47289ec.png","https://cdn.modrinth.com/data/yfDziwn1/images/823a027682b4464c98fc962fffe538fac47289ec.png","Russian"],["https://cdn.modrinth.com/data/yfDziwn1/images/e1db1de9109db1d85cb2b177fb27757f08959f29.png","https://cdn.modrinth.com/data/yfDziwn1/images/e1db1de9109db1d85cb2b177fb27757f08959f29.png","French"]],"cats":["locale","modded","utility","tweaks"],"deps":[["Sodium","https://modrinth.com/mod/sodium",true]],"tags":["qol"]},
+  "ChatReportingHelper.zip": {"shots":[["https://cdn.modrinth.com/data/tN4E9NfV/images/4aa4cf9bf1c931df81ad32e80acf15717065d286.png","https://cdn.modrinth.com/data/tN4E9NfV/images/4aa4cf9bf1c931df81ad32e80acf15717065d286.png","Chat reporting is optional"],["https://cdn.modrinth.com/data/tN4E9NfV/images/e6120839566a000c316c8e6b617895fba38b05f5.png","https://cdn.modrinth.com/data/tN4E9NfV/images/e6120839566a000c316c8e6b617895fba38b05f5.png","Unreportable player message"],["https://cdn.modrinth.com/data/tN4E9NfV/images/a5ed5d1a763e8807c5e5fd63c39ed846e185ef27.png","https://cdn.modrinth.com/data/tN4E9NfV/images/a5ed5d1a763e8807c5e5fd63c39ed846e185ef27.png","Realms' chat features"]],"cats":["locale","realistic","simplistic","tweaks","vanilla-like"],"deps":[],"tags":["qol"]},
+  "EvenBetterEnchants_v3_1.21.5+.zip": {"shots":[["https://cdn.modrinth.com/data/6udpuGCH/images/ae780889d66e69d738a2f941fb2f44611f6d1d09_350.webp","https://cdn.modrinth.com/data/6udpuGCH/images/ae780889d66e69d738a2f941fb2f44611f6d1d09.png","v2 Banner"],["https://cdn.modrinth.com/data/6udpuGCH/images/a3a3d2dd7fdbb0e9c432d80c9609561150483da5_350.webp","https://cdn.modrinth.com/data/6udpuGCH/images/62551b7c8bb6946f3ccd503cdc656c2701d9d9d3.png","Chest"],["https://cdn.modrinth.com/data/6udpuGCH/images/64fa47f99707b4026308218f3ecd53e100e2b6e2_350.webp","https://cdn.modrinth.com/data/6udpuGCH/images/f77576807bc3c243df6a794b88840e2ffa9bcd0d.png","Item Frames"]],"cats":["items","utility","vanilla-like","16x","equipment"],"deps":[],"tags":["graphics"]},
+  "visual_armor_trims_4.3.zip": {"shots":[["https://cdn.modrinth.com/data/tPtjib62/images/a9cabedfae562d1224422b997470b94ffda0f944.png","https://cdn.modrinth.com/data/tPtjib62/images/a9cabedfae562d1224422b997470b94ffda0f944.png","Trim GUI"],["https://cdn.modrinth.com/data/tPtjib62/images/ffad0a4fec9af6567cc16f570d6d63e6701d5fd3.png","https://cdn.modrinth.com/data/tPtjib62/images/ffad0a4fec9af6567cc16f570d6d63e6701d5fd3.png","Featured Image"],["https://cdn.modrinth.com/data/tPtjib62/images/579263fea6305e7c1aa72be05594482affa82b3d.png","https://cdn.modrinth.com/data/tPtjib62/images/579263fea6305e7c1aa72be05594482affa82b3d.png","Example Items"]],"cats":["items","tweaks","vanilla-like","16x","decoration","equipment","modded"],"deps":[],"tags":["graphics"]},
+  "RAYs_3D_Rails_v3.8.zip": {"shots":[["https://cdn.modrinth.com/data/jKa9Ievs/images/4f6088646ecd45a1c7ad9d873aa8ac050b0486ce_350.webp","https://cdn.modrinth.com/data/jKa9Ievs/images/4f6088646ecd45a1c7ad9d873aa8ac050b0486ce.png","Set"],["https://cdn.modrinth.com/data/jKa9Ievs/images/832d0ad14daeafd349d88cf7b100d757292efd87_350.webp","https://cdn.modrinth.com/data/jKa9Ievs/images/832d0ad14daeafd349d88cf7b100d757292efd87.png","Actual Copper Set"],["https://cdn.modrinth.com/data/jKa9Ievs/images/92e47360dfe9353f9deda493fe5e864d48472f12_350.webp","https://cdn.modrinth.com/data/jKa9Ievs/images/92e47360dfe9353f9deda493fe5e864d48472f12.png","Iron Copper Set"]],"cats":["blocks","realistic","vanilla-like","16x","decoration","items","models","tweaks"],"deps":[],"tags":["graphics"]},
+  "Night Vision v3.0.0+84.0-97.1.zip": {"shots":[["https://cdn.modrinth.com/data/sA6eDnQN/images/ccd67fbef6673ae2e34665bb73f1e92e8b080366_350.webp","https://cdn.modrinth.com/data/sA6eDnQN/images/d9fb3f33774f105e179bf99aaea6fa2aba4851e9.png","Deepslate Cave"],["https://cdn.modrinth.com/data/sA6eDnQN/images/a0c257976e8b2e52fdd65f7aeefd4dfb1063f891_350.webp","https://cdn.modrinth.com/data/sA6eDnQN/images/a0c257976e8b2e52fdd65f7aeefd4dfb1063f891.png","Cave"],["https://cdn.modrinth.com/data/sA6eDnQN/images/d4522c15bf63aa18ce8615e83942dd8ea0027cbb_350.webp","https://cdn.modrinth.com/data/sA6eDnQN/images/d4522c15bf63aa18ce8615e83942dd8ea0027cbb.png","Deepslate Mineshaft"]],"cats":["environment","modded","utility","combat","cursed","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "RAYs_3D_Ladders_v2.5.zip": {"shots":[["https://cdn.modrinth.com/data/Uupo7yGf/images/f2f8955327468ffdb3d955e473fee345e1b6686e_350.webp","https://cdn.modrinth.com/data/Uupo7yGf/images/f2f8955327468ffdb3d955e473fee345e1b6686e.png","Ladder"],["https://cdn.modrinth.com/data/Uupo7yGf/images/48c9bdbead442c4026807342246fcd5c01697142_350.webp","https://cdn.modrinth.com/data/Uupo7yGf/images/48c9bdbead442c4026807342246fcd5c01697142.png","BBB Set"],["https://cdn.modrinth.com/data/Uupo7yGf/images/19e335574d80dc512ef22a7a2ddd7e08f9ea4e36_350.webp","https://cdn.modrinth.com/data/Uupo7yGf/images/19e335574d80dc512ef22a7a2ddd7e08f9ea4e36.png","Variants Set"]],"cats":["blocks","realistic","vanilla-like","16x","decoration","items","models","tweaks"],"deps":[],"tags":["graphics"]},
+  "CozyUI+_v1.11_no-fonts.zip": {"shots":[["https://cdn.modrinth.com/data/G5rf50k2/images/46f664f6586e154f13735d378c3a1836a1974d0a_350.webp","https://cdn.modrinth.com/data/G5rf50k2/images/46f664f6586e154f13735d378c3a1836a1974d0a.png",""],["https://cdn.modrinth.com/data/G5rf50k2/images/e580da7eeb27f5144b20f270fb6f78594cd14308_350.webp","https://cdn.modrinth.com/data/G5rf50k2/images/e580da7eeb27f5144b20f270fb6f78594cd14308.png",""],["https://cdn.modrinth.com/data/G5rf50k2/images/adc7a19bba8d43c69cbfc8af549444d456a6c268_350.webp","https://cdn.modrinth.com/data/G5rf50k2/images/adc7a19bba8d43c69cbfc8af549444d456a6c268.png",""]],"cats":["gui","simplistic","utility","64x","fonts","themed"],"deps":[],"tags":["graphics"]},
+  "Redstone Tweaks 2.5.7.zip": {"shots":[["https://cdn.modrinth.com/data/RvfAlf4Z/images/b384cb44923b442ad0a5c507708da309b11af8ce_350.webp","https://cdn.modrinth.com/data/RvfAlf4Z/images/7c6709248bf09452c25e4d35bd44900eaa7b7af7.png","Redstone Tweaks"],["https://cdn.modrinth.com/data/RvfAlf4Z/images/6d7263b6936e8ddcfece1a869e91ff668666bfa7_350.webp","https://cdn.modrinth.com/data/RvfAlf4Z/images/ef226530cd2182b6651fb43b418fe183c5447b81.png","Texture Overview"],["https://cdn.modrinth.com/data/RvfAlf4Z/images/0a9ec0d5f0d908e75d5fe94cea231c1a368d2870_350.webp","https://cdn.modrinth.com/data/RvfAlf4Z/images/24af31f38d87a60f27a52446dd10201135a3582c.png","Sculk Frequency Chart"]],"cats":["16x","tweaks","utility","blocks","gui","models","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "Clean Connected Glass [1.20-26.x].zip": {"shots":[["https://cdn.modrinth.com/data/dIyWZMgP/images/90c35134e3d6d810b1ee6f6c88193405d66ab7a5_350.webp","https://cdn.modrinth.com/data/dIyWZMgP/images/fc2855d2ab4400b2b59c9d986324d73713df7d67.png","Normal Glass"]],"cats":["decoration","tweaks","vanilla-like","16x","blocks"],"deps":[],"tags":["graphics"]},
+  "EnderEyes_26.3_v3.1.zip": {"shots":[["https://cdn.modrinth.com/data/6GgEjSHS/images/28a0abc3c09df7d1a5b7ea1bed753854b6ff07d8.gif","https://cdn.modrinth.com/data/6GgEjSHS/images/28a0abc3c09df7d1a5b7ea1bed753854b6ff07d8.gif","Blinking Ender Eyes in Action"],["https://cdn.modrinth.com/data/6GgEjSHS/images/119c26cd8cd52c26a43f0c39864ede1b3e576dda.gif","https://cdn.modrinth.com/data/6GgEjSHS/images/119c26cd8cd52c26a43f0c39864ede1b3e576dda.gif","More Blinking"],["https://cdn.modrinth.com/data/6GgEjSHS/images/d0ed4391e48d2919823b3d7ec1c4fd8b95660d22_350.webp","https://cdn.modrinth.com/data/6GgEjSHS/images/6fa834f34bdfb84ddcf718bbe9e97fcba44db3f8.png","Item"]],"cats":["16x","cursed","vanilla-like","blocks","decoration","items","tweaks"],"deps":[],"tags":["graphics"]},
+  "Connected-Paths 26.4-26.4.1 v3.2.zip": {"shots":[["https://cdn.modrinth.com/data/Nyfj98b5/images/8d6c1a9e263ad7f9b444ea449f90c52119e0726f_350.webp","https://cdn.modrinth.com/data/Nyfj98b5/images/5f764fd688d3392d4dfa1e15ff8820b849800ce7.png","Just me camping"],["https://cdn.modrinth.com/data/Nyfj98b5/images/e8b5a7e89a1138e9216962c45249a6dabe766d3c_350.webp","https://cdn.modrinth.com/data/Nyfj98b5/images/1024d8a223e9479e602ebdd419447794254723d0.png","The bottom of a lake"],["https://cdn.modrinth.com/data/Nyfj98b5/images/f6c6d41b56c69628243a81ec09642511ec8296b0_350.webp","https://cdn.modrinth.com/data/Nyfj98b5/images/f6c6d41b56c69628243a81ec09642511ec8296b0.png","Block Interraction"]],"cats":["16x","decoration","vanilla-like","blocks"],"deps":[["Continuity","#mod=continuity-3.0.1%2B26.3.jar",false],["Respackopts","https://modrinth.com/mod/respackopts",true]],"tags":["graphics"]},
+  "Clearer Slot Highlight.zip": {"shots":[["https://cdn.modrinth.com/data/NITh4Uod/images/ed555cc0fa0faa1be498b34890f55732e3cf223e.png","https://cdn.modrinth.com/data/NITh4Uod/images/ed555cc0fa0faa1be498b34890f55732e3cf223e.png","Highlight in-game"],["https://cdn.modrinth.com/data/NITh4Uod/images/cc893033294c3bb459d27f5beb9bbdf47394eb64.png","https://cdn.modrinth.com/data/NITh4Uod/images/cc893033294c3bb459d27f5beb9bbdf47394eb64.png","Pack vs Vanilla"]],"cats":["gui","utility","vanilla-like","simplistic","tweaks"],"deps":[],"tags":["qol"]},
+  "Gentler Weather Sounds 2.3.0.zip": {"shots":[["https://cdn.modrinth.com/data/GB2EXKpD/images/b9e179584f4e5ff0f2323a149145cac110302c5d_350.webp","https://cdn.modrinth.com/data/GB2EXKpD/images/b9e179584f4e5ff0f2323a149145cac110302c5d.webp",""],["https://cdn.modrinth.com/data/GB2EXKpD/images/42010288e2fdfe25a5696ed5db3388a926d1f43a_350.webp","https://cdn.modrinth.com/data/GB2EXKpD/images/42010288e2fdfe25a5696ed5db3388a926d1f43a.png",""]],"cats":["audio","tweaks","decoration","environment","realistic","simplistic"],"deps":[],"tags":["qol"]},
+  "Rainbow Enchanted Glint 1.1.zip": {"shots":[["https://cdn.modrinth.com/data/j4jO6gCp/images/ec12733f1b46eb49ce1deed96e06e1f969859aff.png","https://cdn.modrinth.com/data/j4jO6gCp/images/ec12733f1b46eb49ce1deed96e06e1f969859aff.png","A Golden Apple"]],"cats":["items","models","simplistic","128x"],"deps":[],"tags":["graphics"]},
+  "Blue Netherite[1.2.1].zip": {"shots":[["https://cdn.modrinth.com/data/OL1EGja1/images/390567dd92bbdd37f276c220adbe2f1fac9509e4_350.webp","https://cdn.modrinth.com/data/OL1EGja1/images/390567dd92bbdd37f276c220adbe2f1fac9509e4.png","Spot it!"],["https://cdn.modrinth.com/data/OL1EGja1/images/7aefae9d81cb2f4c95a6edcbcb2f683285592aa8_350.webp","https://cdn.modrinth.com/data/OL1EGja1/images/7aefae9d81cb2f4c95a6edcbcb2f683285592aa8.png","Mine it!!!!"]],"cats":["blocks","tweaks","utility","16x","simplistic","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "MC_Dungeons_Crit_26.4.zip": {"shots":[["https://cdn.modrinth.com/data/Q2JYZUmr/images/6797470bbacfabe3db5f3fcf9b97183913263450_350.webp","https://cdn.modrinth.com/data/Q2JYZUmr/images/77c3a636031bacad7bd4a5631271908ff837c7d0.png","New Pack Icon"],["https://cdn.modrinth.com/data/Q2JYZUmr/images/29859c91c0a9180fc1efec1e31ac21f53f825ac8.png","https://cdn.modrinth.com/data/Q2JYZUmr/images/29859c91c0a9180fc1efec1e31ac21f53f825ac8.png","Thumbnail"]],"cats":["audio","combat","tweaks"],"deps":[],"tags":["graphics"]},
+  "Fire_Rekindled.zip": {"shots":[["https://cdn.modrinth.com/data/lBQSreft/images/45e76669cc97bedafe09e7a6cf942ccd10385c10_350.webp","https://cdn.modrinth.com/data/lBQSreft/images/34d3f9bb5d14802d28f5236faab7e7d2c720346a.png","Skulk & Skulk veins"],["https://cdn.modrinth.com/data/lBQSreft/images/4f0e4fbfd38db5492765a6d1a4cdb8b0d3a46391.gif","https://cdn.modrinth.com/data/lBQSreft/images/4f0e4fbfd38db5492765a6d1a4cdb8b0d3a46391.gif","Furnaces"],["https://cdn.modrinth.com/data/lBQSreft/images/7fa4f6df806676e169bc1298f1af6f0de997cd2e.gif","https://cdn.modrinth.com/data/lBQSreft/images/7fa4f6df806676e169bc1298f1af6f0de997cd2e.gif","Charm Mod coloured portal"]],"cats":["16x","decoration","vanilla-like","blocks","environment","tweaks"],"deps":[],"tags":["graphics"]},
+  "PvP Crosshair.zip": {"shots":[],"cats":["combat","gui","vanilla-like","16x","simplistic"],"deps":[],"tags":["pvp","graphics"]},
+  "xali's Enhanced Vanilla -1.11.2b-rev.54d51d4.zip": {"shots":[["https://cdn.modrinth.com/data/Srw5RQ6k/images/ed081998cba7fa4615b631138fa9f3b2824f3a5d_350.webp","https://cdn.modrinth.com/data/Srw5RQ6k/images/e882351901199adc8ddb8b8e3254c0b691c75842.png","Custom Barrels Textures"],["https://cdn.modrinth.com/data/Srw5RQ6k/images/069cb464eeaf5f07d54d7306877913172f0063f4_350.webp","https://cdn.modrinth.com/data/Srw5RQ6k/images/986a905f38f31bca4fb969170a0535ff4d6dc4d8.png","Flowering Cacti"],["https://cdn.modrinth.com/data/Srw5RQ6k/images/9e3858a8075759a2545db8670de9ad133d40b8bf_350.webp","https://cdn.modrinth.com/data/Srw5RQ6k/images/5b6cde3968d8f1766500f3aa293022b16e5037ff.png","Better Fence Post"]],"cats":["16x","environment","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "Trek 26.4 B0.6.2.2.zip": {"shots":[],"cats":["datapack","adventure","worldgen"],"deps":[],"tags":["qol"]},
+  "elytratrims-datapack-4.9.7.zip": {"shots":[],"cats":["datapack","decoration","equipment"],"deps":[],"tags":["graphics","qol"]},
+  "lostcities-modern-tweaks-v7.0.0.zip": {"shots":[],"cats":["datapack","adventure","worldgen"],"deps":[],"tags":["build"]},
+  "armor-stand-arms-v2.7.3.zip": {"shots":[],"cats":["datapack","decoration","equipment","utility"],"deps":[],"tags":["qol","build"]},
+  "1.3.5-backpacks_dtpk-26.4.zip": {"shots":[],"cats":["datapack","game-mechanics","storage","utility"],"deps":[],"tags":["qol","build"]},
+  "2032-world-height.zip": {"shots":[],"cats":["datapack","cursed","game-mechanics","worldgen"],"deps":[],"tags":["build"]},
+  "default_skill_trees-1.1-1.21.9.zip": {"shots":[],"cats":["datapack","adventure","game-mechanics","utility"],"deps":[],"tags":["qol"]},
+  "skippy_pearls_v2.0.zip": {"shots":[],"cats":["datapack","game-mechanics","transportation","utility"],"deps":[],"tags":["qol"]},
+  "KeepHeadData_26.3.zip": {"shots":[],"cats":["datapack","decoration"],"deps":[],"tags":["qol"]},
+  "no-enderman-grief-v3.1.2.zip": {"shots":[],"cats":["datapack","adventure","game-mechanics","mobs"],"deps":[],"tags":["qol"]},
+  "mob-heads-v5.5.1.zip": {"shots":[],"cats":["datapack","adventure","decoration","mobs"],"deps":[],"tags":["qol"]},
+  "better_babies.zip": {"shots":[],"cats":["datapack","game-mechanics","mobs"],"deps":[],"tags":["qol"]},
+  "sleep-v4.5.2.zip": {"shots":[],"cats":["datapack","adventure","game-mechanics","social"],"deps":[],"tags":["qol"]},
+  "Lucky Blocks v1.3.3 [26.3].zip": {"shots":[],"cats":["datapack","adventure","game-mechanics","utility"],"deps":[],"tags":["qol"]},
+  "snowy-biomes-enhanced-26.4-v2.6.zip": {"shots":[],"cats":["datapack","decoration","worldgen"],"deps":[],"tags":["graphics"]}
+};
+FILES.forEach(function(m){
+  var e = ENHANCE[m.f];
+  if (e){ m.shots = e.shots || []; m.cats = e.cats || []; m.deps = e.deps || []; m.tags = e.tags || []; }
+  m.tags = m.tags || [];
+});
+var TAG_DEFS = [["performance","Оптимизация"],["graphics","Графика"],["pvp","PvP"],["build","Строительство"],["qol","QoL"]];
+var TAG_LABEL = {};
+TAG_DEFS.forEach(function(t){ TAG_LABEL[t[0]] = t[1]; });
+function tagLabel(t){ return TAG_LABEL[t] || t; }
 
 function esc(s){ return String(s).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]; }); }
 function plural(n, one, few, many){ var a = n % 10, b = n % 100; if (a === 1 && b !== 11) return one; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few; return many; }
@@ -1589,11 +1871,12 @@ function pixelIcon(name, group, seed){
   return s;
 }
 
-var GROUPS = [["all", "Все"], ["mods", "Моды"], ["shaders", "Шейдеры"], ["packs", "Ресурс-паки"]];
+var GROUPS = [["all", "Все"], ["mods", "Моды"], ["datapacks", "Датапаки"], ["shaders", "Шейдеры"], ["packs", "Ресурс-паки"]];
 function groupOf(m){
   var g = m.g || "";
   if (g.indexOf("Шейдер") === 0) return "shaders";
   if (g.indexOf("Ресурс-пак") === 0) return "packs";
+  if (g.indexOf("Датапак") === 0) return "datapacks";
   return "mods";
 }
 var activeGroup = "all", query = "";
@@ -1617,11 +1900,43 @@ function updateFavUI(){
 }
 
 var BOOKMARK_PATH = "M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1Z";
+var activeVer = "all", activeLoader = "all", activeTag = "all", sortBy = "default";
+function normVer(v){
+  v = String(v || "");
+  if (/^26\.4(\.|\b)/.test(v)) return "26.4.1";
+  if (/^1\.20(\.|\b)/.test(v)) return "1.20";
+  if (v.indexOf("1.21.11") >= 0) return "1.21.11";
+  if (v.indexOf("1.12.2") >= 0) return "1.12.2";
+  return "";
+}
+function mcSet(m){
+  if (m._mc) return m._mc;
+  var set = {};
+  function scan(txt){
+    var re = /(26\.4(?:\.\d+)?|1\.21\.11|1\.20(?:\.\d+)?|1\.12\.2)/g, mm;
+    while ((mm = re.exec(String(txt || "")))){ var nv = normVer(mm[1]); if (nv) set[nv] = 1; }
+  }
+  if (m.mc) m.mc.forEach(scan);
+  (m.versions || []).forEach(function(x){ scan(x.g); scan(x.lab); scan(x.v); });
+  m._mc = Object.keys(set);
+  return m._mc;
+}
+function loaderOf(m){ var g = groupOf(m); return g === "mods" ? "fabric" : g === "shaders" ? "iris" : g === "datapacks" ? "datapack" : "pack"; }
 function matches(m){
   if (activeGroup === "fav"){ if (!fav[m.f]) return false; }
   else if (activeGroup !== "all" && groupOf(m) !== activeGroup) return false;
+  if (activeVer !== "all" && mcSet(m).indexOf(activeVer) === -1) return false;
+  if (activeLoader !== "all" && loaderOf(m) !== activeLoader) return false;
+  if (activeTag !== "all" && (m.tags || []).indexOf(activeTag) === -1) return false;
   var q = query.trim().toLowerCase(); if (!q) return true;
-  return (m.n + " " + m.a + " " + m.d + " " + m.lic + " " + m.licId).toLowerCase().indexOf(q) !== -1;
+  return (m.n + " " + m.a + " " + m.d + " " + m.lic + " " + m.licId + " " + (m.g || "") + " " + (m.tags || []).map(tagLabel).join(" ")).toLowerCase().indexOf(q) !== -1;
+}
+function sortList(list){
+  var arr = list.slice();
+  if (sortBy === "name") arr.sort(function(a,b){ return a.n.localeCompare(b.n, "ru"); });
+  else if (sortBy === "size-asc") arr.sort(function(a,b){ return a.s - b.s; });
+  else if (sortBy === "size-desc") arr.sort(function(a,b){ return b.s - a.s; });
+  return arr;
 }
 function cardHTML(m){
   var kb = Math.round(m.s / 1024) + " КБ";
@@ -1648,7 +1963,7 @@ function setSaveState(btn, on){
   var sp = btn.querySelector(".save-label"); if (sp) sp.textContent = lab;
 }
 function render(){
-  var list = FILES.filter(matches);
+  var list = sortList(FILES.filter(matches));
   listEl.innerHTML = list.map(cardHTML).join("");
   emptyEl.hidden = list.length !== 0;
   if (!list.length){
@@ -1695,130 +2010,285 @@ if (navFavEl){
   });
 }
 qEl.addEventListener("input", function(){ query = qEl.value; render(); });
-renderChips(); render(); updateFavUI();
+/* ---------- фильтры, теги, сборки, инструменты избранного, тема ---------- */
+var verFilterEl = document.getElementById("verFilter"), loaderFilterEl = document.getElementById("loaderFilter"), sortByEl = document.getElementById("sortBy"), tagChipsEl = document.getElementById("tagChips");
+function renderTagChips(){
+  if (!tagChipsEl) return;
+  var html = '<button class="chip" type="button" data-tag="all" aria-pressed="' + (activeTag === "all") + '"><span>Все теги</span></button>';
+  html += TAG_DEFS.map(function(td){
+    var id = td[0], n = FILES.filter(function(m){ return (m.tags || []).indexOf(id) !== -1; }).length;
+    return '<button class="chip" type="button" data-tag="' + esc(id) + '" aria-pressed="' + (activeTag === id) + '"><span>' + esc(td[1]) + ' ' + n + '</span></button>';
+  }).join("");
+  tagChipsEl.innerHTML = html;
+}
+if (verFilterEl) verFilterEl.addEventListener("change", function(){ activeVer = verFilterEl.value; render(); });
+if (loaderFilterEl) loaderFilterEl.addEventListener("change", function(){ activeLoader = loaderFilterEl.value; render(); });
+if (sortByEl) sortByEl.addEventListener("change", function(){ sortBy = sortByEl.value; render(); });
+if (tagChipsEl) tagChipsEl.addEventListener("click", function(e){
+  var b = e.target.closest("[data-tag]"); if (!b) return;
+  activeTag = b.getAttribute("data-tag");
+  tagChipsEl.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", String(c === b)); });
+  render();
+});
+function shotsHTML(m){
+  if (!m.shots || !m.shots.length) return "";
+  return '<details class="shots-box"><summary>Скриншоты · ' + m.shots.length + '</summary><div class="detail-shots" aria-label="Скриншоты">' + m.shots.map(function(sh){
+    var bg = "background-image:url('" + String(sh[0]).replace(/'/g, "%27") + "')";
+    return '<a class="shot" href="' + esc(sh[1] || sh[0]) + '" target="_blank" rel="noopener" data-bg="' + esc(bg) + '" aria-label="Скриншот: ' + esc(sh[2] || m.n) + '" title="' + esc(sh[2] || "Открыть скриншот") + '"></a>';
+  }).join("") + '</div></details>';
+}
+function depsHTML(m){
+  if (!m.deps || !m.deps.length) return "";
+  return '<div class="detail-deps"><h3>Зависимости</h3><div class="dep-list">' + m.deps.map(function(d){
+    var ext = d[2];
+    return '<a href="' + esc(d[1]) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(d[0]) + (ext ? ' ↗' : '') + '</a>';
+  }).join("") + '</div></div>';
+}
+function similarHTML(m){
+  var pool = FILES.filter(function(x){ return x.f !== m.f && groupOf(x) === groupOf(m); });
+  var myCats = m.cats || [], myTags = m.tags || [];
+  function score(x){
+    var s = 0;
+    (x.tags || []).forEach(function(t){ if (myTags.indexOf(t) !== -1) s += 3; });
+    (x.cats || []).forEach(function(c){ if (myCats.indexOf(c) !== -1) s += 1; });
+    return s;
+  }
+  pool.sort(function(a,b){ return score(b) - score(a) || a.n.localeCompare(b.n, "ru"); });
+  var top = pool.slice(0, 4); if (!top.length) return "";
+  var g = groupOf(m);
+  var lab = g === "mods" ? "Похожие моды" : g === "shaders" ? "Похожие шейдеры" : g === "packs" ? "Похожие ресурс-паки" : "Похожие датапаки";
+  return '<div class="detail-similar"><h3>' + lab + '</h3><div class="similar-list">' + top.map(function(x){ return '<a href="#mod=' + encodeURIComponent(x.f) + '">' + esc(x.n) + '</a>'; }).join("") + '</div></div>';
+}
+var BUILDS = [{"id":"optimization","title":"Оптимизация","desc":"Файлы для стабильного FPS и быстрой загрузки без лишних изменений геймплея.","files":["sodium-extra-fabric-0.9.10+mc26.4.1.jar","reeses-sodium-options-fabric-2.2.9+mc26.4.jar","lithium-fabric-0.27.1+mc26.4.jar","cullleaves-fabric-4.1.2+26.4.jar","modernfix-fabric-5.25.1-mc1.21.1.jar","ferritecore-9.0.0-fabric.jar","ImmediatelyFast-Fabric-1.18.1+26.4.1.jar","moreculling-fabric-26.4-1.10.0-beta.1.jar","dynamic-fps-3.11.11+minecraft-26.4.0-fabric.jar","krypton-0.3.3.jar","BadOptimizations-3.0.2-26.1-4.jar","Clumps-fabric-26.4.1-26.4.1.1.jar"]},{"id":"pvp","title":"PvP","desc":"Помощники для сражений: прицеливание, трекинг попаданий и кристаллы.","files":["hit-tracker-5.7-RELEASE.jar","g1axcrystaloptimizer-1.0.7.jar","perspectivenametag-fabric-1.2.0+26.2.jar","zoomify-2.17.2+mc26.4-universal.jar","PvP Crosshair.zip","AccurateBlockPlacement-Reborn-1.4.13+mc-26.3-26.4.jar"]},{"id":"building","title":"Строительство","desc":"Инструменты для больших построек: схематики, шахты, деревья и размещение блоков.","files":["litematica-fabric-26.4.1-0.30.2.jar","AccurateBlockPlacement-Reborn-1.4.13+mc-26.3-26.4.jar","veinminer-fabric-2.14.1.jar","FallingTree-26.4.1-25.jar","OneKeyMiner-26.4.1-1.10.2.jar","carryon-fabric-26.4-2.13.1.jar","PatPat-1.3.3+26.4+fabric.jar","more-blocks-1.21.5.1.jar"]},{"id":"lowend","title":"Для слабых ПК","desc":"Минимальная нагрузка: оптимизация, быстрый шейдер и простой ресурс-пак.","files":["lithium-fabric-0.27.1+mc26.4.jar","cullleaves-fabric-4.1.2+26.4.jar","modernfix-fabric-5.25.1-mc1.21.1.jar","ferritecore-9.0.0-fabric.jar","ImmediatelyFast-Fabric-1.18.1+26.4.1.jar","dynamic-fps-3.11.11+minecraft-26.4.0-fabric.jar","BadOptimizations-3.0.2-26.1-4.jar","krypton-0.3.3.jar","Ksyxis-1.4.6.jar","WindowsPriorityBoost-1.0.0.jar","makeup-ultra-fast-9.6b.zip","Fast Better Grass.zip"]}];
+function renderBuilds(){
+  var el = document.getElementById("buildList"); if (!el) return;
+  el.innerHTML = BUILDS.map(function(b){
+    var items = b.files.map(function(f){ return FILES.filter(function(m){ return m.f === f; })[0]; }).filter(Boolean);
+    return '<article class="build-card"><h3>' + esc(b.title) + '</h3><p>' + esc(b.desc) + '</p><div class="build-list">' +
+      items.map(function(m){ return '<a href="#mod=' + encodeURIComponent(m.f) + '">' + esc(m.n) + '</a>'; }).join("") +
+      '</div><span class="size">' + items.length + ' ' + plural(items.length, "файл", "файла", "файлов") + '</span></article>';
+  }).join("");
+}
+var favExportBtn = document.getElementById("favExport"), favShareBtn = document.getElementById("favShare"), favImportBtn = document.getElementById("favImportBtn"), favImportInput = document.getElementById("favImportInput"), favStatusEl = document.getElementById("favStatus"), favLinkOut = document.getElementById("favLinkOut");
+function setFavStatus(msg){ if (favStatusEl) favStatusEl.textContent = msg || ""; }
+function favIds(){ return Object.keys(fav); }
+if (favExportBtn) favExportBtn.addEventListener("click", function(){
+  var ids = favIds(); if (!ids.length){ setFavStatus("В избранном пока ничего нет."); return; }
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "modhub-files", version: 1, files: ids }, null, 2)], { type: "application/json" }));
+  a.download = "modhub-files-favorites.json"; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 600);
+  setFavStatus("Файл избранного скачан.");
+});
+if (favImportBtn && favImportInput){
+  favImportBtn.addEventListener("click", function(){ favImportInput.click(); });
+  favImportInput.addEventListener("change", function(){
+    var file = favImportInput.files && favImportInput.files[0]; if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var parsed = JSON.parse(String(reader.result));
+        var arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.files) ? parsed.files : []);
+        var valid = {}; FILES.forEach(function(m){ valid[m.f] = 1; });
+        var added = 0;
+        arr.forEach(function(f){ if (typeof f === "string" && valid[f] && !fav[f]){ fav[f] = true; added++; } });
+        persistFav(); updateFavUI(); render();
+        setFavStatus(added ? "Импортировано файлов: " + added : "Новых файлов для импорта нет.");
+      } catch (e) { setFavStatus("Не удалось прочитать файл избранного."); }
+      favImportInput.value = "";
+    };
+    reader.readAsText(file);
+  });
+}
+function buildShareLink(){
+  var idx = []; FILES.forEach(function(m, i){ if (fav[m.f]) idx.push(i); });
+  var base = (window.location.origin && window.location.origin !== "null") ? window.location.origin + window.location.pathname : window.location.href.split("#")[0].split("?")[0];
+  return base + "?fav=" + idx.join(",") + "#files";
+}
+if (favShareBtn) favShareBtn.addEventListener("click", function(){
+  if (!favIds().length){ setFavStatus("Сначала добавьте файлы в избранное."); return; }
+  var link = buildShareLink();
+  if (favLinkOut){ favLinkOut.hidden = true; favLinkOut.value = link; }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(function(){ setFavStatus("Ссылка на подборку скопирована."); }, function(){
+      if (favLinkOut){ favLinkOut.hidden = false; favLinkOut.focus(); favLinkOut.select(); }
+      setFavStatus("Скопируйте ссылку из поля ниже.");
+    });
+  } else {
+    if (favLinkOut){ favLinkOut.hidden = false; favLinkOut.focus(); favLinkOut.select(); }
+    setFavStatus("Скопируйте ссылку из поля ниже.");
+  }
+});
+function applySharedFavFromQuery(){
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var raw = params.get("fav"); if (raw === null) return false;
+    var idx = raw.split(",").map(function(x){ return parseInt(x, 10); }).filter(function(n){ return n >= 0 && n < FILES.length; });
+    if (!idx.length) return false;
+    idx.forEach(function(i){ fav[FILES[i].f] = true; });
+    persistFav(); activeGroup = "fav"; query = "";
+    if (qEl) qEl.value = "";
+    params.delete("fav");
+    var clean = window.location.pathname + (params.toString() ? "?" + params.toString() : "") + (window.location.hash || "");
+    try { history.replaceState(null, "", clean); } catch (e) {}
+    renderChips(); render(); updateFavUI();
+    setFavStatus("Загружена подборка из " + idx.length + " " + plural(idx.length, "файла", "файлов", "файлов") + ".");
+    return true;
+  } catch (e) { return false; }
+}
+var themeToggle = document.getElementById("themeToggle");
+function applyTheme(light){
+  document.body.classList.toggle("light", !!light);
+  if (themeToggle){
+    themeToggle.textContent = light ? "☾" : "☀";
+    themeToggle.title = light ? "Тёмная тема" : "Светлая тема";
+    themeToggle.setAttribute("aria-label", themeToggle.title);
+  }
+}
+var savedTheme = "";
+try { savedTheme = window.localStorage.getItem("modhub-theme") || ""; } catch (e) {}
+applyTheme(savedTheme === "light");
+if (themeToggle) themeToggle.addEventListener("click", function(){
+  var on = !document.body.classList.contains("light"); applyTheme(on);
+  try { window.localStorage.setItem("modhub-theme", on ? "light" : "dark"); } catch (e) {}
+});
+
+renderChips(); renderTagChips(); renderBuilds(); render(); updateFavUI();
 
 /* ---------- карты Minecraft (ссылки на страницы KLauncher) ---------- */
 var MAPS = [
-  {"n":"Medieval Port City","a":"ForgiaDeiBuilder","s":"medieval-port-city","c":"Прятки","v":"1.21.4","sz":62906527,"d":"Карта для игры в прятки: ищите и прячьтесь. Some small medieval style port cities for survival or mini game hide and seek. Have fun finding all the secret places and easter eggs in the"},
-  {"n":"Hide and Seek","a":"Playitnowreal","s":"hide-seek","c":"Прятки","v":"26.2","sz":31800214,"d":"Карта для игры в прятки: ищите и прячьтесь. Play hide and seek in Minecraft"},
-  {"n":"Gmod Hide and Seek in Vanilla Minecraft","a":"_ForgeUser12911257","s":"gmod-hide-and-seek-in-vanilla-minecraft","c":"Прятки","v":"1.8.1","sz":1684910,"d":"Карта для игры в прятки: ищите и прячьтесь. Gmod Hide and Seek in Minecraft (5 PLAYERS MAX) (5 PLAYERS RECOMMENDED"},
-  {"n":"Wool Hide and Seek","a":"Tommy_32","s":"wool-hide-and-seek","c":"Прятки","v":"1.19.3","sz":2611224,"d":"Карта для игры в прятки: ищите и прячьтесь. A Fun Hide and Seek to play with your friends."},
-  {"n":"Hide and Seek Map","a":"Caoten_hoch2","s":"hide-and-seek-map","c":"Прятки","v":"1.18.2","sz":48835610,"d":"Карта для игры в прятки: ищите и прячьтесь. A Hide & Seek Map with 3 Maps, 10 Roles, special abilities and more!"},
-  {"n":"Los Perrito City: Exploration - Roleplay - More!","a":"Uospag","s":"los-perrito","c":"РП","v":"26.4.1","sz":801797380,"d":"Ролевая карта для сюжетной игры и общения с друзьями. 7 Square Kilometers of the Most Expansive Map Ever! 2 Major Cities and a Bunch of Small Towns! It's an Entire Country in Minecraft! | 1.19.2"},
-  {"n":"Stonehill Castle - Medieval Castle","a":"TryzzMC","s":"stonehill-castle-medieval-castle","c":"РП","v":"26.2","sz":117839242,"d":"Ролевая карта для сюжетной игры и общения с друзьями. Medieval castle building on a custom terrain - perfect for survival or roleplay"},
-  {"n":"fnaf roleplay world","a":"lambchopyt","s":"fnaf-roleplay-world","c":"РП","v":"1.12.2","sz":524277,"d":"Ролевая карта для сюжетной игры и общения с друзьями. it is a fanf world"},
-  {"n":"poppy playtime factory","a":"fredbear_1983","s":"poppy-playtime-factory","c":"РП","v":"1.20.1","sz":8706624,"d":"Ролевая карта для сюжетной игры и общения с друзьями. explore, roleplay or survive in the poppy playtime's factory"},
-  {"n":"scp unity map","a":"Unl1cky","s":"scp-unity-map","c":"РП","v":"1.12.2","sz":24681972,"d":"Ролевая карта для сюжетной игры и общения с друзьями. It's roleplay map based on scp unity"},
-  {"n":"hello  neighbor roleplay world","a":"lambchopyt","s":"hello-neighbor-roleplay-world","c":"РП","v":"1.7.10","sz":453508,"d":"Ролевая карта для сюжетной игры и общения с друзьями. hello neighbor"},
-  {"n":"Universal: Interdimensional Escape - SE Hardcore Skyblock","a":"KingWealthyturtle","s":"universal-interdimensional-escape-se-hardcore","c":"Хардкор","v":"1.7.10","sz":5104913,"d":"Хардкорная карта для тех, кто любит сложные испытания. Template World for the Modpack, Universal: Interdimensional Escape"},
-  {"n":"Universal: Interdimensional Escape - SD Hardcore Skyblock","a":"KingWealthyturtle","s":"universal-interdimensional-escape-sd-hardcore","c":"Хардкор","v":"1.7.10","sz":3265482,"d":"Хардкорная карта для тех, кто любит сложные испытания. Template World for the Modpack, Universal: Interdimensional Escape"},
-  {"n":"Techno Gamerz Hardcore World","a":"Faentum","s":"techno-gamerz-hardcore-world","c":"Хардкор","v":"26.3","sz":65251046,"d":"Хардкорная карта для тех, кто любит сложные испытания. The ultimate replica of Techno Gamerz's Hardcore World. Can you survive?"},
-  {"n":"My 1000 Days Hardcore World","a":"SnowyEeveeArts","s":"my-1000-days-hardcore-world","c":"Хардкор","v":"1.17.1","sz":197769316,"d":"Хардкорная карта для тех, кто любит сложные испытания. 1K Days in hardcore Minecraft"},
-  {"n":"Allootria - Hardcore Survival/Adventure","a":"_ForgeUser14227878","s":"allootria-hardcore-survival-adventure","c":"Хардкор","v":"1.7.10","sz":69614343,"d":"Хардкорная карта для тех, кто любит сложные испытания. over 600 chests with loot, over 100 custom items, over 100 custom mob spawners"},
-  {"n":"The Zombie Apocalypse X: The Ones Who Live","a":"Nordic_Studios","s":"the-zombie-apocalypse-x-the-ones-who-live","c":"Зомби-апокалипсис","v":"1.21.5","sz":812642047,"d":"Карта с зомби-апокалипсисом: выживайте и отбивайтесь от зомби. Survive in the biggest open-world zombie apocalypse map to date."},
-  {"n":"The Zombie Apocalypse 4","a":"Nordic_Studios","s":"the-zombie-apocalypse-4","c":"Зомби-апокалипсис","v":"1.21.11","sz":215238849,"d":"Карта с зомби-апокалипсисом: выживайте и отбивайтесь от зомби. A huge open-world zombie apocalypse map."},
-  {"n":"Hello Zombie","a":"mithey","s":"hello-zombie","c":"Зомби-апокалипсис","v":"1.11.2","sz":1588155,"d":"Карта с зомби-апокалипсисом: выживайте и отбивайтесь от зомби. A scary finding/puzzle type of map where you have to sneak into your neighbor's house while avoiding being detected!"},
-  {"n":"Zombie Island","a":"景三","s":"zombie-island","c":"Зомби-апокалипсис","v":"1.12.2","sz":7249457,"d":"Карта с зомби-апокалипсисом: выживайте и отбивайтесь от зомби. Zombie Island"},
-  {"n":"The Zombie Apocalypse 7","a":"Nordic_Studios","s":"the-zombie-apocalypse-7","c":"Зомби-апокалипсис","v":"1.21.5","sz":700380205,"d":"Карта с зомби-апокалипсисом: выживайте и отбивайтесь от зомби. Build, explore, survive... in an open-world zombie apocalypse map, bigger than ever before."},
-  {"n":"Misplaced | a Backrooms horror map","a":"InfiniteXgg","s":"misplaced-a-backrooms-horror-map","c":"Хоррор","v":"26.3","sz":304937985,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. A backrooms horror map which has both singleplayer and multiplayer modes"},
-  {"n":"The Doll Maker- Minecraft Horror Map","a":"_ForgeUser12721717","s":"the-doll-maker-minecraft-horror-map","c":"Хоррор","v":"1.8.7","sz":78228383,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. You wake up in a strange office, with no memory of who you are or how you got there. It must be an Amnesia of some kind. You will have to fi"},
-  {"n":"[HORROR] The Monastery","a":"_ForgeUser3438185","s":"the-monastery","c":"Хоррор","v":"1.7.10","sz":77731074,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. And horror custom map where you will never see the light again..."},
-  {"n":"Horror Forest","a":"Zzekko_","s":"horror-forest-map-by-thegamer533","c":"Хоррор","v":"1.20.1","sz":4819755,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. This map needs the Horror Elements mod for the dead body's."},
-  {"n":"BLACKWOOD : Horror map","a":"urakaan_ttv","s":"blackwood-horror-map","c":"Хоррор","v":"1.21","sz":169708971,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. BLACKWOOD : Horror Map 1.21 [8 LANGUAGES]"},
-  {"n":"Dweller Island: The Prolouge [Horror] [Island] [Lore]","a":"Smoreh","s":"smorehs-dweller-island","c":"Хоррор","v":"1.21","sz":261576983,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. The Entities were Locked Away, But They ESCAPED. Will you Survive?"},
-  {"n":"The Horrific World [HORROR]","a":"Chonoxian","s":"the-horrific-world-horror","c":"Хоррор","v":"1.19.2","sz":70931857,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. A world for horror modpacks. You need biomes o plenty for this world."},
-  {"n":"Lucky Block Race Map","a":"DFelipec7","s":"lucky-block-race-map-with-minigames","c":"Мини-игры","v":"1.16.5","sz":2343827,"d":"Карта с мини-играми для игры с друзьями. A Lucky Block Race Map For Minecraft"},
-  {"n":"Sprint Racer","a":"Fllamingosaurus","s":"sprint-racer","c":"Мини-игры","v":"26.4","sz":360660485,"d":"Карта с мини-играми для игры с друзьями. A combat racing minigame with lots of tracks and items to play with."},
-  {"n":"Notchland Amusement Park, over 100K downloads and counting!","a":"_ForgeUser10218151","s":"notchland-amusement-park-over-100k-downloads-and","c":"Мини-игры","v":"1.8.1","sz":7533640,"d":"Карта с мини-играми для игры с друзьями. 13 coasters and over 65 mini games"},
-  {"n":"Kit Spleef ","a":"ravbuganimations","s":"kit-spleef","c":"Мини-игры","v":"1.15.1","sz":7090731,"d":"Карта с мини-играми для игры с друзьями. Play with as many friends as you want in this chaos-filled kit-based Spleef minigame map! Includes settings to change the gameplay, such as "},
-  {"n":"Color Run","a":"_ForgeUser26803266","s":"color-run","c":"Мини-игры","v":"1.10.2","sz":0,"d":"Карта с мини-играми для игры с друзьями. Welcome to Color Run, this is a fast-paced minigame that involves the player running to the correct color displayed on screen! There are sev"},
-  {"n":"Imperium","a":"Vilder50","s":"imperium","c":"Мини-игры","v":"1.12","sz":965799,"d":"Карта с мини-играми для игры с друзьями. a minigame, which is kinda (but not really...) like chess, for 2-4 players about getting your king into the middle."},
-  {"n":"Lucky Blocks Race!! - World - Multiplayer - [1.20.2] NOW!!","a":"el_this_boy","s":"lucky-blocks-race","c":"PvP","v":"1.20.2","sz":3214847,"d":"PvP-карта для сражений между игроками. A simple race along with a PvP at the end"},
-  {"n":"PVP Bot practice world","a":"MinexInd","s":"pvp-bot-practice-world","c":"PvP","v":"26.4.1","sz":4760554,"d":"PvP-карта для сражений между игроками. Fight with ai that improves your pvp"},
-  {"n":"Lucky Blocks Race 2!! - world - multiplayer - [1.20.1] NOW!!","a":"el_this_boy","s":"lucky-blocks-race-2","c":"PvP","v":"1.20.2","sz":2119285,"d":"PvP-карта для сражений между игроками. Its another simple race along with a PvP at the end"},
-  {"n":"Modded NAIL, a PvP Attack and Defence Map","a":"dmf444","s":"modded-nail-a-pvp-attack-and-defence-map","c":"PvP","v":"1.7.10","sz":23647002,"d":"PvP-карта для сражений между игроками. Nail by Rixiot with guns and turrets!"},
-  {"n":"Best Crystal Pvp Practice Map","a":"SwapFlipYT","s":"best-crystal-pvp-practice-map-v4-0","c":"PvP","v":"1.20.4","sz":10751185,"d":"PvP-карта для сражений между игроками. Pvp Map to Test and Improve your Skills on! (Includes Crystal Pvp, Sword Pvp, Bridging, MLG)"},
-  {"n":"The Forgotten Book","a":"_ForgeUser20355641","s":"the-forgotten-book","c":"Пазлы","v":"1.11.2","sz":29896346,"d":"Карта-головоломка: загадки, механизмы и логические задачи. Adventure Puzzle Parkour Map"},
-  {"n":"Noob Vs Pro - Battle Of The Bush","a":"Skilendarz","s":"noob-vs-pro-battle-of-the-bush","c":"Пазлы","v":"1.19.3","sz":27138955,"d":"Карта-головоломка: загадки, механизмы и логические задачи. Minecraft puzzle-unfair map"},
-  {"n":"The Hauntpuzzled House","a":"Fasading","s":"hauntpuzzled-house","c":"Пазлы","v":"26.3","sz":7439071,"d":"Карта-головоломка: загадки, механизмы и логические задачи. Explore the strange house as Eriot the Scientist and find all secrets!"},
-  {"n":"Up","a":"_ForgeUser18926812","s":"up","c":"Пазлы","v":"1.8.2","sz":2520617,"d":"Карта-головоломка: загадки, механизмы и логические задачи. A puzzle map inspired by the popular map G.A.T.O.S."},
-  {"n":"The Twist Labs (Remastered)","a":"warco311","s":"the-twist-labs-remastered","c":"Пазлы","v":"1.16.2","sz":7255548,"d":"Карта-головоломка: загадки, механизмы и логические задачи. The Twist Labs (Remastered) is a 2-Player Coop Puzzle / Adventure Map, which brings together the (map-) experiences of the past. In english "},
-  {"n":"The Great Escape [PARKOUR/PUZZLE/ADVENTURE]","a":"_ForgeUser10142113","s":"the-great-escape-parkour-puzzle","c":"Пазлы","v":"1.4.7","sz":1765901,"d":"Карта-головоломка: загадки, механизмы и логические задачи. The Great Escape [PARKOUR/PUZZLE/ADVENTURE]"},
-  {"n":"15 Ways To Enter That Base","a":"_ForgeUser11025639","s":"ways-to-enter-that-base","c":"Пазлы","v":"—","sz":26223866,"d":"Карта-головоломка: загадки, механизмы и логические задачи. A \"fun\" mini puzzle map for your extra time."},
-  {"n":"Pixelmon Johto - Pokemon's Johto & Kanto recreated","a":"JondGames","s":"pixelmon-johto","c":"Прохождение","v":"1.16.5","sz":242946001,"d":"Сюжетная карта с заданиями и последовательным прохождением. A recreation project to bring the Kanto and Johto regions from the Pokemon games to Minecraft using the Pixelmon mod! The map loosely follow"},
-  {"n":"Across The Time 2 - Time For Regrets","a":"piccomaster","s":"across-the-time-2-time-for-regrets","c":"Прохождение","v":"1.21.11","sz":848205203,"d":"Сюжетная карта с заданиями и последовательным прохождением. A huge open world RPG/PVE adventure for Minecraft Vanilla 1.21.11: solo or co-op with unlimited players, 12 languages, fully voiced, 40+ hou"},
-  {"n":"Elytra Fall","a":"pi314159265358978forge","s":"elytra-fall","c":"Прохождение","v":"1.9","sz":69594640,"d":"Сюжетная карта с заданиями и последовательным прохождением. Elytra Fall is a combination of a CTM and elytra flying map."},
-  {"n":"Cobblemon Kanto - Pokemon's FireRed and LeafGreen recreated","a":"JondGames","s":"cobblemon-kanto","c":"Прохождение","v":"1.21.1","sz":383893424,"d":"Сюжетная карта с заданиями и последовательным прохождением. A recreation of the classic Kanto region in Minecraft using the Cobblemon mod for spawns, story, battles and more!"},
-  {"n":"Terra Restore 1","a":"mithey","s":"terra-restore-1","c":"Прохождение","v":"1.8.1","sz":162400895,"d":"Сюжетная карта с заданиями и последовательным прохождением. A new 1.8 CTM map that has some adventure elements mixed into it, bosses with redstone abilities, upgradable bases, monument \"restoration\", "},
-  {"n":"[] Midland []","a":"jeknjok","s":"midland","c":"Прохождение","v":"1.20.2","sz":141039245,"d":"Сюжетная карта с заданиями и последовательным прохождением. Story-Driven RPG adventure map with Fantasy RPG Spells and Quests."},
-  {"n":"Giant Skyblock [V3.1: DESERT UPDATE]","a":"Fireless007","s":"giant-skyblock","c":"Прохождение","v":"1.20.6","sz":87961317,"d":"Сюжетная карта с заданиями и последовательным прохождением. Imagine a skyblock, but 16x bigger (and with a story!)"},
-  {"n":"Wayward Wonders","a":"_ForgeUser7176835","s":"wayward-wonders","c":"Прохождение","v":"1.8.3","sz":641316673,"d":"Сюжетная карта с заданиями и последовательным прохождением. Open world CTM featuring Wonders of the world"},
-  {"n":"Oneblock (Wilderness Bound!)","a":"Crepi","s":"oneblock","c":"Скайблок","v":"26.3","sz":29945481,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. Original Published 2018 | Survival map Single/Multiplayer | 26.3 | (Only Original Published by Crimson Creations)"},
-  {"n":"OneBlock (OneBlock Reborn 2)","a":"Gamerz_Riot","s":"oneblock-reborn","c":"Скайблок","v":"26.4.1","sz":3402890,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. OneBlock Reborn 2 is LIVE! | Since 2022 | OneBlock is an adventure map with lots of Fun. | OneBlock 26.4.1 | Minecraft 26.4.x Deep Freeze up"},
-  {"n":"Lucky OneBlock - Lucky Blocks - Multiplayer -  [ 26.4!! ]","a":"el_this_boy","s":"lucky-oneblock","c":"Скайблок","v":"26.4","sz":58450,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. It is a map just like the OneBlock map from IJAMinecraft. On this map you will appear as a single block floating above the void. You will fo"},
-  {"n":"Voidblock - Skyblock","a":"LoweredgamesMC","s":"voidblock-skyblock-reinterpretation","c":"Скайблок","v":"26.3","sz":10649167,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. The original Skyblock has been modernized and updated to the latest versions of Minecraft..."},
-  {"n":"Astavie's Skyblock","a":"Astavie","s":"astavies-skyblock","c":"Скайблок","v":"1.12.2","sz":3542250,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. Skyblock updated for 1.12 with custom advancements and more!"},
-  {"n":"SkyBlock: Advanced","a":"darkfated","s":"skyblock-advanced","c":"Скайблок","v":"1.21.5","sz":7601092,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. Have fun, play, develop! And this map will help you in this!"},
-  {"n":"LuckySkyBlock","a":"Player113","s":"luckyskyblock","c":"Скайблок","v":"26.4.1","sz":22191448,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. the map is for skyblock map with lucky blocks."},
-  {"n":"OneBlock World [One Block]","a":"navzary","s":"one-block-world","c":"Скайблок","v":"1.21.1","sz":222462,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. Your entire world begins with a single regenerating block."},
-  {"n":"Classic Sky game","a":"Foroyar","s":"classic-default-skyblock","c":"Скайблок","v":"26.3","sz":13231832,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. Feel the feeling from classical time! Enjoy by default skyblock map without usless addings!"},
-  {"n":"One Chunk","a":"Daniel_Boone_MC","s":"one-chunk","c":"Скайблок","v":"26.4","sz":41501083,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. No more spawning in creative! Now available with cheats in 26.3! A challenge simillar to skyblock in which you have to beat minecraft while "},
-  {"n":"Radiant City Official","a":"radiantcityofficial","s":"radiant-city","c":"Города","v":"1.21.1","sz":126964465,"d":"Карта города: исследуйте улицы, здания и достопримечательности. City, Realism, Trials, RPG, METRO, Dungeon"},
-  {"n":"Vertoak City ","a":"_ForgeUser20636506","s":"vertoak-city","c":"Города","v":"1.7.10","sz":65234731,"d":"Карта города: исследуйте улицы, здания и достопримечательности. This is fantastinc map , try it"},
-  {"n":"Mosslorn - 1000x1000 Abandoned Overgrown City with Lore","a":"milkshake_mp3","s":"mosslorn-1000x1000-abandoned-overgrown-city","c":"Города","v":"26.1.2","sz":553585569,"d":"Карта города: исследуйте улицы, здания и достопримечательности. Mosslorn is a 1000x1000 abandoned city map, slowly being overtaken by a mysterious moss. There are 100+ buildings each with an interior and "},
-  {"n":"Horizon City - Advanced World","a":"Dragon_XY","s":"horizon-city-advanced-world","c":"Города","v":"1.21.11","sz":70227213,"d":"Карта города: исследуйте улицы, здания и достопримечательности. Survival in the city with zombies"},
-  {"n":"Tideworn - 8 sqkm Forgotten Flooded City","a":"milkshake_mp3","s":"tideworn-8-sqkm-forgotten-flooded-city","c":"Города","v":"26.2","sz":860977457,"d":"Карта города: исследуйте улицы, здания и достопримечательности. A massive abandoned city map, with ruined buildings fully submerged in the flooded remains of a civilization. This map is a sequel to Mosslo"},
-  {"n":"Stridey's New York City (Fisk's Superheroes)","a":"Stridey","s":"fiskheroes-nyc","c":"Города","v":"1.7.10","sz":35870033,"d":"Карта города: исследуйте улицы, здания и достопримечательности. New York City built specifically for the 'Fisk's Superheroes' mod."},
-  {"n":"New Port City","a":"Epicsawrunner","s":"new-port-city","c":"Города","v":"1.12.2","sz":77839997,"d":"Карта города: исследуйте улицы, здания и достопримечательности. A basic city to use by others in their server, map etc. Contains all basic city elements."},
-  {"n":"City of Waterton","a":"ZaffreAqua","s":"city-of-waterton","c":"Города","v":"1.12","sz":133039526,"d":"Карта города: исследуйте улицы, здания и достопримечательности. An extremely large modern city"},
-  {"n":"Greek City","a":"Yato202010","s":"greek-city","c":"Города","v":"26.3","sz":79887812,"d":"Карта города: исследуйте улицы, здания и достопримечательности. Through its uneven charm and its seaside side, this city will take your mind off your troubles for as long as you need, breathe deeply and e"},
-  {"n":"Tax' Future City","a":"Taknax","s":"taxfuturecity","c":"Города","v":"1.21.2","sz":483635149,"d":"Карта города: исследуйте улицы, здания и достопримечательности. Future City is a Minecraft map aims to add a futuristic city."},
-  {"n":"Forest and Fields Adventure Map","a":"Daniel_Boone_MC","s":"forest-and-fields-adventure-map","c":"Приключения","v":"26.4","sz":370437315,"d":"Приключенческая карта с исследованием и испытаниями. A revamped survival world for adventurerous minecraft players! 1.21.11"},
-  {"n":"Eronev Mansion Adventure. The classic pumpkin adventure by Jigarbov","a":"Jigarbov","s":"adv-eronev-mansion-adventure-do","c":"Приключения","v":"1.9.2","sz":35770167,"d":"Приключенческая карта с исследованием и испытаниями. Eronev Mansion Adventure. The classic pumpkin adventure by Jigarbov"},
-  {"n":"Sky Islands - Medium","a":"Nurcie","s":"sky-islands-2-0-by-nurcie","c":"Приключения","v":"1.19.1","sz":5529044,"d":"Приключенческая карта с исследованием и испытаниями. Amazing Survival/Adventure Sky Island for Single or Multi Player, Enjoy!"},
-  {"n":"Tryzz's Skyblock Adventure","a":"TryzzMC","s":"tryzzs-skyblock-adventure","c":"Приключения","v":"26.2","sz":50949561,"d":"Приключенческая карта с исследованием и испытаниями. Sky Survival Challenge 1.21+ | A lot of different islands are waiting to be explored ✨"},
-  {"n":"SkyBlock 2D","a":"Player113","s":"skyblock-2d","c":"Приключения","v":"26.4.1","sz":17140180,"d":"Приключенческая карта с исследованием и испытаниями. The Minecraft SkyBlock 2D map is a wonderful adventure for all survival and exploration fans. Players are transported to a small island surr"},
-  {"n":"Space Expedition to EPIC 204","a":"danaphanous","s":"space-expedition-to-epic-204","c":"Приключения","v":"1.12.2","sz":139035372,"d":"Приключенческая карта с исследованием и испытаниями. Go on a fantastic Space-Age Adventure with: Custom Seasons, Weather, Dozens of new creatures, Beautiful Biomes, Alien Ruins, Dungeons, and n"},
-  {"n":"Terra Restore 2","a":"mithey","s":"terra-restore-2","c":"Приключения","v":"1.9","sz":172123880,"d":"Приключенческая карта с исследованием и испытаниями. New CTM/Adventure hybrid map with boss fights, events, challenges, area restoration, music, story, base upgrades and much more! A very uniqu"},
-  {"n":"Oneblock Extreme(1.19 supported!)","a":"cnonehk","s":"oneblock-extreme","c":"Выживание","v":"1.19.2","sz":4683662,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. Single Player Oneblock type survival"},
-  {"n":"onechunk survival","a":"Player113","s":"onechunk-survival","c":"Выживание","v":"26.4.1","sz":41791385,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. The map depicts One Chunk survival."},
-  {"n":"Falling Falling","a":"MrBurdy","s":"falling-falling","c":"Выживание","v":"1.15.2","sz":1133737,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. A survival map or a miracle falls from the sky..."},
-  {"n":"Sky Islands - Small","a":"Nurcie","s":"sky-island-sky-block","c":"Выживание","v":"1.19.3","sz":5598215,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. Excellent Sky Island for single/multi player survival game"},
-  {"n":"Cube Block","a":"XxRexRaptorxX","s":"cube-block","c":"Выживание","v":"1.14.4","sz":25971890,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. A skyblock survival 3D-Art Map"},
-  {"n":"Horizon City 2020","a":"Dragon_XY","s":"horizon-city-2020","c":"Выживание","v":"1.17.1","sz":22944517,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. Map for survival"},
-  {"n":"Piglin's Path - Custom Terrain Survival Map 5000 x 5000","a":"Luki_exe","s":"piglins-path-custom-terrain-survival-map-5000-x","c":"Выживание","v":"1.17","sz":493655568,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. Custom Terrain Survival Map"},
-  {"n":"Villager's Valley Custom Terrain Survival Map","a":"Luki_exe","s":"villagers-valley-custom-terrain-survival-map","c":"Выживание","v":"1.13.2","sz":195159350,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. Custom Terrain Survival Map"},
-  {"n":"Mini Parkour Paradise","a":"Elwizz","s":"mini-parkour-paradise","c":"Паркур","v":"26.4","sz":5491042,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. A parkour paradise map with 9 rooms and final parkour in the End dimension!"},
-  {"n":"Parkour Effects","a":"Player113","s":"parkour-effects","c":"Паркур","v":"26.4.1","sz":2346577,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. Here is a map of a parkour where unique potions create unforgettable experiences! Walk the paths, overcome difficult obstacles and experienc"},
-  {"n":"Tryzz's Parkour Spiral","a":"TryzzMC","s":"tryzzs-parkour-spiral","c":"Паркур","v":"26.2","sz":5648994,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. cherry blossom parkour challenge"},
-  {"n":"Spiral Parkour Challenge","a":"TryzzMC","s":"spiral-parkour-challenge","c":"Паркур","v":"26.2","sz":4477113,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. Test your jumping skills in this giant spiral parkour challenge! Can you make it to the top?"},
-  {"n":"Parkour Jump! - World! - Multiplayer support! - [ 1.21] NOW!","a":"el_this_boy","s":"parkour-jump-world","c":"Паркур","v":"1.21.3","sz":4160804,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. A simple parkour with difficult jumps and a couple of puzzles"},
-  {"n":"Parkour Infinity: Adventurous Jumps","a":"tudurak","s":"parkour-infinity-adventurous-jumps","c":"Паркур","v":"1.12.2","sz":2669660,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. 100 fun parkour levels!"},
-  {"n":"HoneyJump + HalloweenJump","a":"ELeternaLTV","s":"honeyjump","c":"Паркур","v":"1.19","sz":12233778,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. Two parkour maps with Honey Blocks and all their amazing features!"},
-  {"n":"Minecraft Parkour map","a":"_ForgeUser10684524","s":"minecraft-parkour-map","c":"Паркур","v":"1.7.2","sz":9472838,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. Minecraft Parkour map"},
-  {"n":" Parkour Aesthetic - Twilight Trails - Multiplayer Support - [ 1.21] NOW!","a":"el_this_boy","s":"twilight-trails-parkour-aesthetic-multiplayer","c":"Паркур","v":"1.21.3","sz":6828013,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. An aesthetic parkour map that goes through different biomes! perfect to put in the background of a video!"},
-  {"n":"Rainbow Parkour","a":"LaufeyBjort","s":"rainbow-parkour","c":"Паркур","v":"1.13.2","sz":11555830,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. This is a rainbow parkour"},
-  {"n":"Mini Parkour!","a":"TOWSHE","s":"mini-parkour","c":"Паркур","v":"1.11.2","sz":296251,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. Mini Parkour! Is a challenging parkour map made to give you at least 10 minutes of intense parkour fun!"}
+  {"n":"Medieval Port City","a":"ForgiaDeiBuilder","s":"medieval-port-city","c":"Прятки","v":"1.21.4","sz":62906527,"d":"Карта для игры в прятки: ищите и прячьтесь. Some small medieval style port cities for survival or mini game hide and seek. Have fun finding all the secret places and easter eggs in the","t":"https://media.forgecdn.net/avatars/thumbnails/818/988/256/256/638198429989655290.png"},
+  {"n":"Hide and Seek","a":"Playitnowreal","s":"hide-seek","c":"Прятки","v":"26.2","sz":31800214,"d":"Карта для игры в прятки: ищите и прячьтесь. Play hide and seek in Minecraft","t":"https://media.forgecdn.net/avatars/thumbnails/478/552/256/256/637774512176714471.png"},
+  {"n":"Gmod Hide and Seek in Vanilla Minecraft","a":"_ForgeUser12911257","s":"gmod-hide-and-seek-in-vanilla-minecraft","c":"Прятки","v":"1.8.1","sz":1684910,"d":"Карта для игры в прятки: ищите и прячьтесь. Gmod Hide and Seek in Minecraft (5 PLAYERS MAX) (5 PLAYERS RECOMMENDED","t":"https://media.forgecdn.net/avatars/thumbnails/12/468/256/256/635529342014631833.png"},
+  {"n":"Wool Hide and Seek","a":"Tommy_32","s":"wool-hide-and-seek","c":"Прятки","v":"1.19.3","sz":2611224,"d":"Карта для игры в прятки: ищите и прячьтесь. A Fun Hide and Seek to play with your friends.","t":"https://media.forgecdn.net/avatars/thumbnails/609/489/256/256/637990474404059274.png"},
+  {"n":"Hide and Seek Map","a":"Caoten_hoch2","s":"hide-and-seek-map","c":"Прятки","v":"1.18.2","sz":48835610,"d":"Карта для игры в прятки: ищите и прячьтесь. A Hide & Seek Map with 3 Maps, 10 Roles, special abilities and more!","t":"https://media.forgecdn.net/avatars/thumbnails/456/334/256/256/637726701378718013.jpeg"},
+  {"n":"Los Perrito City: Exploration - Roleplay - More!","a":"Uospag","s":"los-perrito","c":"РП","v":"26.4.1","sz":801797380,"d":"Ролевая карта для сюжетной игры и общения с друзьями. 7 Square Kilometers of the Most Expansive Map Ever! 2 Major Cities and a Bunch of Small Towns! It's an Entire Country in Minecraft! | 1.19.2","t":"https://media.forgecdn.net/avatars/thumbnails/1845/211/256/256/639161430218023789.png"},
+  {"n":"Stonehill Castle - Medieval Castle","a":"TryzzMC","s":"stonehill-castle-medieval-castle","c":"РП","v":"26.2","sz":117839242,"d":"Ролевая карта для сюжетной игры и общения с друзьями. Medieval castle building on a custom terrain - perfect for survival or roleplay","t":"https://media.forgecdn.net/avatars/thumbnails/1505/348/256/256/638977688645720724.jpg"},
+  {"n":"fnaf roleplay world","a":"lambchopyt","s":"fnaf-roleplay-world","c":"РП","v":"1.12.2","sz":524277,"d":"Ролевая карта для сюжетной игры и общения с друзьями. it is a fanf world","t":"https://media.forgecdn.net/avatars/thumbnails/171/729/256/256/636731587109735892.png"},
+  {"n":"poppy playtime factory","a":"fredbear_1983","s":"poppy-playtime-factory","c":"РП","v":"1.20.1","sz":8706624,"d":"Ролевая карта для сюжетной игры и общения с друзьями. explore, roleplay or survive in the poppy playtime's factory","t":"https://media.forgecdn.net/avatars/thumbnails/1717/461/256/256/639091980227889004.png"},
+  {"n":"scp unity map","a":"Unl1cky","s":"scp-unity-map","c":"РП","v":"1.12.2","sz":24681972,"d":"Ролевая карта для сюжетной игры и общения с друзьями. It's roleplay map based on scp unity","t":"https://media.forgecdn.net/avatars/thumbnails/368/354/256/256/637536540974880865.jpeg"},
+  {"n":"hello  neighbor roleplay world","a":"lambchopyt","s":"hello-neighbor-roleplay-world","c":"РП","v":"1.7.10","sz":453508,"d":"Ролевая карта для сюжетной игры и общения с друзьями. hello neighbor","t":"https://media.forgecdn.net/avatars/thumbnails/174/631/256/256/636752350100483672.png"},
+  {"n":"Universal: Interdimensional Escape - SE Hardcore Skyblock","a":"KingWealthyturtle","s":"universal-interdimensional-escape-se-hardcore","c":"Хардкор","v":"1.7.10","sz":5104913,"d":"Хардкорная карта для тех, кто любит сложные испытания. Template World for the Modpack, Universal: Interdimensional Escape","t":"https://media.forgecdn.net/avatars/thumbnails/75/620/256/256/636166999791560401.jpeg"},
+  {"n":"Universal: Interdimensional Escape - SD Hardcore Skyblock","a":"KingWealthyturtle","s":"universal-interdimensional-escape-sd-hardcore","c":"Хардкор","v":"1.7.10","sz":3265482,"d":"Хардкорная карта для тех, кто любит сложные испытания. Template World for the Modpack, Universal: Interdimensional Escape","t":"https://media.forgecdn.net/avatars/thumbnails/82/73/256/256/636178745945668159.jpeg"},
+  {"n":"Techno Gamerz Hardcore World","a":"Faentum","s":"techno-gamerz-hardcore-world","c":"Хардкор","v":"26.3","sz":65251046,"d":"Хардкорная карта для тех, кто любит сложные испытания. The ultimate replica of Techno Gamerz's Hardcore World. Can you survive?","t":"https://media.forgecdn.net/avatars/thumbnails/1839/583/256/256/639159310265420620.png"},
+  {"n":"My 1000 Days Hardcore World","a":"SnowyEeveeArts","s":"my-1000-days-hardcore-world","c":"Хардкор","v":"1.17.1","sz":197769316,"d":"Хардкорная карта для тех, кто любит сложные испытания. 1K Days in hardcore Minecraft","t":"https://media.forgecdn.net/avatars/thumbnails/521/668/256/256/637841105759981343.png"},
+  {"n":"Allootria - Hardcore Survival/Adventure","a":"_ForgeUser14227878","s":"allootria-hardcore-survival-adventure","c":"Хардкор","v":"1.7.10","sz":69614343,"d":"Хардкорная карта для тех, кто любит сложные испытания. over 600 chests with loot, over 100 custom items, over 100 custom mob spawners","t":"https://media.forgecdn.net/avatars/thumbnails/44/187/256/256/636029088412145705.jpeg"},
+  {"n":"The Zombie Apocalypse X: The Ones Who Live","a":"Nordic_Studios","s":"the-zombie-apocalypse-x-the-ones-who-live","c":"Зомби-апокалипсис","v":"1.21.5","sz":812642047,"d":"Карта с зомби-апокалипсисом: выживайте и отбивайтесь от зомби. Survive in the biggest open-world zombie apocalypse map to date.","t":"https://media.forgecdn.net/avatars/thumbnails/1600/953/256/256/639034313749390640.png"},
+  {"n":"The Zombie Apocalypse 4","a":"Nordic_Studios","s":"the-zombie-apocalypse-4","c":"Зомби-апокалипсис","v":"1.21.11","sz":215238849,"d":"Карта с зомби-апокалипсисом: выживайте и отбивайтесь от зомби. A huge open-world zombie apocalypse map.","t":"https://media.forgecdn.net/avatars/thumbnails/1601/11/256/256/639034334798144488.png"},
+  {"n":"Hello Zombie","a":"mithey","s":"hello-zombie","c":"Зомби-апокалипсис","v":"1.11.2","sz":1588155,"d":"Карта с зомби-апокалипсисом: выживайте и отбивайтесь от зомби. A scary finding/puzzle type of map where you have to sneak into your neighbor's house while avoiding being detected!","t":"https://media.forgecdn.net/avatars/thumbnails/84/855/256/256/636198268974929503.png"},
+  {"n":"Zombie Island","a":"景三","s":"zombie-island","c":"Зомби-апокалипсис","v":"1.12.2","sz":7249457,"d":"Карта с зомби-апокалипсисом: выживайте и отбивайтесь от зомби. Zombie Island","t":"https://media.forgecdn.net/avatars/thumbnails/382/573/256/256/637566985490699761.png"},
+  {"n":"The Zombie Apocalypse 7","a":"Nordic_Studios","s":"the-zombie-apocalypse-7","c":"Зомби-апокалипсис","v":"1.21.5","sz":700380205,"d":"Карта с зомби-апокалипсисом: выживайте и отбивайтесь от зомби. Build, explore, survive... in an open-world zombie apocalypse map, bigger than ever before.","t":"https://media.forgecdn.net/avatars/thumbnails/1601/42/256/256/639034354584362720.png"},
+  {"n":"Misplaced | a Backrooms horror map","a":"InfiniteXgg","s":"misplaced-a-backrooms-horror-map","c":"Хоррор","v":"26.3","sz":304937985,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. A backrooms horror map which has both singleplayer and multiplayer modes","t":"https://media.forgecdn.net/avatars/thumbnails/1338/550/256/256/638870046089981363.jpg"},
+  {"n":"The Doll Maker- Minecraft Horror Map","a":"_ForgeUser12721717","s":"the-doll-maker-minecraft-horror-map","c":"Хоррор","v":"1.8.7","sz":78228383,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. You wake up in a strange office, with no memory of who you are or how you got there. It must be an Amnesia of some kind. You will have to fi","t":"https://media.forgecdn.net/avatars/thumbnails/22/368/256/256/635741625936187541.png"},
+  {"n":"[HORROR] The Monastery","a":"_ForgeUser3438185","s":"the-monastery","c":"Хоррор","v":"1.7.10","sz":77731074,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. And horror custom map where you will never see the light again...","t":"https://media.forgecdn.net/avatars/thumbnails/8/866/256/256/635414566910027461.png"},
+  {"n":"Horror Forest","a":"Zzekko_","s":"horror-forest-map-by-thegamer533","c":"Хоррор","v":"1.20.1","sz":4819755,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. This map needs the Horror Elements mod for the dead body's.","t":"https://media.forgecdn.net/avatars/thumbnails/980/860/256/256/638487251601686034.png"},
+  {"n":"BLACKWOOD : Horror map","a":"urakaan_ttv","s":"blackwood-horror-map","c":"Хоррор","v":"1.21","sz":169708971,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. BLACKWOOD : Horror Map 1.21 [8 LANGUAGES]","t":"https://media.forgecdn.net/avatars/thumbnails/1125/748/256/256/638683242966808539.png"},
+  {"n":"Dweller Island: The Prolouge [Horror] [Island] [Lore]","a":"Smoreh","s":"smorehs-dweller-island","c":"Хоррор","v":"1.21","sz":261576983,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. The Entities were Locked Away, But They ESCAPED. Will you Survive?","t":"https://media.forgecdn.net/avatars/thumbnails/1541/90/256/256/639000458515345179.png"},
+  {"n":"The Horrific World [HORROR]","a":"Chonoxian","s":"the-horrific-world-horror","c":"Хоррор","v":"1.19.2","sz":70931857,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. A world for horror modpacks. You need biomes o plenty for this world.","t":"https://media.forgecdn.net/avatars/thumbnails/1081/96/256/256/638620701233377697.png"},
+  {"n":"Lucky Block Race Map","a":"DFelipec7","s":"lucky-block-race-map-with-minigames","c":"Мини-игры","v":"1.16.5","sz":2343827,"d":"Карта с мини-играми для игры с друзьями. A Lucky Block Race Map For Minecraft","t":"https://media.forgecdn.net/avatars/thumbnails/283/322/256/256/637292595163448161.jpeg"},
+  {"n":"Sprint Racer","a":"Fllamingosaurus","s":"sprint-racer","c":"Мини-игры","v":"26.4","sz":360660485,"d":"Карта с мини-играми для игры с друзьями. A combat racing minigame with lots of tracks and items to play with.","t":"https://media.forgecdn.net/avatars/thumbnails/294/795/256/256/637334544721435558.png"},
+  {"n":"Notchland Amusement Park, over 100K downloads and counting!","a":"_ForgeUser10218151","s":"notchland-amusement-park-over-100k-downloads-and","c":"Мини-игры","v":"1.8.1","sz":7533640,"d":"Карта с мини-играми для игры с друзьями. 13 coasters and over 65 mini games","t":"https://media.forgecdn.net/avatars/thumbnails/14/201/256/256/635588763039546818.jpeg"},
+  {"n":"Kit Spleef ","a":"ravbuganimations","s":"kit-spleef","c":"Мини-игры","v":"1.15.1","sz":7090731,"d":"Карта с мини-играми для игры с друзьями. Play with as many friends as you want in this chaos-filled kit-based Spleef minigame map! Includes settings to change the gameplay, such as ","t":"https://media.forgecdn.net/avatars/thumbnails/239/987/256/256/637118107495387427.png"},
+  {"n":"Color Run","a":"_ForgeUser26803266","s":"color-run","c":"Мини-игры","v":"1.10.2","sz":0,"d":"Карта с мини-играми для игры с друзьями. Welcome to Color Run, this is a fast-paced minigame that involves the player running to the correct color displayed on screen! There are sev","t":"https://media.forgecdn.net/avatars/thumbnails/46/939/256/256/636060720996792381.png"},
+  {"n":"Imperium","a":"Vilder50","s":"imperium","c":"Мини-игры","v":"1.12","sz":965799,"d":"Карта с мини-играми для игры с друзьями. a minigame, which is kinda (but not really...) like chess, for 2-4 players about getting your king into the middle.","t":"https://media.forgecdn.net/avatars/thumbnails/43/225/256/256/636019011620987710.png"},
+  {"n":"Lucky Blocks Race!! - World - Multiplayer - [1.20.2] NOW!!","a":"el_this_boy","s":"lucky-blocks-race","c":"PvP","v":"1.20.2","sz":3214847,"d":"PvP-карта для сражений между игроками. A simple race along with a PvP at the end","t":"https://media.forgecdn.net/avatars/thumbnails/579/183/256/256/637943933790889367.jpeg"},
+  {"n":"PVP Bot practice world","a":"MinexInd","s":"pvp-bot-practice-world","c":"PvP","v":"26.4.1","sz":4760554,"d":"PvP-карта для сражений между игроками. Fight with ai that improves your pvp","t":"https://media.forgecdn.net/avatars/thumbnails/854/704/256/256/638258938877965909.png"},
+  {"n":"Lucky Blocks Race 2!! - world - multiplayer - [1.20.1] NOW!!","a":"el_this_boy","s":"lucky-blocks-race-2","c":"PvP","v":"1.20.2","sz":2119285,"d":"PvP-карта для сражений между игроками. Its another simple race along with a PvP at the end","t":"https://media.forgecdn.net/avatars/thumbnails/593/100/256/256/637965754486435416.jpeg"},
+  {"n":"Modded NAIL, a PvP Attack and Defence Map","a":"dmf444","s":"modded-nail-a-pvp-attack-and-defence-map","c":"PvP","v":"1.7.10","sz":23647002,"d":"PvP-карта для сражений между игроками. Nail by Rixiot with guns and turrets!","t":"https://media.forgecdn.net/avatars/thumbnails/13/463/256/256/635564312800520119.png"},
+  {"n":"Best Crystal Pvp Practice Map","a":"SwapFlipYT","s":"best-crystal-pvp-practice-map-v4-0","c":"PvP","v":"1.20.4","sz":10751185,"d":"PvP-карта для сражений между игроками. Pvp Map to Test and Improve your Skills on! (Includes Crystal Pvp, Sword Pvp, Bridging, MLG)","t":"https://media.forgecdn.net/avatars/thumbnails/934/174/256/256/638410207594692776.jpeg"},
+  {"n":"The Forgotten Book","a":"_ForgeUser20355641","s":"the-forgotten-book","c":"Пазлы","v":"1.11.2","sz":29896346,"d":"Карта-головоломка: загадки, механизмы и логические задачи. Adventure Puzzle Parkour Map","t":"https://media.forgecdn.net/avatars/thumbnails/53/606/256/256/636126639215606626.png"},
+  {"n":"Noob Vs Pro - Battle Of The Bush","a":"Skilendarz","s":"noob-vs-pro-battle-of-the-bush","c":"Пазлы","v":"1.19.3","sz":27138955,"d":"Карта-головоломка: загадки, механизмы и логические задачи. Minecraft puzzle-unfair map","t":"https://media.forgecdn.net/avatars/thumbnails/241/572/256/256/637129010235872723.png"},
+  {"n":"The Hauntpuzzled House","a":"Fasading","s":"hauntpuzzled-house","c":"Пазлы","v":"26.3","sz":7439071,"d":"Карта-головоломка: загадки, механизмы и логические задачи. Explore the strange house as Eriot the Scientist and find all secrets!","t":"https://media.forgecdn.net/avatars/thumbnails/894/500/256/256/638338316146136388.png"},
+  {"n":"Up","a":"_ForgeUser18926812","s":"up","c":"Пазлы","v":"1.8.2","sz":2520617,"d":"Карта-головоломка: загадки, механизмы и логические задачи. A puzzle map inspired by the popular map G.A.T.O.S.","t":"https://media.forgecdn.net/avatars/thumbnails/14/234/256/256/635589550401661245.png"},
+  {"n":"The Twist Labs (Remastered)","a":"warco311","s":"the-twist-labs-remastered","c":"Пазлы","v":"1.16.2","sz":7255548,"d":"Карта-головоломка: загадки, механизмы и логические задачи. The Twist Labs (Remastered) is a 2-Player Coop Puzzle / Adventure Map, which brings together the (map-) experiences of the past. In english ","t":"https://media.forgecdn.net/avatars/thumbnails/205/698/256/256/636950822034724592.jpeg"},
+  {"n":"The Great Escape [PARKOUR/PUZZLE/ADVENTURE]","a":"_ForgeUser10142113","s":"the-great-escape-parkour-puzzle","c":"Пазлы","v":"1.4.7","sz":1765901,"d":"Карта-головоломка: загадки, механизмы и логические задачи. The Great Escape [PARKOUR/PUZZLE/ADVENTURE]","t":"https://media.forgecdn.net/avatars/thumbnails/4/642/256/256/635351427083600585.png"},
+  {"n":"15 Ways To Enter That Base","a":"_ForgeUser11025639","s":"ways-to-enter-that-base","c":"Пазлы","v":"—","sz":26223866,"d":"Карта-головоломка: загадки, механизмы и логические задачи. A \"fun\" mini puzzle map for your extra time.","t":"https://media.forgecdn.net/avatars/thumbnails/32/368/256/256/635879498457111947.png"},
+  {"n":"Pixelmon Johto - Pokemon's Johto & Kanto recreated","a":"JondGames","s":"pixelmon-johto","c":"Прохождение","v":"1.16.5","sz":242946001,"d":"Сюжетная карта с заданиями и последовательным прохождением. A recreation project to bring the Kanto and Johto regions from the Pokemon games to Minecraft using the Pixelmon mod! The map loosely follow","t":"https://media.forgecdn.net/avatars/thumbnails/205/947/256/256/636952933831099664.png"},
+  {"n":"Across The Time 2 - Time For Regrets","a":"piccomaster","s":"across-the-time-2-time-for-regrets","c":"Прохождение","v":"1.21.11","sz":848205203,"d":"Сюжетная карта с заданиями и последовательным прохождением. A huge open world RPG/PVE adventure for Minecraft Vanilla 1.21.11: solo or co-op with unlimited players, 12 languages, fully voiced, 40+ hou","t":"https://media.forgecdn.net/avatars/thumbnails/323/699/256/256/637438038696876881.png"},
+  {"n":"Elytra Fall","a":"pi314159265358978forge","s":"elytra-fall","c":"Прохождение","v":"1.9","sz":69594640,"d":"Сюжетная карта с заданиями и последовательным прохождением. Elytra Fall is a combination of a CTM and elytra flying map.","t":"https://media.forgecdn.net/avatars/thumbnails/36/361/256/256/635937974987226468.png"},
+  {"n":"Cobblemon Kanto - Pokemon's FireRed and LeafGreen recreated","a":"JondGames","s":"cobblemon-kanto","c":"Прохождение","v":"1.21.1","sz":383893424,"d":"Сюжетная карта с заданиями и последовательным прохождением. A recreation of the classic Kanto region in Minecraft using the Cobblemon mod for spawns, story, battles and more!","t":"https://media.forgecdn.net/avatars/thumbnails/1231/220/256/256/638807642283404802.png"},
+  {"n":"Terra Restore 1","a":"mithey","s":"terra-restore-1","c":"Прохождение","v":"1.8.1","sz":162400895,"d":"Сюжетная карта с заданиями и последовательным прохождением. A new 1.8 CTM map that has some adventure elements mixed into it, bosses with redstone abilities, upgradable bases, monument \"restoration\", ","t":"https://media.forgecdn.net/avatars/thumbnails/14/594/256/256/635600460757717022.png"},
+  {"n":"[] Midland []","a":"jeknjok","s":"midland","c":"Прохождение","v":"1.20.2","sz":141039245,"d":"Сюжетная карта с заданиями и последовательным прохождением. Story-Driven RPG adventure map with Fantasy RPG Spells and Quests.","t":"https://media.forgecdn.net/avatars/thumbnails/478/987/256/256/637775653724722508.jpeg"},
+  {"n":"Giant Skyblock [V3.1: DESERT UPDATE]","a":"Fireless007","s":"giant-skyblock","c":"Прохождение","v":"1.20.6","sz":87961317,"d":"Сюжетная карта с заданиями и последовательным прохождением. Imagine a skyblock, but 16x bigger (and with a story!)","t":"https://media.forgecdn.net/avatars/thumbnails/296/327/256/256/637340093014417142.png"},
+  {"n":"Wayward Wonders","a":"_ForgeUser7176835","s":"wayward-wonders","c":"Прохождение","v":"1.8.3","sz":641316673,"d":"Сюжетная карта с заданиями и последовательным прохождением. Open world CTM featuring Wonders of the world","t":"https://media.forgecdn.net/avatars/thumbnails/17/393/256/256/635662614703888269.jpeg"},
+  {"n":"Oneblock (Wilderness Bound!)","a":"Crepi","s":"oneblock","c":"Скайблок","v":"26.3","sz":29945481,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. Original Published 2018 | Survival map Single/Multiplayer | 26.3 | (Only Original Published by Crimson Creations)","t":"https://media.forgecdn.net/avatars/thumbnails/1318/984/256/256/638857609621245330_animated.gif"},
+  {"n":"OneBlock (OneBlock Reborn 2)","a":"Gamerz_Riot","s":"oneblock-reborn","c":"Скайблок","v":"26.4.1","sz":3402890,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. OneBlock Reborn 2 is LIVE! | Since 2022 | OneBlock is an adventure map with lots of Fun. | OneBlock 26.4.1 | Minecraft 26.4.x Deep Freeze up","t":"https://media.forgecdn.net/avatars/thumbnails/1152/611/256/256/638720728791624761_animated.gif"},
+  {"n":"Lucky OneBlock - Lucky Blocks - Multiplayer -  [ 26.4!! ]","a":"el_this_boy","s":"lucky-oneblock","c":"Скайблок","v":"26.4","sz":58450,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. It is a map just like the OneBlock map from IJAMinecraft. On this map you will appear as a single block floating above the void. You will fo","t":"https://media.forgecdn.net/avatars/thumbnails/830/427/256/256/638219856897484454.jpeg"},
+  {"n":"Voidblock - Skyblock","a":"LoweredgamesMC","s":"voidblock-skyblock-reinterpretation","c":"Скайблок","v":"26.3","sz":10649167,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. The original Skyblock has been modernized and updated to the latest versions of Minecraft...","t":"https://media.forgecdn.net/avatars/thumbnails/1235/676/256/256/638809443001950466.png"},
+  {"n":"Astavie's Skyblock","a":"Astavie","s":"astavies-skyblock","c":"Скайблок","v":"1.12.2","sz":3542250,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. Skyblock updated for 1.12 with custom advancements and more!","t":"https://media.forgecdn.net/avatars/thumbnails/42/612/256/256/636011476555028750.png"},
+  {"n":"SkyBlock: Advanced","a":"darkfated","s":"skyblock-advanced","c":"Скайблок","v":"1.21.5","sz":7601092,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. Have fun, play, develop! And this map will help you in this!","t":"https://media.forgecdn.net/avatars/thumbnails/94/566/256/256/636271579472153336.png"},
+  {"n":"LuckySkyBlock","a":"Player113","s":"luckyskyblock","c":"Скайблок","v":"26.4.1","sz":22191448,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. the map is for skyblock map with lucky blocks.","t":"https://media.forgecdn.net/avatars/thumbnails/980/470/256/256/638486854897916196.png"},
+  {"n":"OneBlock World [One Block]","a":"navzary","s":"one-block-world","c":"Скайблок","v":"1.21.1","sz":222462,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. Your entire world begins with a single regenerating block.","t":"https://media.forgecdn.net/avatars/thumbnails/1914/659/256/256/639194138161262521_animated.gif"},
+  {"n":"Classic Sky game","a":"Foroyar","s":"classic-default-skyblock","c":"Скайблок","v":"26.3","sz":13231832,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. Feel the feeling from classical time! Enjoy by default skyblock map without usless addings!","t":"https://media.forgecdn.net/avatars/thumbnails/1100/951/256/256/638648584552346500.png"},
+  {"n":"One Chunk","a":"Daniel_Boone_MC","s":"one-chunk","c":"Скайблок","v":"26.4","sz":41501083,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. No more spawning in creative! Now available with cheats in 26.3! A challenge simillar to skyblock in which you have to beat minecraft while ","t":"https://media.forgecdn.net/avatars/thumbnails/1549/486/256/256/639005659835081336.png"},
+  {"n":"Radiant City Official","a":"radiantcityofficial","s":"radiant-city","c":"Города","v":"1.21.1","sz":126964465,"d":"Карта города: исследуйте улицы, здания и достопримечательности. City, Realism, Trials, RPG, METRO, Dungeon","t":"https://media.forgecdn.net/avatars/thumbnails/251/82/256/256/637181704954679642.png"},
+  {"n":"Vertoak City ","a":"_ForgeUser20636506","s":"vertoak-city","c":"Города","v":"1.7.10","sz":65234731,"d":"Карта города: исследуйте улицы, здания и достопримечательности. This is fantastinc map , try it","t":"https://media.forgecdn.net/avatars/thumbnails/19/681/256/256/635699472966809023.jpeg"},
+  {"n":"Mosslorn - 1000x1000 Abandoned Overgrown City with Lore","a":"milkshake_mp3","s":"mosslorn-1000x1000-abandoned-overgrown-city","c":"Города","v":"26.1.2","sz":553585569,"d":"Карта города: исследуйте улицы, здания и достопримечательности. Mosslorn is a 1000x1000 abandoned city map, slowly being overtaken by a mysterious moss. There are 100+ buildings each with an interior and ","t":"https://media.forgecdn.net/avatars/thumbnails/1286/26/256/256/638836308726250347.png"},
+  {"n":"Horizon City - Advanced World","a":"Dragon_XY","s":"horizon-city-advanced-world","c":"Города","v":"1.21.11","sz":70227213,"d":"Карта города: исследуйте улицы, здания и достопримечательности. Survival in the city with zombies","t":"https://media.forgecdn.net/avatars/thumbnails/469/198/256/256/637754375360470087.png"},
+  {"n":"Tideworn - 8 sqkm Forgotten Flooded City","a":"milkshake_mp3","s":"tideworn-8-sqkm-forgotten-flooded-city","c":"Города","v":"26.2","sz":860977457,"d":"Карта города: исследуйте улицы, здания и достопримечательности. A massive abandoned city map, with ruined buildings fully submerged in the flooded remains of a civilization. This map is a sequel to Mosslo","t":"https://media.forgecdn.net/avatars/thumbnails/1290/947/256/256/638839116995548173.png"},
+  {"n":"Stridey's New York City (Fisk's Superheroes)","a":"Stridey","s":"fiskheroes-nyc","c":"Города","v":"1.7.10","sz":35870033,"d":"Карта города: исследуйте улицы, здания и достопримечательности. New York City built specifically for the 'Fisk's Superheroes' mod.","t":"https://media.forgecdn.net/avatars/thumbnails/972/708/256/256/638475020646059644.png"},
+  {"n":"New Port City","a":"Epicsawrunner","s":"new-port-city","c":"Города","v":"1.12.2","sz":77839997,"d":"Карта города: исследуйте улицы, здания и достопримечательности. A basic city to use by others in their server, map etc. Contains all basic city elements.","t":"https://media.forgecdn.net/avatars/thumbnails/124/896/256/256/636426066039806186.png"},
+  {"n":"City of Waterton","a":"ZaffreAqua","s":"city-of-waterton","c":"Города","v":"1.12","sz":133039526,"d":"Карта города: исследуйте улицы, здания и достопримечательности. An extremely large modern city","t":"https://media.forgecdn.net/avatars/thumbnails/17/263/256/256/635661122399367757.png"},
+  {"n":"Greek City","a":"Yato202010","s":"greek-city","c":"Города","v":"26.3","sz":79887812,"d":"Карта города: исследуйте улицы, здания и достопримечательности. Through its uneven charm and its seaside side, this city will take your mind off your troubles for as long as you need, breathe deeply and e","t":"https://media.forgecdn.net/avatars/thumbnails/477/798/256/256/637772803907414114.png"},
+  {"n":"Tax' Future City","a":"Taknax","s":"taxfuturecity","c":"Города","v":"1.21.2","sz":483635149,"d":"Карта города: исследуйте улицы, здания и достопримечательности. Future City is a Minecraft map aims to add a futuristic city.","t":"https://media.forgecdn.net/avatars/thumbnails/1261/224/256/256/638821169495232049.png"},
+  {"n":"Forest and Fields Adventure Map","a":"Daniel_Boone_MC","s":"forest-and-fields-adventure-map","c":"Приключения","v":"26.4","sz":370437315,"d":"Приключенческая карта с исследованием и испытаниями. A revamped survival world for adventurerous minecraft players! 1.21.11","t":"https://media.forgecdn.net/avatars/thumbnails/1060/887/256/256/638592717207302847.png"},
+  {"n":"Eronev Mansion Adventure. The classic pumpkin adventure by Jigarbov","a":"Jigarbov","s":"adv-eronev-mansion-adventure-do","c":"Приключения","v":"1.9.2","sz":35770167,"d":"Приключенческая карта с исследованием и испытаниями. Eronev Mansion Adventure. The classic pumpkin adventure by Jigarbov","t":"https://media.forgecdn.net/avatars/thumbnails/3/650/256/256/635351423754475727.png"},
+  {"n":"Sky Islands - Medium","a":"Nurcie","s":"sky-islands-2-0-by-nurcie","c":"Приключения","v":"1.19.1","sz":5529044,"d":"Приключенческая карта с исследованием и испытаниями. Amazing Survival/Adventure Sky Island for Single or Multi Player, Enjoy!","t":"https://media.forgecdn.net/avatars/thumbnails/567/928/256/256/637928789037708902.png"},
+  {"n":"Tryzz's Skyblock Adventure","a":"TryzzMC","s":"tryzzs-skyblock-adventure","c":"Приключения","v":"26.2","sz":50949561,"d":"Приключенческая карта с исследованием и испытаниями. Sky Survival Challenge 1.21+ | A lot of different islands are waiting to be explored ✨","t":"https://media.forgecdn.net/avatars/thumbnails/1265/671/256/256/638823918777591189.jpg"},
+  {"n":"SkyBlock 2D","a":"Player113","s":"skyblock-2d","c":"Приключения","v":"26.4.1","sz":17140180,"d":"Приключенческая карта с исследованием и испытаниями. The Minecraft SkyBlock 2D map is a wonderful adventure for all survival and exploration fans. Players are transported to a small island surr","t":"https://media.forgecdn.net/avatars/thumbnails/776/234/256/256/638118148983053813.png"},
+  {"n":"Space Expedition to EPIC 204","a":"danaphanous","s":"space-expedition-to-epic-204","c":"Приключения","v":"1.12.2","sz":139035372,"d":"Приключенческая карта с исследованием и испытаниями. Go on a fantastic Space-Age Adventure with: Custom Seasons, Weather, Dozens of new creatures, Beautiful Biomes, Alien Ruins, Dungeons, and n","t":"https://media.forgecdn.net/avatars/thumbnails/391/62/256/256/637583428464343064.png"},
+  {"n":"Terra Restore 2","a":"mithey","s":"terra-restore-2","c":"Приключения","v":"1.9","sz":172123880,"d":"Приключенческая карта с исследованием и испытаниями. New CTM/Adventure hybrid map with boss fights, events, challenges, area restoration, music, story, base upgrades and much more! A very uniqu","t":"https://media.forgecdn.net/avatars/thumbnails/19/598/256/256/635697927560242258.png"},
+  {"n":"Oneblock Extreme(1.19 supported!)","a":"cnonehk","s":"oneblock-extreme","c":"Выживание","v":"1.19.2","sz":4683662,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. Single Player Oneblock type survival","t":"https://media.forgecdn.net/avatars/thumbnails/471/644/256/256/637760539592971124.png"},
+  {"n":"onechunk survival","a":"Player113","s":"onechunk-survival","c":"Выживание","v":"26.4.1","sz":41791385,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. The map depicts One Chunk survival.","t":"https://media.forgecdn.net/avatars/thumbnails/1125/574/256/256/638683018557474248.jpeg"},
+  {"n":"Falling Falling","a":"MrBurdy","s":"falling-falling","c":"Выживание","v":"1.15.2","sz":1133737,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. A survival map or a miracle falls from the sky...","t":"https://media.forgecdn.net/avatars/thumbnails/213/303/256/256/636991763870951079.png"},
+  {"n":"Sky Islands - Small","a":"Nurcie","s":"sky-island-sky-block","c":"Выживание","v":"1.19.3","sz":5598215,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. Excellent Sky Island for single/multi player survival game","t":"https://media.forgecdn.net/avatars/thumbnails/344/592/256/256/637491064712079570.png"},
+  {"n":"Cube Block","a":"XxRexRaptorxX","s":"cube-block","c":"Выживание","v":"1.14.4","sz":25971890,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. A skyblock survival 3D-Art Map","t":"https://media.forgecdn.net/avatars/thumbnails/89/407/256/256/636231089941730544.png"},
+  {"n":"Horizon City 2020","a":"Dragon_XY","s":"horizon-city-2020","c":"Выживание","v":"1.17.1","sz":22944517,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. Map for survival","t":"https://media.forgecdn.net/avatars/thumbnails/242/34/256/256/637131946860406567.png"},
+  {"n":"Piglin's Path - Custom Terrain Survival Map 5000 x 5000","a":"Luki_exe","s":"piglins-path-custom-terrain-survival-map-5000-x","c":"Выживание","v":"1.17","sz":493655568,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. Custom Terrain Survival Map","t":"https://media.forgecdn.net/avatars/thumbnails/345/32/256/256/637491936287269422.png"},
+  {"n":"Villager's Valley Custom Terrain Survival Map","a":"Luki_exe","s":"villagers-valley-custom-terrain-survival-map","c":"Выживание","v":"1.13.2","sz":195159350,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. Custom Terrain Survival Map","t":"https://media.forgecdn.net/avatars/thumbnails/196/287/256/256/636884391366536889.png"},
+  {"n":"Mini Parkour Paradise","a":"Elwizz","s":"mini-parkour-paradise","c":"Паркур","v":"26.4","sz":5491042,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. A parkour paradise map with 9 rooms and final parkour in the End dimension!","t":"https://media.forgecdn.net/avatars/thumbnails/1036/58/256/256/638560476810414578.png"},
+  {"n":"Parkour Effects","a":"Player113","s":"parkour-effects","c":"Паркур","v":"26.4.1","sz":2346577,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. Here is a map of a parkour where unique potions create unforgettable experiences! Walk the paths, overcome difficult obstacles and experienc","t":"https://media.forgecdn.net/avatars/thumbnails/965/827/256/256/638464761950884910.png"},
+  {"n":"Tryzz's Parkour Spiral","a":"TryzzMC","s":"tryzzs-parkour-spiral","c":"Паркур","v":"26.2","sz":5648994,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. cherry blossom parkour challenge","t":"https://media.forgecdn.net/avatars/thumbnails/1267/105/256/256/638824763625054297.jpg"},
+  {"n":"Spiral Parkour Challenge","a":"TryzzMC","s":"spiral-parkour-challenge","c":"Паркур","v":"26.2","sz":4477113,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. Test your jumping skills in this giant spiral parkour challenge! Can you make it to the top?","t":"https://media.forgecdn.net/avatars/thumbnails/1902/173/256/256/639188432913625382.jpg"},
+  {"n":"Parkour Jump! - World! - Multiplayer support! - [ 1.21] NOW!","a":"el_this_boy","s":"parkour-jump-world","c":"Паркур","v":"1.21.3","sz":4160804,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. A simple parkour with difficult jumps and a couple of puzzles","t":"https://media.forgecdn.net/avatars/thumbnails/805/868/256/256/638173194195161959.png"},
+  {"n":"Parkour Infinity: Adventurous Jumps","a":"tudurak","s":"parkour-infinity-adventurous-jumps","c":"Паркур","v":"1.12.2","sz":2669660,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. 100 fun parkour levels!","t":"https://media.forgecdn.net/avatars/thumbnails/248/264/256/256/637167698165262717.png"},
+  {"n":"HoneyJump + HalloweenJump","a":"ELeternaLTV","s":"honeyjump","c":"Паркур","v":"1.19","sz":12233778,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. Two parkour maps with Honey Blocks and all their amazing features!","t":"https://media.forgecdn.net/avatars/thumbnails/458/279/256/256/637732131083935092.png"},
+  {"n":"Minecraft Parkour map","a":"_ForgeUser10684524","s":"minecraft-parkour-map","c":"Паркур","v":"1.7.2","sz":9472838,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. Minecraft Parkour map","t":"https://media.forgecdn.net/avatars/thumbnails/6/672/256/256/635365325516443905.png"},
+  {"n":" Parkour Aesthetic - Twilight Trails - Multiplayer Support - [ 1.21] NOW!","a":"el_this_boy","s":"twilight-trails-parkour-aesthetic-multiplayer","c":"Паркур","v":"1.21.3","sz":6828013,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. An aesthetic parkour map that goes through different biomes! perfect to put in the background of a video!","t":"https://media.forgecdn.net/avatars/thumbnails/813/259/256/256/638187543360617867.jpeg"},
+  {"n":"Rainbow Parkour","a":"LaufeyBjort","s":"rainbow-parkour","c":"Паркур","v":"1.13.2","sz":11555830,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. This is a rainbow parkour","t":"https://media.forgecdn.net/avatars/thumbnails/45/326/256/256/636041983902918249.png"},
+  {"n":"Mini Parkour!","a":"TOWSHE","s":"mini-parkour","c":"Паркур","v":"1.11.2","sz":296251,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. Mini Parkour! Is a challenging parkour map made to give you at least 10 minutes of intense parkour fun!","t":"https://media.forgecdn.net/avatars/thumbnails/16/210/256/256/635643083166054550.png"}
 ];
 var MAP_CATS = ["Все","Скайблок","Города","РП","Паркур","Прохождение","Выживание","Приключения","Пазлы","Хардкор","Хоррор","PvP","Мини-игры","Прятки","Зомби-апокалипсис"];
-var mapActiveCat = "Все", mapQuery = "";
-var mapListEl = document.getElementById("mapList"), mapChipsEl = document.getElementById("mapChips"), mapCountEl = document.getElementById("mapCount"), mapEmptyEl = document.getElementById("mapEmpty"), mapEmptyTextEl = document.getElementById("mapEmptyText"), mapQEl = document.getElementById("mapQ");
+var mapActiveCat = "Все", mapQuery = "", mapActiveVer = "all", mapSort = "default";
+var mapListEl = document.getElementById("mapList"), mapChipsEl = document.getElementById("mapChips"), mapCountEl = document.getElementById("mapCount"), mapEmptyEl = document.getElementById("mapEmpty"), mapEmptyTextEl = document.getElementById("mapEmptyText"), mapQEl = document.getElementById("mapQ"), mapVerEl = document.getElementById("mapVer"), mapSortEl = document.getElementById("mapSort");
 function mapSizeLabel(sz){
   if (!sz) return "";
   if (sz >= 1048576) return (sz / 1048576).toFixed(sz >= 10485760 ? 0 : 1).replace(".", ",") + " МБ";
   return Math.max(1, Math.round(sz / 1024)) + " КБ";
 }
+function renderMapVersions(){
+  if (!mapVerEl) return;
+  var counts = {};
+  MAPS.forEach(function(m){ if (m.v && m.v !== "—") counts[m.v] = (counts[m.v] || 0) + 1; });
+  var vers = Object.keys(counts).sort(function(a,b){ return b.localeCompare(a, undefined, { numeric: true }); });
+  mapVerEl.innerHTML = '<option value="all">Все версии</option>' + vers.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + ' (' + counts[v] + ')</option>'; }).join("");
+  if (mapActiveVer !== "all" && !counts[mapActiveVer]) mapActiveVer = "all";
+  mapVerEl.value = mapActiveVer;
+}
 function mapMatches(m){
   if (mapActiveCat !== "Все" && m.c !== mapActiveCat) return false;
+  if (mapActiveVer !== "all" && m.v !== mapActiveVer) return false;
   var q = mapQuery.trim().toLowerCase();
   if (!q) return true;
-  return (m.n + " " + m.a + " " + m.c + " " + m.d).toLowerCase().indexOf(q) !== -1;
+  return (m.n + " " + m.a + " " + m.c + " " + m.d + " " + m.v).toLowerCase().indexOf(q) !== -1;
 }
 function mapCardHTML(m){
   var url = "https://klauncher.gg/minecraft/maps/" + encodeURIComponent(m.s);
   var meta = [m.v && m.v !== "—" ? "Minecraft " + m.v : "", mapSizeLabel(m.sz)].filter(Boolean).join(" · ");
+  var bg = m.t ? ' data-bg="' + esc(m.t) + '"' : '';
   return '<article class="card map-card" data-map="' + esc(m.s) + '">' +
-    '<div class="head"><a class="ico" href="' + url + '" target="_blank" rel="noopener" aria-label="Открыть карту: ' + esc(m.n) + '" title="Открыть карту">' + pixelIcon(m.n, "maps", m.s + "|" + m.c) + '</a><div><h3>' + esc(m.n) + (m.v && m.v !== "—" ? '<em>MC ' + esc(m.v) + '</em>' : '') + '</h3>' +
+    '<a class="map-shot" href="' + url + '" target="_blank" rel="noopener" aria-label="Открыть карту: ' + esc(m.n) + '"' + bg + '></a>' +
+    '<div class="head"><div><h3>' + esc(m.n) + (m.v && m.v !== "—" ? '<em>MC ' + esc(m.v) + '</em>' : '') + '</h3>' +
     '<p class="by">автор: ' + esc(m.a || "неизвестен") + ' · жанр <b>' + esc(m.c) + '</b></p></div></div>' +
     '<p class="desc">' + esc(m.d) + '</p>' +
     '<div class="foot"><span class="size">' + esc(meta) + '</span>' +
@@ -1833,9 +2303,27 @@ function renderMapChips(){
   }).join("");
   mapChipsEl.innerHTML = html;
 }
+var mapIO = null;
+function loadMapBg(el){
+  if (el._loaded || !el.getAttribute("data-bg")) return;
+  el._loaded = true;
+  el.style.backgroundImage = "url('" + el.getAttribute("data-bg").replace(/'/g, "%27") + "')";
+}
+function observeMapShots(){
+  var shots = mapListEl.querySelectorAll(".map-shot[data-bg]");
+  if (!("IntersectionObserver" in window)) { shots.forEach(loadMapBg); return; }
+  if (!mapIO) mapIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting){ loadMapBg(en.target); mapIO.unobserve(en.target); } });
+  }, { rootMargin: "300px" });
+  shots.forEach(function(s){ mapIO.observe(s); });
+}
 function renderMaps(){
   var list = MAPS.filter(mapMatches);
+  if (mapSort === "name") list.sort(function(a,b){ return a.n.localeCompare(b.n, "ru"); });
+  else if (mapSort === "size-asc") list.sort(function(a,b){ return (a.sz || 0) - (b.sz || 0); });
+  else if (mapSort === "size-desc") list.sort(function(a,b){ return (b.sz || 0) - (a.sz || 0); });
   mapListEl.innerHTML = list.map(mapCardHTML).join("");
+  observeMapShots();
   mapEmptyEl.hidden = list.length !== 0;
   if (!list.length) mapEmptyTextEl.textContent = "По запросу «" + mapQuery.trim() + "» карт нет. Попробуйте другой запрос или категорию.";
   mapCountEl.textContent = list.length ? "Показано " + list.length + " из " + MAPS.length + " " + plural(MAPS.length, "карта", "карты", "карт") : "Ничего не найдено";
@@ -1848,6 +2336,9 @@ if (mapChipsEl && mapListEl){
     renderMaps();
   });
   mapQEl.addEventListener("input", function(){ mapQuery = mapQEl.value; renderMaps(); });
+  if (mapVerEl) mapVerEl.addEventListener("change", function(){ mapActiveVer = mapVerEl.value; renderMaps(); });
+  if (mapSortEl) mapSortEl.addEventListener("change", function(){ mapSort = mapSortEl.value; renderMaps(); });
+  renderMapVersions();
   renderMapChips();
   renderMaps();
 }
@@ -1886,6 +2377,8 @@ function detailHTML(m, vi){
       '<p class="by" id="detailBy">автор: ' + esc(m.a) + ' · лицензия <b>' + esc(m.lic) + '</b><span id="detailGame">' + (ver.g ? ' · ' + esc(ver.g) : "") + '</span></p>' +
     '</div></div>' +
     '<p class="detail-desc">' + esc(m.d) + '</p>' +
+    (m.tags && m.tags.length ? '<div class="tag-row detail-tags">' + m.tags.map(function(t){ return '<span class="tag">' + esc(tagLabel(t)) + '</span>'; }).join("") + '</div>' : "") +
+    shotsHTML(m) +
     (m.req ? '<p class="req detail-req">' + esc(m.req).replace("официальной странице Modrinth", '<a href="' + esc(m.reqUrl) + '" target="_blank" rel="noopener">официальной странице Modrinth ↗</a>') + '</p>' : "") +
     verSel +
     '<div class="detail-meta">' +
@@ -1894,6 +2387,7 @@ function detailHTML(m, vi){
       '<div><span>Версия</span><b id="detailVersion">' + esc(ver.v) + '</b></div>' +
       '<div><span>Лицензия</span><b>' + esc(m.licId || m.lic) + '</b></div>' +
     '</div>' +
+    depsHTML(m) + similarHTML(m) +
     '<div class="detail-actions">' +
       '<a class="dl" id="detailDl" href="' + esc(versionHref(ver)) + '" download="' + esc(ver.f) + '"><span>Нажми сюда</span></a>' +
       '<button class="save-inline' + (on ? ' is-saved' : '') + '" type="button" data-fav="' + esc(m.f) + '" aria-pressed="' + on + '" aria-label="' + lab + '" title="' + lab + '">' +
@@ -1961,11 +2455,19 @@ function findFileByHash(){
   return null;
 }
 function route(){
+  if (applySharedFavFromQuery()) return;
   var m = findFileByHash();
   if (m){ openDetail(m); return; }
   closeDetail();
 }
 detailEl.addEventListener("click", favClick);
+detailEl.addEventListener("toggle", function(e){
+  if (!e.target || !e.target.classList || !e.target.classList.contains("shots-box") || !e.target.open) return;
+  e.target.querySelectorAll(".shot[data-bg]").forEach(function(el){
+    if (el._loaded) return; el._loaded = true;
+    el.style.backgroundImage = "url('" + el.getAttribute("data-bg").replace(/'/g, "%27") + "')";
+  });
+}, true);
 detailEl.addEventListener("click", function(e){
   var vb = e.target.closest("[data-ver]");
   if (vb && detailCurrent){
@@ -2190,6 +2692,9 @@ route();
   });
   buildTextures(); start();
 })();
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
 </script>
 </body>
 </html>

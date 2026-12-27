@@ -1,6 +1,6 @@
 # ModHub Files — лицензии и авторы
 
-На этой странице собраны файлы модов, шейдеров и ресурс-паков для Minecraft 26.4.1, которые авторы распространяют по открытым лицензиям. Файлы скачаны с Modrinth без изменений, контрольные суммы SHA-1 сверены при загрузке. Ниже — атрибуция, ссылки на исходный код и тексты лицензий.
+На этой странице собраны файлы модов, датапаков, шейдеров, ресурс-паков и карт для Minecraft 26.4.1, которые авторы распространяют по открытым лицензиям. Файлы скачаны с Modrinth без изменений, контрольные суммы SHA-1 сверены при загрузке. Ниже — атрибуция, ссылки на исходный код и тексты лицензий.
 
 ## Атрибуция файлов
 
@@ -411,6 +411,28 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ## CC-BY-SA-4.0
 
 Относится к файлам: Visual: Armor Trims (ресурс-пак). Creative Commons Attribution-ShareAlike 4.0 (с указанием авторства и сохранением лицензии). Полный текст: https://creativecommons.org/licenses/by-sa/4.0/
+
+## Датапаки
+
+Датапаки открываются по ссылкам Modrinth CDN и не хранятся на сайте. Все они распространяются по открытым лицензиям; права принадлежат авторам.
+
+| Датапак | Автор | Лицензия | Страница |
+|---|---|---|---|
+| Trek | hotsuop | MIT | https://modrinth.com/datapack/trek |
+| Elytra Trims | KikuGie | LGPL-3.0 | https://modrinth.com/datapack/elytra-trims |
+| Lost Cities Modern Tweaks | morriswmz | MIT | https://modrinth.com/datapack/lost-cities-modern-tweaks |
+| Armor Stand Arms | Jodek | MIT | https://modrinth.com/datapack/armor-stand-arms |
+| Backpacks! | EclipseStudios | Apache-2.0 | https://modrinth.com/datapack/vanilla-backpacks |
+| 2032 World Height | Obydux | Unlicense | https://modrinth.com/datapack/2032-world-height |
+| Default Skill Trees | Pufferfish | CC0-1.0 | https://modrinth.com/datapack/default-skill-trees |
+| Skippy Pearls | Hexasan | CC-BY-4.0 | https://modrinth.com/datapack/skippy-pearls |
+| Keep Head Names | Fourmisain | MIT | https://modrinth.com/datapack/keepheadnames |
+| No Enderman Grief | Jodek | MIT | https://modrinth.com/datapack/no-enderman-grief |
+| Jodek's Mob Heads | Jodek | MIT | https://modrinth.com/datapack/mob-heads |
+| Better Babies | GenMode | MIT | https://modrinth.com/datapack/better-babies |
+| Sleep | Jodek | MIT | https://modrinth.com/datapack/sleep |
+| Lucky Blocks | lullaby | AGPL-3.0 | https://modrinth.com/datapack/ly-lucky-blocks |
+| Snowy Biomes: Enhanced | e3l3rno | LGPL-3.0 | https://modrinth.com/datapack/better-snowy-biome |
 
 ## Карты
 
