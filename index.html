@@ -145,6 +145,8 @@ body.modal-open{overflow:hidden}
 .save-inline.is-saved{background:rgba(255,106,19,.2);border-color:var(--orange);color:var(--orange)}
 .save-inline.is-saved path{fill:currentColor}
 .save-inline svg{flex:none}
+.map-card{cursor:default}
+.map-card .head{padding-right:0}
 @media (max-width:960px){.steps{grid-template-columns:1fr}}
 @media (max-width:760px){
   .wrap{padding:0 14px}
@@ -181,6 +183,7 @@ body.modal-open{overflow:hidden}
     </a>
     <nav class="nav" aria-label="Навигация">
       <a href="#files">Файлы</a>
+      <a href="#maps">Карты</a>
       <a href="#files" id="navFav" class="nav-fav">Избранное <b class="nav-badge" id="navFavCount" hidden>0</b></a>
       <a href="#how">Как установить</a>
       <a href="#license">Лицензии</a>
@@ -192,11 +195,12 @@ body.modal-open{overflow:hidden}
 
 <main class="wrap">
   <section class="hero" aria-labelledby="pageTitle">
-    <p class="kicker">Моды, шейдеры и паки · Minecraft 26.4.1</p>
+    <p class="kicker">Моды, шейдеры, паки и карты · Minecraft 26.4.1</p>
     <h1 id="pageTitle">СКАЧИВАЙ <span class="orange">НАПРЯМУЮ</span></h1>
-    <p class="sub">133 файла: моды, шейдеры и ресурс-паки с открытыми лицензиями — MIT, LGPL, BSD, GPL, AGPL, MPL, Apache, ISC, Unlicense и CC BY-NC-SA. Актуальные файлы лежат прямо на этом сайте, а дополнительные версии 1.21.11, 1.20 и 1.12.2 скачиваются напрямую с официального Modrinth CDN.</p>
+    <p class="sub">133 файла: моды, шейдеры и ресурс-паки с открытыми лицензиями — MIT, LGPL, BSD, GPL, AGPL, MPL, Apache, ISC, Unlicense и CC BY-NC-SA. Актуальные файлы лежат прямо на этом сайте, а дополнительные версии 1.21.11, 1.20 и 1.12.2 скачиваются напрямую с официального Modrinth CDN. Ниже — 100 карт Minecraft по жанрам.</p>
     <ul class="facts">
       <li>133 файла</li>
+      <li>100 карт</li>
       <li>Контрольные суммы SHA-1 сверены</li>
       <li>Только открытые лицензии</li>
     </ul>
@@ -217,6 +221,23 @@ body.modal-open{overflow:hidden}
     <p class="count" id="count" aria-live="polite"></p>
     <div class="grid" id="list"></div>
     <div class="empty" id="empty" hidden><span id="emptyText">Ничего не найдено. Попробуйте изменить запрос или сбросить фильтр.</span></div>
+  </section>
+
+  <section class="section" id="maps" aria-labelledby="mapsTitle">
+    <div class="sec-head">
+      <h2 class="sec-title" id="mapsTitle">КАРТЫ <span style="color:var(--orange)">MINECRAFT</span></h2>
+      <p class="sec-note">100 карт в жанрах: скайблок, города, РП, паркур, прохождение, выживание, приключения, пазлы, хардкор, хоррор, PvP, мини-игры, прятки и зомби-апокалипсис. Карточки ведут на страницы карт на KLauncher.</p>
+    </div>
+    <div class="toolbar">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="mapQ" type="search" autocomplete="off" spellcheck="false" placeholder="Поиск по названию, автору или жанру…" aria-label="Поиск по картам">
+      </label>
+      <div class="chips" id="mapChips" role="group" aria-label="Жанр карты"></div>
+    </div>
+    <p class="count" id="mapCount" aria-live="polite"></p>
+    <div class="grid" id="mapList"></div>
+    <div class="empty" id="mapEmpty" hidden><span id="mapEmptyText">Ничего не найдено. Попробуйте изменить запрос или сбросить фильтр.</span></div>
   </section>
 
   <section class="section" id="how" aria-labelledby="howTitle">
@@ -1670,10 +1691,166 @@ if (navFavEl){
   navFavEl.addEventListener("click", function(){
     activeGroup = "fav"; query = ""; qEl.value = "";
     renderChips(); render(); updateFavUI();
+
   });
 }
 qEl.addEventListener("input", function(){ query = qEl.value; render(); });
 renderChips(); render(); updateFavUI();
+
+/* ---------- карты Minecraft (ссылки на страницы KLauncher) ---------- */
+var MAPS = [
+  {"n":"Medieval Port City","a":"ForgiaDeiBuilder","s":"medieval-port-city","c":"Прятки","v":"1.21.4","sz":62906527,"d":"Карта для игры в прятки: ищите и прячьтесь. Some small medieval style port cities for survival or mini game hide and seek. Have fun finding all the secret places and easter eggs in the"},
+  {"n":"Hide and Seek","a":"Playitnowreal","s":"hide-seek","c":"Прятки","v":"26.2","sz":31800214,"d":"Карта для игры в прятки: ищите и прячьтесь. Play hide and seek in Minecraft"},
+  {"n":"Gmod Hide and Seek in Vanilla Minecraft","a":"_ForgeUser12911257","s":"gmod-hide-and-seek-in-vanilla-minecraft","c":"Прятки","v":"1.8.1","sz":1684910,"d":"Карта для игры в прятки: ищите и прячьтесь. Gmod Hide and Seek in Minecraft (5 PLAYERS MAX) (5 PLAYERS RECOMMENDED"},
+  {"n":"Wool Hide and Seek","a":"Tommy_32","s":"wool-hide-and-seek","c":"Прятки","v":"1.19.3","sz":2611224,"d":"Карта для игры в прятки: ищите и прячьтесь. A Fun Hide and Seek to play with your friends."},
+  {"n":"Hide and Seek Map","a":"Caoten_hoch2","s":"hide-and-seek-map","c":"Прятки","v":"1.18.2","sz":48835610,"d":"Карта для игры в прятки: ищите и прячьтесь. A Hide & Seek Map with 3 Maps, 10 Roles, special abilities and more!"},
+  {"n":"Los Perrito City: Exploration - Roleplay - More!","a":"Uospag","s":"los-perrito","c":"РП","v":"26.4.1","sz":801797380,"d":"Ролевая карта для сюжетной игры и общения с друзьями. 7 Square Kilometers of the Most Expansive Map Ever! 2 Major Cities and a Bunch of Small Towns! It's an Entire Country in Minecraft! | 1.19.2"},
+  {"n":"Stonehill Castle - Medieval Castle","a":"TryzzMC","s":"stonehill-castle-medieval-castle","c":"РП","v":"26.2","sz":117839242,"d":"Ролевая карта для сюжетной игры и общения с друзьями. Medieval castle building on a custom terrain - perfect for survival or roleplay"},
+  {"n":"fnaf roleplay world","a":"lambchopyt","s":"fnaf-roleplay-world","c":"РП","v":"1.12.2","sz":524277,"d":"Ролевая карта для сюжетной игры и общения с друзьями. it is a fanf world"},
+  {"n":"poppy playtime factory","a":"fredbear_1983","s":"poppy-playtime-factory","c":"РП","v":"1.20.1","sz":8706624,"d":"Ролевая карта для сюжетной игры и общения с друзьями. explore, roleplay or survive in the poppy playtime's factory"},
+  {"n":"scp unity map","a":"Unl1cky","s":"scp-unity-map","c":"РП","v":"1.12.2","sz":24681972,"d":"Ролевая карта для сюжетной игры и общения с друзьями. It's roleplay map based on scp unity"},
+  {"n":"hello  neighbor roleplay world","a":"lambchopyt","s":"hello-neighbor-roleplay-world","c":"РП","v":"1.7.10","sz":453508,"d":"Ролевая карта для сюжетной игры и общения с друзьями. hello neighbor"},
+  {"n":"Universal: Interdimensional Escape - SE Hardcore Skyblock","a":"KingWealthyturtle","s":"universal-interdimensional-escape-se-hardcore","c":"Хардкор","v":"1.7.10","sz":5104913,"d":"Хардкорная карта для тех, кто любит сложные испытания. Template World for the Modpack, Universal: Interdimensional Escape"},
+  {"n":"Universal: Interdimensional Escape - SD Hardcore Skyblock","a":"KingWealthyturtle","s":"universal-interdimensional-escape-sd-hardcore","c":"Хардкор","v":"1.7.10","sz":3265482,"d":"Хардкорная карта для тех, кто любит сложные испытания. Template World for the Modpack, Universal: Interdimensional Escape"},
+  {"n":"Techno Gamerz Hardcore World","a":"Faentum","s":"techno-gamerz-hardcore-world","c":"Хардкор","v":"26.3","sz":65251046,"d":"Хардкорная карта для тех, кто любит сложные испытания. The ultimate replica of Techno Gamerz's Hardcore World. Can you survive?"},
+  {"n":"My 1000 Days Hardcore World","a":"SnowyEeveeArts","s":"my-1000-days-hardcore-world","c":"Хардкор","v":"1.17.1","sz":197769316,"d":"Хардкорная карта для тех, кто любит сложные испытания. 1K Days in hardcore Minecraft"},
+  {"n":"Allootria - Hardcore Survival/Adventure","a":"_ForgeUser14227878","s":"allootria-hardcore-survival-adventure","c":"Хардкор","v":"1.7.10","sz":69614343,"d":"Хардкорная карта для тех, кто любит сложные испытания. over 600 chests with loot, over 100 custom items, over 100 custom mob spawners"},
+  {"n":"The Zombie Apocalypse X: The Ones Who Live","a":"Nordic_Studios","s":"the-zombie-apocalypse-x-the-ones-who-live","c":"Зомби-апокалипсис","v":"1.21.5","sz":812642047,"d":"Карта с зомби-апокалипсисом: выживайте и отбивайтесь от зомби. Survive in the biggest open-world zombie apocalypse map to date."},
+  {"n":"The Zombie Apocalypse 4","a":"Nordic_Studios","s":"the-zombie-apocalypse-4","c":"Зомби-апокалипсис","v":"1.21.11","sz":215238849,"d":"Карта с зомби-апокалипсисом: выживайте и отбивайтесь от зомби. A huge open-world zombie apocalypse map."},
+  {"n":"Hello Zombie","a":"mithey","s":"hello-zombie","c":"Зомби-апокалипсис","v":"1.11.2","sz":1588155,"d":"Карта с зомби-апокалипсисом: выживайте и отбивайтесь от зомби. A scary finding/puzzle type of map where you have to sneak into your neighbor's house while avoiding being detected!"},
+  {"n":"Zombie Island","a":"景三","s":"zombie-island","c":"Зомби-апокалипсис","v":"1.12.2","sz":7249457,"d":"Карта с зомби-апокалипсисом: выживайте и отбивайтесь от зомби. Zombie Island"},
+  {"n":"The Zombie Apocalypse 7","a":"Nordic_Studios","s":"the-zombie-apocalypse-7","c":"Зомби-апокалипсис","v":"1.21.5","sz":700380205,"d":"Карта с зомби-апокалипсисом: выживайте и отбивайтесь от зомби. Build, explore, survive... in an open-world zombie apocalypse map, bigger than ever before."},
+  {"n":"Misplaced | a Backrooms horror map","a":"InfiniteXgg","s":"misplaced-a-backrooms-horror-map","c":"Хоррор","v":"26.3","sz":304937985,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. A backrooms horror map which has both singleplayer and multiplayer modes"},
+  {"n":"The Doll Maker- Minecraft Horror Map","a":"_ForgeUser12721717","s":"the-doll-maker-minecraft-horror-map","c":"Хоррор","v":"1.8.7","sz":78228383,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. You wake up in a strange office, with no memory of who you are or how you got there. It must be an Amnesia of some kind. You will have to fi"},
+  {"n":"[HORROR] The Monastery","a":"_ForgeUser3438185","s":"the-monastery","c":"Хоррор","v":"1.7.10","sz":77731074,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. And horror custom map where you will never see the light again..."},
+  {"n":"Horror Forest","a":"Zzekko_","s":"horror-forest-map-by-thegamer533","c":"Хоррор","v":"1.20.1","sz":4819755,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. This map needs the Horror Elements mod for the dead body's."},
+  {"n":"BLACKWOOD : Horror map","a":"urakaan_ttv","s":"blackwood-horror-map","c":"Хоррор","v":"1.21","sz":169708971,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. BLACKWOOD : Horror Map 1.21 [8 LANGUAGES]"},
+  {"n":"Dweller Island: The Prolouge [Horror] [Island] [Lore]","a":"Smoreh","s":"smorehs-dweller-island","c":"Хоррор","v":"1.21","sz":261576983,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. The Entities were Locked Away, But They ESCAPED. Will you Survive?"},
+  {"n":"The Horrific World [HORROR]","a":"Chonoxian","s":"the-horrific-world-horror","c":"Хоррор","v":"1.19.2","sz":70931857,"d":"Хоррор-карта с пугающей атмосферой и неожиданностями. A world for horror modpacks. You need biomes o plenty for this world."},
+  {"n":"Lucky Block Race Map","a":"DFelipec7","s":"lucky-block-race-map-with-minigames","c":"Мини-игры","v":"1.16.5","sz":2343827,"d":"Карта с мини-играми для игры с друзьями. A Lucky Block Race Map For Minecraft"},
+  {"n":"Sprint Racer","a":"Fllamingosaurus","s":"sprint-racer","c":"Мини-игры","v":"26.4","sz":360660485,"d":"Карта с мини-играми для игры с друзьями. A combat racing minigame with lots of tracks and items to play with."},
+  {"n":"Notchland Amusement Park, over 100K downloads and counting!","a":"_ForgeUser10218151","s":"notchland-amusement-park-over-100k-downloads-and","c":"Мини-игры","v":"1.8.1","sz":7533640,"d":"Карта с мини-играми для игры с друзьями. 13 coasters and over 65 mini games"},
+  {"n":"Kit Spleef ","a":"ravbuganimations","s":"kit-spleef","c":"Мини-игры","v":"1.15.1","sz":7090731,"d":"Карта с мини-играми для игры с друзьями. Play with as many friends as you want in this chaos-filled kit-based Spleef minigame map! Includes settings to change the gameplay, such as "},
+  {"n":"Color Run","a":"_ForgeUser26803266","s":"color-run","c":"Мини-игры","v":"1.10.2","sz":0,"d":"Карта с мини-играми для игры с друзьями. Welcome to Color Run, this is a fast-paced minigame that involves the player running to the correct color displayed on screen! There are sev"},
+  {"n":"Imperium","a":"Vilder50","s":"imperium","c":"Мини-игры","v":"1.12","sz":965799,"d":"Карта с мини-играми для игры с друзьями. a minigame, which is kinda (but not really...) like chess, for 2-4 players about getting your king into the middle."},
+  {"n":"Lucky Blocks Race!! - World - Multiplayer - [1.20.2] NOW!!","a":"el_this_boy","s":"lucky-blocks-race","c":"PvP","v":"1.20.2","sz":3214847,"d":"PvP-карта для сражений между игроками. A simple race along with a PvP at the end"},
+  {"n":"PVP Bot practice world","a":"MinexInd","s":"pvp-bot-practice-world","c":"PvP","v":"26.4.1","sz":4760554,"d":"PvP-карта для сражений между игроками. Fight with ai that improves your pvp"},
+  {"n":"Lucky Blocks Race 2!! - world - multiplayer - [1.20.1] NOW!!","a":"el_this_boy","s":"lucky-blocks-race-2","c":"PvP","v":"1.20.2","sz":2119285,"d":"PvP-карта для сражений между игроками. Its another simple race along with a PvP at the end"},
+  {"n":"Modded NAIL, a PvP Attack and Defence Map","a":"dmf444","s":"modded-nail-a-pvp-attack-and-defence-map","c":"PvP","v":"1.7.10","sz":23647002,"d":"PvP-карта для сражений между игроками. Nail by Rixiot with guns and turrets!"},
+  {"n":"Best Crystal Pvp Practice Map","a":"SwapFlipYT","s":"best-crystal-pvp-practice-map-v4-0","c":"PvP","v":"1.20.4","sz":10751185,"d":"PvP-карта для сражений между игроками. Pvp Map to Test and Improve your Skills on! (Includes Crystal Pvp, Sword Pvp, Bridging, MLG)"},
+  {"n":"The Forgotten Book","a":"_ForgeUser20355641","s":"the-forgotten-book","c":"Пазлы","v":"1.11.2","sz":29896346,"d":"Карта-головоломка: загадки, механизмы и логические задачи. Adventure Puzzle Parkour Map"},
+  {"n":"Noob Vs Pro - Battle Of The Bush","a":"Skilendarz","s":"noob-vs-pro-battle-of-the-bush","c":"Пазлы","v":"1.19.3","sz":27138955,"d":"Карта-головоломка: загадки, механизмы и логические задачи. Minecraft puzzle-unfair map"},
+  {"n":"The Hauntpuzzled House","a":"Fasading","s":"hauntpuzzled-house","c":"Пазлы","v":"26.3","sz":7439071,"d":"Карта-головоломка: загадки, механизмы и логические задачи. Explore the strange house as Eriot the Scientist and find all secrets!"},
+  {"n":"Up","a":"_ForgeUser18926812","s":"up","c":"Пазлы","v":"1.8.2","sz":2520617,"d":"Карта-головоломка: загадки, механизмы и логические задачи. A puzzle map inspired by the popular map G.A.T.O.S."},
+  {"n":"The Twist Labs (Remastered)","a":"warco311","s":"the-twist-labs-remastered","c":"Пазлы","v":"1.16.2","sz":7255548,"d":"Карта-головоломка: загадки, механизмы и логические задачи. The Twist Labs (Remastered) is a 2-Player Coop Puzzle / Adventure Map, which brings together the (map-) experiences of the past. In english "},
+  {"n":"The Great Escape [PARKOUR/PUZZLE/ADVENTURE]","a":"_ForgeUser10142113","s":"the-great-escape-parkour-puzzle","c":"Пазлы","v":"1.4.7","sz":1765901,"d":"Карта-головоломка: загадки, механизмы и логические задачи. The Great Escape [PARKOUR/PUZZLE/ADVENTURE]"},
+  {"n":"15 Ways To Enter That Base","a":"_ForgeUser11025639","s":"ways-to-enter-that-base","c":"Пазлы","v":"—","sz":26223866,"d":"Карта-головоломка: загадки, механизмы и логические задачи. A \"fun\" mini puzzle map for your extra time."},
+  {"n":"Pixelmon Johto - Pokemon's Johto & Kanto recreated","a":"JondGames","s":"pixelmon-johto","c":"Прохождение","v":"1.16.5","sz":242946001,"d":"Сюжетная карта с заданиями и последовательным прохождением. A recreation project to bring the Kanto and Johto regions from the Pokemon games to Minecraft using the Pixelmon mod! The map loosely follow"},
+  {"n":"Across The Time 2 - Time For Regrets","a":"piccomaster","s":"across-the-time-2-time-for-regrets","c":"Прохождение","v":"1.21.11","sz":848205203,"d":"Сюжетная карта с заданиями и последовательным прохождением. A huge open world RPG/PVE adventure for Minecraft Vanilla 1.21.11: solo or co-op with unlimited players, 12 languages, fully voiced, 40+ hou"},
+  {"n":"Elytra Fall","a":"pi314159265358978forge","s":"elytra-fall","c":"Прохождение","v":"1.9","sz":69594640,"d":"Сюжетная карта с заданиями и последовательным прохождением. Elytra Fall is a combination of a CTM and elytra flying map."},
+  {"n":"Cobblemon Kanto - Pokemon's FireRed and LeafGreen recreated","a":"JondGames","s":"cobblemon-kanto","c":"Прохождение","v":"1.21.1","sz":383893424,"d":"Сюжетная карта с заданиями и последовательным прохождением. A recreation of the classic Kanto region in Minecraft using the Cobblemon mod for spawns, story, battles and more!"},
+  {"n":"Terra Restore 1","a":"mithey","s":"terra-restore-1","c":"Прохождение","v":"1.8.1","sz":162400895,"d":"Сюжетная карта с заданиями и последовательным прохождением. A new 1.8 CTM map that has some adventure elements mixed into it, bosses with redstone abilities, upgradable bases, monument \"restoration\", "},
+  {"n":"[] Midland []","a":"jeknjok","s":"midland","c":"Прохождение","v":"1.20.2","sz":141039245,"d":"Сюжетная карта с заданиями и последовательным прохождением. Story-Driven RPG adventure map with Fantasy RPG Spells and Quests."},
+  {"n":"Giant Skyblock [V3.1: DESERT UPDATE]","a":"Fireless007","s":"giant-skyblock","c":"Прохождение","v":"1.20.6","sz":87961317,"d":"Сюжетная карта с заданиями и последовательным прохождением. Imagine a skyblock, but 16x bigger (and with a story!)"},
+  {"n":"Wayward Wonders","a":"_ForgeUser7176835","s":"wayward-wonders","c":"Прохождение","v":"1.8.3","sz":641316673,"d":"Сюжетная карта с заданиями и последовательным прохождением. Open world CTM featuring Wonders of the world"},
+  {"n":"Oneblock (Wilderness Bound!)","a":"Crepi","s":"oneblock","c":"Скайблок","v":"26.3","sz":29945481,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. Original Published 2018 | Survival map Single/Multiplayer | 26.3 | (Only Original Published by Crimson Creations)"},
+  {"n":"OneBlock (OneBlock Reborn 2)","a":"Gamerz_Riot","s":"oneblock-reborn","c":"Скайблок","v":"26.4.1","sz":3402890,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. OneBlock Reborn 2 is LIVE! | Since 2022 | OneBlock is an adventure map with lots of Fun. | OneBlock 26.4.1 | Minecraft 26.4.x Deep Freeze up"},
+  {"n":"Lucky OneBlock - Lucky Blocks - Multiplayer -  [ 26.4!! ]","a":"el_this_boy","s":"lucky-oneblock","c":"Скайблок","v":"26.4","sz":58450,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. It is a map just like the OneBlock map from IJAMinecraft. On this map you will appear as a single block floating above the void. You will fo"},
+  {"n":"Voidblock - Skyblock","a":"LoweredgamesMC","s":"voidblock-skyblock-reinterpretation","c":"Скайблок","v":"26.3","sz":10649167,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. The original Skyblock has been modernized and updated to the latest versions of Minecraft..."},
+  {"n":"Astavie's Skyblock","a":"Astavie","s":"astavies-skyblock","c":"Скайблок","v":"1.12.2","sz":3542250,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. Skyblock updated for 1.12 with custom advancements and more!"},
+  {"n":"SkyBlock: Advanced","a":"darkfated","s":"skyblock-advanced","c":"Скайблок","v":"1.21.5","sz":7601092,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. Have fun, play, develop! And this map will help you in this!"},
+  {"n":"LuckySkyBlock","a":"Player113","s":"luckyskyblock","c":"Скайблок","v":"26.4.1","sz":22191448,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. the map is for skyblock map with lucky blocks."},
+  {"n":"OneBlock World [One Block]","a":"navzary","s":"one-block-world","c":"Скайблок","v":"1.21.1","sz":222462,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. Your entire world begins with a single regenerating block."},
+  {"n":"Classic Sky game","a":"Foroyar","s":"classic-default-skyblock","c":"Скайблок","v":"26.3","sz":13231832,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. Feel the feeling from classical time! Enjoy by default skyblock map without usless addings!"},
+  {"n":"One Chunk","a":"Daniel_Boone_MC","s":"one-chunk","c":"Скайблок","v":"26.4","sz":41501083,"d":"Скайблок-карта: остров в пустоте, минимум ресурсов и выживание за счёт собственных построек. No more spawning in creative! Now available with cheats in 26.3! A challenge simillar to skyblock in which you have to beat minecraft while "},
+  {"n":"Radiant City Official","a":"radiantcityofficial","s":"radiant-city","c":"Города","v":"1.21.1","sz":126964465,"d":"Карта города: исследуйте улицы, здания и достопримечательности. City, Realism, Trials, RPG, METRO, Dungeon"},
+  {"n":"Vertoak City ","a":"_ForgeUser20636506","s":"vertoak-city","c":"Города","v":"1.7.10","sz":65234731,"d":"Карта города: исследуйте улицы, здания и достопримечательности. This is fantastinc map , try it"},
+  {"n":"Mosslorn - 1000x1000 Abandoned Overgrown City with Lore","a":"milkshake_mp3","s":"mosslorn-1000x1000-abandoned-overgrown-city","c":"Города","v":"26.1.2","sz":553585569,"d":"Карта города: исследуйте улицы, здания и достопримечательности. Mosslorn is a 1000x1000 abandoned city map, slowly being overtaken by a mysterious moss. There are 100+ buildings each with an interior and "},
+  {"n":"Horizon City - Advanced World","a":"Dragon_XY","s":"horizon-city-advanced-world","c":"Города","v":"1.21.11","sz":70227213,"d":"Карта города: исследуйте улицы, здания и достопримечательности. Survival in the city with zombies"},
+  {"n":"Tideworn - 8 sqkm Forgotten Flooded City","a":"milkshake_mp3","s":"tideworn-8-sqkm-forgotten-flooded-city","c":"Города","v":"26.2","sz":860977457,"d":"Карта города: исследуйте улицы, здания и достопримечательности. A massive abandoned city map, with ruined buildings fully submerged in the flooded remains of a civilization. This map is a sequel to Mosslo"},
+  {"n":"Stridey's New York City (Fisk's Superheroes)","a":"Stridey","s":"fiskheroes-nyc","c":"Города","v":"1.7.10","sz":35870033,"d":"Карта города: исследуйте улицы, здания и достопримечательности. New York City built specifically for the 'Fisk's Superheroes' mod."},
+  {"n":"New Port City","a":"Epicsawrunner","s":"new-port-city","c":"Города","v":"1.12.2","sz":77839997,"d":"Карта города: исследуйте улицы, здания и достопримечательности. A basic city to use by others in their server, map etc. Contains all basic city elements."},
+  {"n":"City of Waterton","a":"ZaffreAqua","s":"city-of-waterton","c":"Города","v":"1.12","sz":133039526,"d":"Карта города: исследуйте улицы, здания и достопримечательности. An extremely large modern city"},
+  {"n":"Greek City","a":"Yato202010","s":"greek-city","c":"Города","v":"26.3","sz":79887812,"d":"Карта города: исследуйте улицы, здания и достопримечательности. Through its uneven charm and its seaside side, this city will take your mind off your troubles for as long as you need, breathe deeply and e"},
+  {"n":"Tax' Future City","a":"Taknax","s":"taxfuturecity","c":"Города","v":"1.21.2","sz":483635149,"d":"Карта города: исследуйте улицы, здания и достопримечательности. Future City is a Minecraft map aims to add a futuristic city."},
+  {"n":"Forest and Fields Adventure Map","a":"Daniel_Boone_MC","s":"forest-and-fields-adventure-map","c":"Приключения","v":"26.4","sz":370437315,"d":"Приключенческая карта с исследованием и испытаниями. A revamped survival world for adventurerous minecraft players! 1.21.11"},
+  {"n":"Eronev Mansion Adventure. The classic pumpkin adventure by Jigarbov","a":"Jigarbov","s":"adv-eronev-mansion-adventure-do","c":"Приключения","v":"1.9.2","sz":35770167,"d":"Приключенческая карта с исследованием и испытаниями. Eronev Mansion Adventure. The classic pumpkin adventure by Jigarbov"},
+  {"n":"Sky Islands - Medium","a":"Nurcie","s":"sky-islands-2-0-by-nurcie","c":"Приключения","v":"1.19.1","sz":5529044,"d":"Приключенческая карта с исследованием и испытаниями. Amazing Survival/Adventure Sky Island for Single or Multi Player, Enjoy!"},
+  {"n":"Tryzz's Skyblock Adventure","a":"TryzzMC","s":"tryzzs-skyblock-adventure","c":"Приключения","v":"26.2","sz":50949561,"d":"Приключенческая карта с исследованием и испытаниями. Sky Survival Challenge 1.21+ | A lot of different islands are waiting to be explored ✨"},
+  {"n":"SkyBlock 2D","a":"Player113","s":"skyblock-2d","c":"Приключения","v":"26.4.1","sz":17140180,"d":"Приключенческая карта с исследованием и испытаниями. The Minecraft SkyBlock 2D map is a wonderful adventure for all survival and exploration fans. Players are transported to a small island surr"},
+  {"n":"Space Expedition to EPIC 204","a":"danaphanous","s":"space-expedition-to-epic-204","c":"Приключения","v":"1.12.2","sz":139035372,"d":"Приключенческая карта с исследованием и испытаниями. Go on a fantastic Space-Age Adventure with: Custom Seasons, Weather, Dozens of new creatures, Beautiful Biomes, Alien Ruins, Dungeons, and n"},
+  {"n":"Terra Restore 2","a":"mithey","s":"terra-restore-2","c":"Приключения","v":"1.9","sz":172123880,"d":"Приключенческая карта с исследованием и испытаниями. New CTM/Adventure hybrid map with boss fights, events, challenges, area restoration, music, story, base upgrades and much more! A very uniqu"},
+  {"n":"Oneblock Extreme(1.19 supported!)","a":"cnonehk","s":"oneblock-extreme","c":"Выживание","v":"1.19.2","sz":4683662,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. Single Player Oneblock type survival"},
+  {"n":"onechunk survival","a":"Player113","s":"onechunk-survival","c":"Выживание","v":"26.4.1","sz":41791385,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. The map depicts One Chunk survival."},
+  {"n":"Falling Falling","a":"MrBurdy","s":"falling-falling","c":"Выживание","v":"1.15.2","sz":1133737,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. A survival map or a miracle falls from the sky..."},
+  {"n":"Sky Islands - Small","a":"Nurcie","s":"sky-island-sky-block","c":"Выживание","v":"1.19.3","sz":5598215,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. Excellent Sky Island for single/multi player survival game"},
+  {"n":"Cube Block","a":"XxRexRaptorxX","s":"cube-block","c":"Выживание","v":"1.14.4","sz":25971890,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. A skyblock survival 3D-Art Map"},
+  {"n":"Horizon City 2020","a":"Dragon_XY","s":"horizon-city-2020","c":"Выживание","v":"1.17.1","sz":22944517,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. Map for survival"},
+  {"n":"Piglin's Path - Custom Terrain Survival Map 5000 x 5000","a":"Luki_exe","s":"piglins-path-custom-terrain-survival-map-5000-x","c":"Выживание","v":"1.17","sz":493655568,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. Custom Terrain Survival Map"},
+  {"n":"Villager's Valley Custom Terrain Survival Map","a":"Luki_exe","s":"villagers-valley-custom-terrain-survival-map","c":"Выживание","v":"1.13.2","sz":195159350,"d":"Карта выживания: добывайте ресурсы, стройте базу и исследуйте мир. Custom Terrain Survival Map"},
+  {"n":"Mini Parkour Paradise","a":"Elwizz","s":"mini-parkour-paradise","c":"Паркур","v":"26.4","sz":5491042,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. A parkour paradise map with 9 rooms and final parkour in the End dimension!"},
+  {"n":"Parkour Effects","a":"Player113","s":"parkour-effects","c":"Паркур","v":"26.4.1","sz":2346577,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. Here is a map of a parkour where unique potions create unforgettable experiences! Walk the paths, overcome difficult obstacles and experienc"},
+  {"n":"Tryzz's Parkour Spiral","a":"TryzzMC","s":"tryzzs-parkour-spiral","c":"Паркур","v":"26.2","sz":5648994,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. cherry blossom parkour challenge"},
+  {"n":"Spiral Parkour Challenge","a":"TryzzMC","s":"spiral-parkour-challenge","c":"Паркур","v":"26.2","sz":4477113,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. Test your jumping skills in this giant spiral parkour challenge! Can you make it to the top?"},
+  {"n":"Parkour Jump! - World! - Multiplayer support! - [ 1.21] NOW!","a":"el_this_boy","s":"parkour-jump-world","c":"Паркур","v":"1.21.3","sz":4160804,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. A simple parkour with difficult jumps and a couple of puzzles"},
+  {"n":"Parkour Infinity: Adventurous Jumps","a":"tudurak","s":"parkour-infinity-adventurous-jumps","c":"Паркур","v":"1.12.2","sz":2669660,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. 100 fun parkour levels!"},
+  {"n":"HoneyJump + HalloweenJump","a":"ELeternaLTV","s":"honeyjump","c":"Паркур","v":"1.19","sz":12233778,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. Two parkour maps with Honey Blocks and all their amazing features!"},
+  {"n":"Minecraft Parkour map","a":"_ForgeUser10684524","s":"minecraft-parkour-map","c":"Паркур","v":"1.7.2","sz":9472838,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. Minecraft Parkour map"},
+  {"n":" Parkour Aesthetic - Twilight Trails - Multiplayer Support - [ 1.21] NOW!","a":"el_this_boy","s":"twilight-trails-parkour-aesthetic-multiplayer","c":"Паркур","v":"1.21.3","sz":6828013,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. An aesthetic parkour map that goes through different biomes! perfect to put in the background of a video!"},
+  {"n":"Rainbow Parkour","a":"LaufeyBjort","s":"rainbow-parkour","c":"Паркур","v":"1.13.2","sz":11555830,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. This is a rainbow parkour"},
+  {"n":"Mini Parkour!","a":"TOWSHE","s":"mini-parkour","c":"Паркур","v":"1.11.2","sz":296251,"d":"Паркур-карта: прыжки, препятствия и трассы разной сложности. Mini Parkour! Is a challenging parkour map made to give you at least 10 minutes of intense parkour fun!"}
+];
+var MAP_CATS = ["Все","Скайблок","Города","РП","Паркур","Прохождение","Выживание","Приключения","Пазлы","Хардкор","Хоррор","PvP","Мини-игры","Прятки","Зомби-апокалипсис"];
+var mapActiveCat = "Все", mapQuery = "";
+var mapListEl = document.getElementById("mapList"), mapChipsEl = document.getElementById("mapChips"), mapCountEl = document.getElementById("mapCount"), mapEmptyEl = document.getElementById("mapEmpty"), mapEmptyTextEl = document.getElementById("mapEmptyText"), mapQEl = document.getElementById("mapQ");
+function mapSizeLabel(sz){
+  if (!sz) return "";
+  if (sz >= 1048576) return (sz / 1048576).toFixed(sz >= 10485760 ? 0 : 1).replace(".", ",") + " МБ";
+  return Math.max(1, Math.round(sz / 1024)) + " КБ";
+}
+function mapMatches(m){
+  if (mapActiveCat !== "Все" && m.c !== mapActiveCat) return false;
+  var q = mapQuery.trim().toLowerCase();
+  if (!q) return true;
+  return (m.n + " " + m.a + " " + m.c + " " + m.d).toLowerCase().indexOf(q) !== -1;
+}
+function mapCardHTML(m){
+  var url = "https://klauncher.gg/minecraft/maps/" + encodeURIComponent(m.s);
+  var meta = [m.v && m.v !== "—" ? "Minecraft " + m.v : "", mapSizeLabel(m.sz)].filter(Boolean).join(" · ");
+  return '<article class="card map-card" data-map="' + esc(m.s) + '">' +
+    '<div class="head"><a class="ico" href="' + url + '" target="_blank" rel="noopener" aria-label="Открыть карту: ' + esc(m.n) + '" title="Открыть карту">' + pixelIcon(m.n, "maps", m.s + "|" + m.c) + '</a><div><h3>' + esc(m.n) + (m.v && m.v !== "—" ? '<em>MC ' + esc(m.v) + '</em>' : '') + '</h3>' +
+    '<p class="by">автор: ' + esc(m.a || "неизвестен") + ' · жанр <b>' + esc(m.c) + '</b></p></div></div>' +
+    '<p class="desc">' + esc(m.d) + '</p>' +
+    '<div class="foot"><span class="size">' + esc(meta) + '</span>' +
+    '<a class="dl" href="' + url + '" target="_blank" rel="noopener"><span>Открыть карту ↗</span></a></div>' +
+    '<div class="links"><a href="' + url + '" target="_blank" rel="noopener">KLauncher ↗</a></div>' +
+  '</article>';
+}
+function renderMapChips(){
+  var html = MAP_CATS.map(function(c){
+    var n = c === "Все" ? MAPS.length : MAPS.filter(function(m){ return m.c === c; }).length;
+    return '<button class="chip" type="button" data-mcat="' + esc(c) + '" aria-pressed="' + (c === mapActiveCat) + '"><span>' + esc(c) + ' ' + n + '</span></button>';
+  }).join("");
+  mapChipsEl.innerHTML = html;
+}
+function renderMaps(){
+  var list = MAPS.filter(mapMatches);
+  mapListEl.innerHTML = list.map(mapCardHTML).join("");
+  mapEmptyEl.hidden = list.length !== 0;
+  if (!list.length) mapEmptyTextEl.textContent = "По запросу «" + mapQuery.trim() + "» карт нет. Попробуйте другой запрос или категорию.";
+  mapCountEl.textContent = list.length ? "Показано " + list.length + " из " + MAPS.length + " " + plural(MAPS.length, "карта", "карты", "карт") : "Ничего не найдено";
+}
+if (mapChipsEl && mapListEl){
+  mapChipsEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-mcat]"); if (!b) return;
+    mapActiveCat = b.getAttribute("data-mcat");
+    mapChipsEl.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", String(c === b)); });
+    renderMaps();
+  });
+  mapQEl.addEventListener("input", function(){ mapQuery = mapQEl.value; renderMaps(); });
+  renderMapChips();
+  renderMaps();
+}
 
 /* ---------- всплывающее окно описания мода (#mod=<файл>) ---------- */
 var detailEl = document.getElementById("detail"), detailCardEl = detailEl.querySelector(".detail-card");
