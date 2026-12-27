@@ -233,7 +233,7 @@ body.modal-open{overflow:hidden}
       <article class="step">
         <div class="step-num">02</div>
         <h3>Скачайте нужные .jar</h3>
-        <p>Нажмите «Скачать .jar» в карточке мода — файл сохранится с этого сайта. Один мод — один файл, ничего распаковывать не нужно.</p>
+        <p>Нажмите «Нажми сюда» в карточке мода — файл сохранится с этого сайта. Один мод — один файл, ничего распаковывать не нужно.</p>
       </article>
       <article class="step">
         <div class="step-num">03</div>
@@ -1213,7 +1213,7 @@ function cardHTML(m){
     '<p class="desc">' + esc(m.d) + '</p>' +
     (m.req ? '<p class="req">' + esc(m.req).replace("официальной странице Modrinth", '<a href="' + esc(m.reqUrl) + '" target="_blank" rel="noopener">официальной странице Modrinth ↗</a>') + '</p>' : "") +
     '<div class="foot"><span class="size">' + kb + ' · .' + esc(ext) + '</span>' +
-    '<a class="dl" href="' + encodeURI(m.f) + '" download="' + esc(m.f) + '"><span>Скачать .' + esc(ext) + ' ↓</span></a></div>' +
+    '<a class="dl" href="' + encodeURI(m.f) + '" download="' + esc(m.f) + '"><span>Нажми сюда</span></a></div>' +
     '<div class="links"><a href="' + esc(m.proj) + '" target="_blank" rel="noopener">Modrinth ↗</a>' + (m.src ? '<a href="' + esc(m.src) + '" target="_blank" rel="noopener">Исходный код ↗</a>' : "") + '</div>' +
   '</article>';
 }
@@ -1316,7 +1316,7 @@ function detailHTML(m, vi){
       '<div><span>Лицензия</span><b>' + esc(m.licId || m.lic) + '</b></div>' +
     '</div>' +
     '<div class="detail-actions">' +
-      '<a class="dl" id="detailDl" href="' + esc(versionHref(ver)) + '" download="' + esc(ver.f) + '"><span>Скачать .' + esc(ext) + ' ↓</span></a>' +
+      '<a class="dl" id="detailDl" href="' + esc(versionHref(ver)) + '" download="' + esc(ver.f) + '"><span>Нажми сюда</span></a>' +
       '<button class="save-inline' + (on ? ' is-saved' : '') + '" type="button" data-fav="' + esc(m.f) + '" aria-pressed="' + on + '" aria-label="' + lab + '" title="' + lab + '">' +
         '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="' + BOOKMARK_PATH + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
         '<span class="save-label">' + (on ? "Убрать из избранного" : "В избранное") + '</span>' +
@@ -1341,7 +1341,7 @@ function applyDetailVersion(m, idx){
   if (dl){
     dl.setAttribute("href", versionHref(ver));
     dl.setAttribute("download", ver.f);
-    var sp = dl.querySelector("span"); if (sp) sp.textContent = "Скачать ." + ext + " ↓";
+    var sp = dl.querySelector("span"); if (sp) sp.textContent = "Нажми сюда";
   }
   var opts = detailCardEl.querySelectorAll(".ver-opt");
   for (var j = 0; j < opts.length; j++){
