@@ -296,6 +296,25 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 Полный текст также в файле [`LICENSE-ISC.txt`](LICENSE-ISC.txt) (источник: https://github.com/imthosea/BadOptimizations/blob/main/LICENSE). Файл не изменялся.
 
+## Дополнительные моды (Fabric: 1.21.11, 1.20, 1.12.2)
+
+Моды, добавленные с официальными Fabric-сборками для Minecraft 1.21.11, 1.20 и 1.12.2. Актуальные файлы и дополнительные версии скачиваются с Modrinth CDN по ссылкам из окна выбора версии на странице.
+
+| Файл | Мод | Автор | Версия | Лицензия | Исходный код |
+|---|---|---|---|---|---|
+| `CustomSkinLoader_Universal-15.2.jar` | CustomSkinLoader | xfl03 | 15.2-Universal | GPL-3.0-only | https://github.com/xfl03/MCCustomSkinLoader |
+| `CraftPresence-2.7.1+26.4-fabric.jar` | CraftPresence | CDAGaming | 2.7.1+26.4-fabric | MIT | https://gitlab.com/CDAGaming/CraftPresence |
+| `UniLib-1.2.1+26.4-fabric.jar` | UniLib | CDAGaming | 1.2.1+26.4-fabric | MIT | https://gitlab.com/CDAGaming/UniLib/ |
+| `Ksyxis-1.4.6.jar` | Ksyxis | VidTu | 1.4.6 | MIT | https://github.com/VidTu/Ksyxis |
+| `NoExpensive-26.4.1-1.11.1.jar` | NoExpensive | Enaium | 26.4.1-1.11.1 | MIT | https://github.com/Enaium-FabricMC/NoExpensive |
+| `OneKeyMiner-26.4.1-1.10.2.jar` | One Key Miner | Enaium | 26.4.1-1.10.2 | Apache-2.0 | https://github.com/Enaium-FabricMC/OneKeyMiner |
+| `SpeedRunIGT-14.2+26.3.x.jar` | SpeedRunIGT | RedLime | 14.2+26.3.x | MIT | https://github.com/RedLime/SpeedRunIGT/ |
+| `norecipebook-4.4+26.4.jar` | NoRecipeBook | Grayray75 | 4.4+26.4 | LGPL-3.0-only | https://github.com/Grayray75/NoRecipeBook |
+| `mod-loading-screen-1.0.5.jar` | Mod Loading Screen | TakiSpl | 1.0.5 | MIT | https://github.com/Gaming32/mod-loading-screen |
+| `WindowsPriorityBoost-1.0.0.jar` | Windows Priority Boost | girlbossdev | 1.0.0 | MIT | https://github.com/girlbossdev/MinecraftMMCSS |
+| `thorough-keybindings-3.2.1+fabric-unobf.jar` | Thorough Keybindings | crazysmc | 3.2.1+fabric-unobf | MIT | https://github.com/crazysmc/thorough-keybindings |
+| `g1axcrystaloptimizer-1.0.7.jar` | G1ax Crystal Optimizer | tech.anupam | 1.0.7 | MIT | https://github.com/tech-anupam/G1ax-Crystal-Optimizer/ |
+
 ## Примечания
 
 - Minecraft — товарный знак Mojang Studios. Этот сайт не связан с Mojang Studios и Microsoft.

@@ -194,9 +194,9 @@ body.modal-open{overflow:hidden}
   <section class="hero" aria-labelledby="pageTitle">
     <p class="kicker">Моды, шейдеры и паки · Minecraft 26.4.1</p>
     <h1 id="pageTitle">СКАЧИВАЙ <span class="orange">НАПРЯМУЮ</span></h1>
-    <p class="sub">61 файл: моды, шейдеры и ресурс-паки с открытыми лицензиями — MIT, LGPL, BSD, GPL, AGPL, MPL, Apache, ISC, Unlicense и CC BY-NC-SA. Файлы лежат прямо на этом сайте: нажимаешь «Скачать» — загрузка начинается сразу, без переходов на другие ресурсы.</p>
+    <p class="sub">73 файла: моды, шейдеры и ресурс-паки с открытыми лицензиями — MIT, LGPL, BSD, GPL, AGPL, MPL, Apache, ISC, Unlicense и CC BY-NC-SA. Актуальные файлы лежат прямо на этом сайте, а дополнительные версии 1.21.11, 1.20 и 1.12.2 скачиваются напрямую с официального Modrinth CDN.</p>
     <ul class="facts">
-      <li>61 файл</li>
+      <li>73 файла</li>
       <li>Контрольные суммы SHA-1 сверены</li>
       <li>Только открытые лицензии</li>
     </ul>
@@ -205,7 +205,7 @@ body.modal-open{overflow:hidden}
   <section class="section" id="files" aria-labelledby="filesTitle">
     <div class="sec-head">
       <h2 class="sec-title" id="filesTitle">ФАЙЛЫ <span style="color:var(--orange)">МОДОВ</span></h2>
-      <p class="sec-note">Моды — для Fabric 26.4.1 (если мод пока поддерживает другую версию, она указана в его карточке), шейдеры — для Iris или OptiFine, ресурс-паки — для 26.4.1. Нажмите «Скачать» — файл загрузится с этого сайта, а закладка в углу карточки добавит его в избранное.</p>
+      <p class="sec-note">Моды — для Fabric 26.4.1 (если мод пока поддерживает другую версию, она указана в его карточке), шейдеры — для Iris или OptiFine, ресурс-паки — для 26.4.1. Нажмите «Нажми сюда» в карточке — откроется окно с описанием и выбором версии; выберите версию и нажмите «Нажми сюда» ещё раз, чтобы скачать файл.</p>
     </div>
     <div class="toolbar">
       <label class="search">
@@ -457,7 +457,43 @@ var FILES = [
     proj:"https://modrinth.com/mod/emi", src:"https://github.com/emilyploszaj/emi/" },
   { n:"YetAnotherConfigLib (YACL)", a:"isxander", f:"yet_another_config_lib_v3-3.8.2+1.21.1-fabric.jar", v:"3.8.2+1.21.1-fabric", lic:"LGPL-3.0+", licId:"LGPL-3.0-or-later", s:1131265,
     d:"Современная библиотека настроек для Fabric-модов. Нужна, например, для Debugify и других модов на YACL.",
-    proj:"https://modrinth.com/mod/yacl", src:"https://github.com/isXander/YetAnotherConfigLib" }
+    proj:"https://modrinth.com/mod/yacl", src:"https://github.com/isXander/YetAnotherConfigLib" },
+  { n:"CustomSkinLoader", a:"xfl03", f:"CustomSkinLoader_Universal-15.2.jar", v:"15.2-Universal", lic:"GPL-3.0", licId:"GPL-3.0-only", s:224975, u:"https://cdn.modrinth.com/data/idMHQ4n2/versions/MIqTJrm5/CustomSkinLoader_Universal-15.2.jar", g:"Fabric · 26.4.1",
+    d:"Загружает скины, плащи и текстуры элитр с онлайн-сервисов или локальных файлов — одна универсальная сборка для разных версий Minecraft.",
+    proj:"https://modrinth.com/mod/customskinloader", src:"https://github.com/xfl03/MCCustomSkinLoader" },
+  { n:"CraftPresence", a:"CDAGaming", f:"CraftPresence-2.7.1+26.4-fabric.jar", v:"2.7.1+26.4-fabric", lic:"MIT", licId:"MIT", s:1477081, u:"https://cdn.modrinth.com/data/DFqQfIBR/versions/Ph4mzDqM/CraftPresence-2.7.1%2B26.4-fabric.jar", g:"Fabric · 26.4.1",
+    d:"Показывает в Discord, во что вы играете: статус Rich Presence можно оформить под себя — с иконкой, текстом и временем игры.",
+    proj:"https://modrinth.com/mod/craftpresence", src:"https://gitlab.com/CDAGaming/CraftPresence", req:"Требует UniLib — он есть на этом сайте." },
+  { n:"UniLib", a:"CDAGaming", f:"UniLib-1.2.1+26.4-fabric.jar", v:"1.2.1+26.4-fabric", lic:"MIT", licId:"MIT", s:1763098, u:"https://cdn.modrinth.com/data/nT86WUER/versions/fUwq4pLx/UniLib-1.2.1%2B26.4-fabric.jar", g:"Fabric · 26.4.1",
+    d:"Библиотека утилит для Fabric и Quilt, рассчитанная на множество версий Minecraft. Нужна для работы CraftPresence.",
+    proj:"https://modrinth.com/mod/unilib", src:"https://gitlab.com/CDAGaming/UniLib/" },
+  { n:"Ksyxis", a:"VidTu", f:"Ksyxis-1.4.6.jar", v:"1.4.6", lic:"MIT", licId:"MIT", s:23873, u:"https://cdn.modrinth.com/data/2ecVyZ49/versions/kzLBJQLn/Ksyxis-1.4.6.jar", g:"Fabric · 26.4.1",
+    d:"Ускоряет загрузку мира, убирая лишние спавн-чанки вокруг точки появления — полезно для слабых ПК и больших сборок.",
+    proj:"https://modrinth.com/mod/ksyxis", src:"https://github.com/VidTu/Ksyxis" },
+  { n:"NoExpensive", a:"Enaium", f:"NoExpensive-26.4.1-1.11.1.jar", v:"26.4.1-1.11.1", lic:"MIT", licId:"MIT", s:46505, u:"https://cdn.modrinth.com/data/2nz0kJ1N/versions/F5iWtKFB/NoExpensive-26.4.1-1.11.1.jar", g:"Fabric · 26.4.1",
+    d:"Убирает ограничение «Слишком дорого» в наковальне и позволяет совмещать любые зачарования.",
+    proj:"https://modrinth.com/mod/noexpensive", src:"https://github.com/Enaium-FabricMC/NoExpensive" },
+  { n:"One Key Miner", a:"Enaium", f:"OneKeyMiner-26.4.1-1.10.2.jar", v:"26.4.1-1.10.2", lic:"Apache-2.0", licId:"Apache-2.0", s:210991, u:"https://cdn.modrinth.com/data/MxjO3Kkh/versions/gC6ybkhg/OneKeyMiner-26.4.1-1.10.2.jar", g:"Fabric · 26.4.1",
+    d:"Позволяет одним инструментом разрушить соседние блоки того же типа — например, сразу целую жилу руды; по умолчанию — при приседании.",
+    proj:"https://modrinth.com/mod/onekeyminer", src:"https://github.com/Enaium-FabricMC/OneKeyMiner" },
+  { n:"SpeedRunIGT", a:"RedLime", f:"SpeedRunIGT-14.2+26.3.x.jar", v:"14.2+26.3.x", lic:"MIT", licId:"MIT", s:1089071, u:"https://cdn.modrinth.com/data/jnkd7LkJ/versions/aRSvogJS/SpeedRunIGT-14.2%2B26.3.x.jar", g:"Fabric · 26.3",
+    d:"Показывает на экране таймеры RTA и IGT для спидранов Minecraft.",
+    proj:"https://modrinth.com/mod/speedrunigt", src:"https://github.com/RedLime/SpeedRunIGT/" },
+  { n:"NoRecipeBook", a:"Grayray75", f:"norecipebook-4.4+26.4.jar", v:"4.4+26.4", lic:"LGPL-3.0", licId:"LGPL-3.0-only", s:9934, u:"https://cdn.modrinth.com/data/TvL1V8O5/versions/42l5kaj9/norecipebook-4.4%2B26.4.jar", g:"Fabric · 26.4.1",
+    d:"Убирает кнопку книги рецептов из инвентаря — меньше лишних элементов на экране.",
+    proj:"https://modrinth.com/mod/norecipebook", src:"https://github.com/Grayray75/NoRecipeBook" },
+  { n:"Mod Loading Screen", a:"TakiSpl", f:"mod-loading-screen-1.0.5.jar", v:"1.0.5", lic:"MIT", licId:"MIT", s:1288845, u:"https://cdn.modrinth.com/data/xAGJ6rQS/versions/dHmCqlFI/mod-loading-screen-1.0.5.jar", g:"Fabric · 26.3",
+    d:"Продвинутый экран загрузки: показывает прогресс загрузки модов и этапов запуска.",
+    proj:"https://modrinth.com/mod/mod-loading-screen", src:"https://github.com/Gaming32/mod-loading-screen" },
+  { n:"Windows Priority Boost", a:"girlbossdev", f:"WindowsPriorityBoost-1.0.0.jar", v:"1.0.0", lic:"MIT", licId:"MIT", s:3130093, u:"https://cdn.modrinth.com/data/7ZoK90Xo/versions/ZKOItDNB/WindowsPriorityBoost-1.0.0.jar", g:"Fabric · 26.4",
+    d:"Регистрирует поток Minecraft в Windows как игровой (MMCSS), чтобы повысить приоритет и сделать игру плавнее при работе в фоне.",
+    proj:"https://modrinth.com/mod/windows-priority-boost", src:"https://github.com/girlbossdev/MinecraftMMCSS" },
+  { n:"Thorough Keybindings", a:"crazysmc", f:"thorough-keybindings-3.2.1+fabric-unobf.jar", v:"3.2.1+fabric-unobf", lic:"MIT", licId:"MIT", s:63679, u:"https://cdn.modrinth.com/data/X7gTlDx5/versions/VpQynFvX/thorough-keybindings-3.2.1%2Bfabric-unobf.jar", g:"Fabric · 26.3",
+    d:"Позволяет переназначать почти любые клавиши Minecraft, включая F3, Esc, Shift, Ctrl и Alt.",
+    proj:"https://modrinth.com/mod/thorough-keybindings", src:"https://github.com/crazysmc/thorough-keybindings" },
+  { n:"G1ax Crystal Optimizer", a:"tech.anupam", f:"g1axcrystaloptimizer-1.0.7.jar", v:"1.0.7", lic:"MIT", licId:"MIT", s:71263, u:"https://cdn.modrinth.com/data/Xqnzyc08/versions/GPQEdY4G/g1axcrystaloptimizer-1.0.7.jar", g:"Fabric · 26.3",
+    d:"Снижает клиентскую задержку при установке и разрушении кристаллов Края — быстрее и плавнее в Crystal PvP.",
+    proj:"https://modrinth.com/mod/g1axcrystaloptimizer", src:"https://github.com/tech-anupam/G1ax-Crystal-Optimizer/" }
 ];
 
 /* обновление файлов до актуальных версий под Minecraft 26.4.1 (и максимально свежие доступные для остальных) */
@@ -583,7 +619,19 @@ var VERSION_OPTIONS = {
 "particlerain-4.0.5+26.4-fabric.jar": [{"v":"v4.0.5+1.21.11-fabric","f":"particlerain-4.0.5+1.21.11-fabric.jar","s":630044,"u":"https://cdn.modrinth.com/data/nrikgvxm/versions/UZRblSoq/particlerain-4.0.5%2B1.21.11-fabric.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"v4.0.5+1.20.1-fabric","f":"particlerain-4.0.5+1.20.1-fabric.jar","s":630683,"u":"https://cdn.modrinth.com/data/nrikgvxm/versions/5y4iCKXf/particlerain-4.0.5%2B1.20.1-fabric.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"}],
 "BadOptimizations-3.0.2-26.1-4.jar": [{"v":"3.0.1","f":"BadOptimizations-3.0.1-1.21.10-11.jar","s":130191,"u":"https://cdn.modrinth.com/data/g96Z4WVZ/versions/v0MMPMmh/BadOptimizations-3.0.1-1.21.10-11.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"3.0.1","f":"BadOptimizations-3.0.1-1.20.1.jar","s":444649,"u":"https://cdn.modrinth.com/data/g96Z4WVZ/versions/o0bSalN4/BadOptimizations-3.0.1-1.20.1.jar","g":"Fabric · 1.20.1","lab":"1.20.1 · Fabric"}],
 "emi-1.1.24+1.21.1+fabric.jar": [{"v":"1.0.3+1.20+fabric","f":"emi-1.0.3+1.20+fabric.jar","s":935720,"u":"https://cdn.modrinth.com/data/fRiHVvU7/versions/7DxyV3hH/emi-1.0.3%2B1.20%2Bfabric.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"}],
-"yet_another_config_lib_v3-3.9.12+26.4-fabric.jar": [{"v":"3.8.2+1.21.11-fabric","f":"yet_another_config_lib_v3-3.8.2+1.21.11-fabric.jar","s":1126948,"u":"https://cdn.modrinth.com/data/1eAoo2KR/versions/pHWDw3Vc/yet_another_config_lib_v3-3.8.2%2B1.21.11-fabric.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"3.2.2+1.20-fabric","f":"yet-another-config-lib-fabric-3.2.2+1.20.jar","s":981831,"u":"https://cdn.modrinth.com/data/1eAoo2KR/versions/DretS191/yet-another-config-lib-fabric-3.2.2%2B1.20.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"}]
+"yet_another_config_lib_v3-3.9.12+26.4-fabric.jar": [{"v":"3.8.2+1.21.11-fabric","f":"yet_another_config_lib_v3-3.8.2+1.21.11-fabric.jar","s":1126948,"u":"https://cdn.modrinth.com/data/1eAoo2KR/versions/pHWDw3Vc/yet_another_config_lib_v3-3.8.2%2B1.21.11-fabric.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"3.2.2+1.20-fabric","f":"yet-another-config-lib-fabric-3.2.2+1.20.jar","s":981831,"u":"https://cdn.modrinth.com/data/1eAoo2KR/versions/DretS191/yet-another-config-lib-fabric-3.2.2%2B1.20.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"}],
+"CustomSkinLoader_Universal-15.2.jar": [{"v":"15.2-Universal","f":"CustomSkinLoader_Universal-15.2.jar","s":224975,"u":"https://cdn.modrinth.com/data/idMHQ4n2/versions/MIqTJrm5/CustomSkinLoader_Universal-15.2.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"15.2-Universal","f":"CustomSkinLoader_Universal-15.2.jar","s":224975,"u":"https://cdn.modrinth.com/data/idMHQ4n2/versions/MIqTJrm5/CustomSkinLoader_Universal-15.2.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"},{"v":"15.2-Universal","f":"CustomSkinLoader_Universal-15.2.jar","s":224975,"u":"https://cdn.modrinth.com/data/idMHQ4n2/versions/MIqTJrm5/CustomSkinLoader_Universal-15.2.jar","g":"Fabric · 1.12.2","lab":"1.12.2 · Fabric"}],
+"CraftPresence-2.7.1+26.4-fabric.jar": [{"v":"2.7.1+1.21.11-fabric","f":"CraftPresence-2.7.1+1.21.11-fabric.jar","s":1458204,"u":"https://cdn.modrinth.com/data/DFqQfIBR/versions/E0OvDYn8/CraftPresence-2.7.1%2B1.21.11-fabric.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"2.7.1+1.20.1-fabric","f":"CraftPresence-2.7.1+1.20.1-fabric.jar","s":1385099,"u":"https://cdn.modrinth.com/data/DFqQfIBR/versions/e238xhtt/CraftPresence-2.7.1%2B1.20.1-fabric.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"},{"v":"2.7.1+1.12.2-fabric","f":"CraftPresence-2.7.1+1.12.2-fabric.jar","s":1357874,"u":"https://cdn.modrinth.com/data/DFqQfIBR/versions/4HhatC1C/CraftPresence-2.7.1%2B1.12.2-fabric.jar","g":"Fabric · 1.12.2","lab":"1.12.2 · Fabric"}],
+"UniLib-1.2.1+26.4-fabric.jar": [{"v":"1.2.1+1.21.11-fabric","f":"UniLib-1.2.1+1.21.11-fabric.jar","s":1859600,"u":"https://cdn.modrinth.com/data/nT86WUER/versions/2wvZasyj/UniLib-1.2.1%2B1.21.11-fabric.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"1.2.1+1.20.1-fabric","f":"UniLib-1.2.1+1.20.1-fabric.jar","s":1742957,"u":"https://cdn.modrinth.com/data/nT86WUER/versions/vas9vRxH/UniLib-1.2.1%2B1.20.1-fabric.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"},{"v":"1.2.1+1.12.2-fabric","f":"UniLib-1.2.1+1.12.2-fabric.jar","s":1692458,"u":"https://cdn.modrinth.com/data/nT86WUER/versions/YljTAyfb/UniLib-1.2.1%2B1.12.2-fabric.jar","g":"Fabric · 1.12.2","lab":"1.12.2 · Fabric"}],
+"Ksyxis-1.4.6.jar": [{"v":"1.4.6","f":"Ksyxis-1.4.6.jar","s":23873,"u":"https://cdn.modrinth.com/data/2ecVyZ49/versions/kzLBJQLn/Ksyxis-1.4.6.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"1.4.6","f":"Ksyxis-1.4.6.jar","s":23873,"u":"https://cdn.modrinth.com/data/2ecVyZ49/versions/kzLBJQLn/Ksyxis-1.4.6.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"},{"v":"1.4.6","f":"Ksyxis-1.4.6.jar","s":23873,"u":"https://cdn.modrinth.com/data/2ecVyZ49/versions/kzLBJQLn/Ksyxis-1.4.6.jar","g":"Fabric · 1.12.2","lab":"1.12.2 · Fabric"}],
+"NoExpensive-26.4.1-1.11.1.jar": [{"v":"1.21.11-1.11.1","f":"NoExpensive-1.21.11-1.11.1.jar","s":46681,"u":"https://cdn.modrinth.com/data/2nz0kJ1N/versions/ochA5V74/NoExpensive-1.21.11-1.11.1.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"1.20-1.6.2","f":"NE-1.20-1.6.2.jar","s":36821,"u":"https://cdn.modrinth.com/data/2nz0kJ1N/versions/fudL9o0B/NE-1.20-1.6.2.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"},{"v":"1.12.2-1.11.0","f":"NoExpensive-1.12.2-1.11.0.jar","s":47009,"u":"https://cdn.modrinth.com/data/2nz0kJ1N/versions/75jsQVVb/NoExpensive-1.12.2-1.11.0.jar","g":"Fabric · 1.12.2","lab":"1.12.2 · Fabric"}],
+"OneKeyMiner-26.4.1-1.10.2.jar": [{"v":"1.21.11-1.10.2","f":"OneKeyMiner-1.21.11-1.10.2.jar","s":211942,"u":"https://cdn.modrinth.com/data/MxjO3Kkh/versions/OnyoTZdX/OneKeyMiner-1.21.11-1.10.2.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"1.20.1-1.6.0","f":"OKM-1.20.1-1.6.0.jar","s":202610,"u":"https://cdn.modrinth.com/data/MxjO3Kkh/versions/BcHKsNQO/OKM-1.20.1-1.6.0.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"},{"v":"1.12.2-1.10.1","f":"OneKeyMiner-1.12.2-1.10.1.jar","s":207636,"u":"https://cdn.modrinth.com/data/MxjO3Kkh/versions/loQUiSEb/OneKeyMiner-1.12.2-1.10.1.jar","g":"Fabric · 1.12.2","lab":"1.12.2 · Fabric"}],
+"SpeedRunIGT-14.2+26.3.x.jar": [{"v":"14.2+1.21.11","f":"SpeedRunIGT-14.2+1.21.11.jar","s":1091323,"u":"https://cdn.modrinth.com/data/jnkd7LkJ/versions/pRgcKfd4/SpeedRunIGT-14.2%2B1.21.11.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"13.6+1.20","f":"SpeedRunIGT-13.6+1.20.jar","s":864370,"u":"https://cdn.modrinth.com/data/jnkd7LkJ/versions/kEEGkXk9/SpeedRunIGT-13.6%2B1.20.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"},{"v":"14.2+1.12.2","f":"SpeedRunIGT-14.2+1.12.2.jar","s":399303,"u":"https://cdn.modrinth.com/data/jnkd7LkJ/versions/dZzuqGwe/SpeedRunIGT-14.2%2B1.12.2.jar","g":"Fabric · 1.12.2","lab":"1.12.2 · Fabric"}],
+"norecipebook-4.4+26.4.jar": [{"v":"3.12+1.21.11","f":"norecipebook-3.12+1.21.11.jar","s":12478,"u":"https://cdn.modrinth.com/data/TvL1V8O5/versions/mrNiiO1w/norecipebook-3.12%2B1.21.11.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"2.4+1.20","f":"norecipebook-2.4+1.20.1.jar","s":12763,"u":"https://cdn.modrinth.com/data/TvL1V8O5/versions/zsATCGJk/norecipebook-2.4%2B1.20.1.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"},{"v":"2.4+1.12","f":"norecipebook-2.4+1.12.2.jar","s":12459,"u":"https://cdn.modrinth.com/data/TvL1V8O5/versions/CgZPhP0j/norecipebook-2.4%2B1.12.2.jar","g":"Fabric · 1.12.2","lab":"1.12.2 · Fabric"}],
+"mod-loading-screen-1.0.5.jar": [{"v":"1.0.5","f":"mod-loading-screen-1.0.5.jar","s":1288845,"u":"https://cdn.modrinth.com/data/xAGJ6rQS/versions/dHmCqlFI/mod-loading-screen-1.0.5.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"1.0.5","f":"mod-loading-screen-1.0.5.jar","s":1288845,"u":"https://cdn.modrinth.com/data/xAGJ6rQS/versions/dHmCqlFI/mod-loading-screen-1.0.5.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"},{"v":"1.0.5","f":"mod-loading-screen-1.0.5.jar","s":1288845,"u":"https://cdn.modrinth.com/data/xAGJ6rQS/versions/dHmCqlFI/mod-loading-screen-1.0.5.jar","g":"Fabric · 1.12.2","lab":"1.12.2 · Fabric"}],
+"WindowsPriorityBoost-1.0.0.jar": [{"v":"1.0.0","f":"WindowsPriorityBoost-1.0.0.jar","s":3130093,"u":"https://cdn.modrinth.com/data/7ZoK90Xo/versions/ZKOItDNB/WindowsPriorityBoost-1.0.0.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"1.0.0","f":"WindowsPriorityBoost-1.0.0.jar","s":3130093,"u":"https://cdn.modrinth.com/data/7ZoK90Xo/versions/ZKOItDNB/WindowsPriorityBoost-1.0.0.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"},{"v":"1.0.0","f":"WindowsPriorityBoost-1.0.0.jar","s":3130093,"u":"https://cdn.modrinth.com/data/7ZoK90Xo/versions/ZKOItDNB/WindowsPriorityBoost-1.0.0.jar","g":"Fabric · 1.12.2","lab":"1.12.2 · Fabric"}],
+"thorough-keybindings-3.2.1+fabric-unobf.jar": [{"v":"3.1.1+fabric","f":"thorough-keybindings-3.1.1+fabric.jar","s":553298,"u":"https://cdn.modrinth.com/data/X7gTlDx5/versions/iskINbo9/thorough-keybindings-3.1.1%2Bfabric.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"3.1.1+fabric","f":"thorough-keybindings-3.1.1+fabric.jar","s":553298,"u":"https://cdn.modrinth.com/data/X7gTlDx5/versions/iskINbo9/thorough-keybindings-3.1.1%2Bfabric.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"},{"v":"1.2.0+1.12","f":"thorough-keybindings-1.2.0+1.12.jar","s":37025,"u":"https://cdn.modrinth.com/data/X7gTlDx5/versions/xaWfuv5x/thorough-keybindings-1.2.0%2B1.12.jar","g":"Fabric · 1.12.2","lab":"1.12.2 · Fabric"}],
+"g1axcrystaloptimizer-1.0.7.jar": [{"v":"1.0.7","f":"g1axcrystaloptimizer-1.0.7.jar","s":72449,"u":"https://cdn.modrinth.com/data/Xqnzyc08/versions/czOZFZO8/g1axcrystaloptimizer-1.0.7.jar","g":"Fabric · 1.21.11","lab":"1.21.11 · Fabric"},{"v":"1.0.7","f":"g1axcrystaloptimizer-1.0.7.jar","s":72449,"u":"https://cdn.modrinth.com/data/Xqnzyc08/versions/czOZFZO8/g1axcrystaloptimizer-1.0.7.jar","g":"Fabric · 1.20","lab":"1.20 · Fabric"},{"v":"1.0.5","f":"g1axcrystaloptimizer-1.0.5 mc26.2.x .jar","s":70735,"u":"https://cdn.modrinth.com/data/Xqnzyc08/versions/y9wRc5Jl/g1axcrystaloptimizer-1.0.5%20mc26.2.x%20.jar","g":"Fabric · 1.12.2","lab":"1.12.2 · Fabric"}]
 };
 FILES.forEach(function(m){
   var u = FILE_UPDATES[m.f];
@@ -593,7 +641,7 @@ FILES.forEach(function(m){
     if (u[2]) m.s = u[2];
     if (u[3]) m.g = u[3];
   }
-  var cur = { f: m.f, v: m.v, s: m.s, g: m.g || "" };
+  var cur = { f: m.f, v: m.v, s: m.s, g: m.g || "", u: m.u || "" };
   var extra = (typeof VERSION_OPTIONS !== "undefined" && VERSION_OPTIONS[m.f]) ? VERSION_OPTIONS[m.f] : [];
   m.versions = [cur].concat(extra);
 });
