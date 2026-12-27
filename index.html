@@ -1191,7 +1191,7 @@ document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !det
 window.addEventListener("hashchange", route);
 route();
 
-/* ---------- фон: летающие блоки — дёрн, алмазный блок и плачущий обсидиан ---------- */
+/* ---------- фон: летающие блоки — дёрн, бедрок и плачущий обсидиан ---------- */
 (function(){
   var canvas = document.getElementById("bg");
   if (!canvas || !canvas.getContext) return;
@@ -1244,21 +1244,26 @@ route();
       return c;
     }
 
-    // алмазный блок: гранёный бирюзовый куб с бликами
-    var diaPal = ["#0b5878", "#0d7496", "#0e93b8", "#12b3d6", "#22cff0", "#5ce3fa", "#a6f1ff", "#e6fcff"];
-    var diaA = valueNoise(3111, 4), diaB = valueNoise(3112, 8), rD = rand(303);
-    var diamond = makeCanvas(16), gD = diamond.getContext("2d");
-    for (var diy = 0; diy < 16; diy++) for (var dix = 0; dix < 16; dix++){
-      var dv = 0.42 + 0.22 * diaA(dix / 4, diy / 4) + 0.16 * diaB(dix / 8, diy / 8);
-      var diag = (dix + diy) % 8;
-      if (diag === 0) dv += 0.2; else if (diag === 1) dv += 0.1; else if (diag === 4) dv -= 0.12;
-      if (dix === 0 || diy === 0) dv += 0.16;
-      if (dix === 15 || diy === 15) dv -= 0.28;
-      if (dix === 1 || diy === 1) dv += 0.08;
-      dv += (rD() - 0.5) * 0.05;
-      px(gD, dix, diy, diaPal[Math.floor(Math.max(0, Math.min(0.999, dv)) * diaPal.length)]);
+    // бедрок: серые глыбы с трещинами
+    var bedPal = ["#131315", "#1c1c1f", "#27272b", "#333338", "#404046", "#4f4f56", "#616168", "#75757d", "#8c8c94"];
+    var bedA = valueNoise(2111, 4), bedB = valueNoise(2112, 8), r2 = rand(202);
+    var bedrock = makeCanvas(16), gb = bedrock.getContext("2d");
+    for (var by = 0; by < 16; by++) for (var bx = 0; bx < 16; bx++){
+      var bv = 0.68 * bedA(bx / 4, by / 4) + 0.32 * bedB(bx / 8, by / 8);
+      bv = 0.5 + (bv - 0.5) * 1.55 + (r2() - 0.5) * 0.16;
+      px(gb, bx, by, bedPal[Math.floor(Math.max(0, Math.min(0.999, bv)) * bedPal.length)]);
     }
-    px(gD, 3, 2, "#ffffff"); px(gD, 2, 3, "#ffffff"); px(gD, 11, 6, "#e6fcff"); px(gD, 6, 12, "#e6fcff"); px(gD, 13, 11, "#a6f1ff");
+    function crack(x0, y0, steps, dir, seed){
+      var rr = rand(seed), cx = x0, cy = y0;
+      for (var i = 0; i < steps; i++){
+        var wx = ((cx % 16) + 16) % 16, wy = ((cy % 16) + 16) % 16;
+        px(gb, wx, wy, "#0c0c0f");
+        if (rr() < 0.45) px(gb, (wx + 1) % 16, wy, "#77777f");
+        if (rr() < 0.55) cx += dir; else cy += 1;
+      }
+    }
+    crack(2, 2, 8, 1, 411); crack(9, 1, 7, -1, 412); crack(1, 10, 7, 1, 413); crack(11, 9, 6, 1, 414);
+    px(gb, 5, 6, "#9a9aa2"); px(gb, 12, 12, "#8f8f97"); px(gb, 3, 14, "#7c7c84"); px(gb, 14, 4, "#888890");
 
     // плачущий обсидиан: тёмное стекло с малиново-фиолетовыми «слезами»
     var cryPal = ["#0b0716", "#100a20", "#160e2b", "#1e133b", "#2a1a52", "#3c2373", "#5a2fa8", "#8a3fe0", "#d24cff", "#ff7af0"];
@@ -1281,7 +1286,7 @@ route();
     px(gC, 6, 6, "#ffd0fb"); px(gC, 12, 8, "#ffd0fb"); px(gC, 4, 13, "#ffd0fb"); px(gC, 15, 13, "#c084ff");
 
     TEX.grass = { top: grassTop, left: grassSide(111), right: grassSide(121) };
-    TEX.diamond = { top: diamond, left: diamond, right: diamond };
+    TEX.bedrock = { top: bedrock, left: bedrock, right: bedrock };
     TEX.crying = { top: crying, left: crying, right: crying };
   }
 
@@ -1302,15 +1307,15 @@ route();
     var all = [
       ["grass", .90, .14, 1.05, .9, 1.1],
       ["crying", .76, .31, .62, .72, .8],
-      ["diamond", .945, .53, .82, .78, 1.0],
+      ["bedrock", .945, .53, .82, .78, 1.0],
       ["grass", .69, .74, .85, .8, 1.05],
-      ["diamond", .85, .88, .58, .55, .75],
+      ["bedrock", .85, .88, .58, .55, .75],
       ["crying", .60, .12, .5, .55, .7],
-      ["diamond", .06, .20, .78, .48, .65],
+      ["bedrock", .06, .20, .78, .48, .65],
       ["crying", .035, .76, .85, .6, .8],
       ["grass", .20, .95, .62, .42, .6],
       ["crying", .37, .58, .45, .4, .55],
-      ["diamond", .47, .94, .55, .4, .6],
+      ["bedrock", .47, .94, .55, .4, .6],
       ["grass", .985, .36, .48, .5, .7]
     ];
     var list = small ? all.slice(0, 7) : all;
