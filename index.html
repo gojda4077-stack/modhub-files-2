@@ -233,7 +233,7 @@ body.modal-open{overflow:hidden}
       <article class="step">
         <div class="step-num">02</div>
         <h3>Скачайте нужные .jar</h3>
-        <p>Нажмите на надпись «Нажми сюда» в карточке мода — файл сохранится с этого сайта. Один мод — один файл, ничего распаковывать не нужно.</p>
+        <p>Нажмите на надпись «Нажми сюда» в карточке мода — откроется окно с описанием и выбором версии. Выберите нужную версию и снова нажмите «Нажми сюда», чтобы скачать файл.</p>
       </article>
       <article class="step">
         <div class="step-num">03</div>
@@ -1213,7 +1213,7 @@ function cardHTML(m){
     '<p class="desc">' + esc(m.d) + '</p>' +
     (m.req ? '<p class="req">' + esc(m.req).replace("официальной странице Modrinth", '<a href="' + esc(m.reqUrl) + '" target="_blank" rel="noopener">официальной странице Modrinth ↗</a>') + '</p>' : "") +
     '<div class="foot"><span class="size">' + kb + ' · .' + esc(ext) + '</span>' +
-    '<a class="dl" href="' + encodeURI(m.f) + '" download="' + esc(m.f) + '"><span>Нажми сюда</span></a></div>' +
+    '<a class="dl" href="#mod=' + encodeURIComponent(m.f) + '"><span>Нажми сюда</span></a></div>' +
     '<div class="links"><a href="' + esc(m.proj) + '" target="_blank" rel="noopener">Modrinth ↗</a>' + (m.src ? '<a href="' + esc(m.src) + '" target="_blank" rel="noopener">Исходный код ↗</a>' : "") + '</div>' +
   '</article>';
 }
