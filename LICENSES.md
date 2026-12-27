@@ -334,6 +334,54 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 | `mobhealthbar-fabric-26.2-1.1.0.jar` | MobHealthBar | hooneybAdgers | 1.1.0+26.2-fabric | MIT | https://github.com/fmpapierz/Health-Bar-Display |
 | `storagebox-1.4.9-26.3.jar` | StorageBox for Fabric | pitan76 | 1.4.9-26.3 | MIT | https://github.com/PTOM76/storagebox-fabric |
 | `nightvision-fabric+26.2.jar` | NIGHT VISION HOTKEY | hooneybAdgers | 1.0.0+26.2-fabric | MIT | https://github.com/fmpapierz/BetterNightVision |
+
+## Шейдеры и ресурс-паки (дополнительные)
+
+Шейдеры и ресурс-паки с открытыми лицензиями. Актуальные версии и дополнительные варианты скачиваются с Modrinth CDN по ссылкам из окна выбора версии на странице.
+
+| Файл | Шейдер / пак | Автор | Версия | Лицензия | Исходный код |
+|---|---|---|---|---|---|
+| `miniature-shader-2.19.zip` | Miniature Shader (шейдер) | ukrech | 2.19 | MIT | https://github.com/mateuskreuch/minecraft-miniature-shader |
+| `VanillAA.zip` | VanillAA (шейдер) | vriska | 1.3 | MPL-2.0 | https://github.com/leo60228/VanillAA-Shaders |
+| `Bloop-1.8.0-Alpha-3.zip` | Bloop Shaders (шейдер) | espen96 | 1.8.0-Alpha-3 | CC-BY-NC-SA-4.0 | страница Modrinth |
+| `§lE-LITE shaders 5.1.5.zip` | E-LITE shaders (MakeUp edit) (шейдер) | Entokito | ELT515 | LGPL-3.0-or-later | https://github.com/EntokitoDezonze/E-LITE-shaders |
+| `Body Camera Shader - V1.6.2.zip` | Body Camera (шейдер) | LoLip_p | 1.6.2 | CC-BY-4.0 | страница Modrinth |
+| `RenderPearl v2.8.0-beta.4.zip` | RenderPearl (шейдер) | Luracasmus | 2.8.0-beta.4 | MIT | https://github.com/Luracasmus/renderpearl |
+| `Arc_v0.15.2.zip` | Arc (шейдер) | Null | 0.15.2 | MIT | https://github.com/Null-MC/Arc-Shader |
+| `Pixel-Perfect-1-5-2a.zip` | Pixel Perfect (шейдер) | epcr | 1.5.2 | LGPL-3.0-or-later | https://github.com/kolgushev/Pixel-Perfect-B |
+| `Cursed Fog - V1.0.10.zip` | Cursed Fog (шейдер) | LoLip_p | 1.0.10 | CC-BY-4.0 | страница Modrinth |
+| `Builder's QOL Shaders V2.11.0.zip` | Builder's QOL Shaders (шейдер) | Builderb0y | 2.11.0 | CC-BY-NC-4.0 | страница Modrinth |
+| `BVS - Best Vanilla Shader 1.9.3.zip` | BVS - Best Vanilla Shader (шейдер) | LoLip_p | 1.9.3 | CC-BY-4.0 | страница Modrinth |
+| `CTR-VCR_v1.4.5.zip` | CTR VCR (шейдер) | millennIumAMbiguity | v1.4.5 | Apache-2.0 | https://github.com/millennIumAMbiguity/ctrvcr |
+| `Ebin-Resurrected-v1.5.6.zip` | Ebin Resurrected (шейдер) | jbritain | 1.5.6 | AGPL-3.0-only | https://github.com/jbritain/Ebin-Shaders-Resurrected |
+| `Glimmer-v1.5.3.zip` | Glimmer (шейдер) | jbritain | 1.5.3 | MIT | https://github.com/jbritain/glimmer-shaders/ |
+| `flashlight-shader.zip` | Flashlight Shader (шейдер) | GN | 1.0.0 | Apache-2.0 | https://github.com/lua-gods/flashlight-iris-shader/ |
+| `EclipseShaders.zip` | Eclipse (шейдер) | gamerbenyt | 1.0 | CC-BY-4.0 | страница Modrinth |
+| `Alpha Piscium v2.0.0-Beta1.zip` | Alpha Piscium (шейдер) | Luna5ama | 2.0.0-Beta1 | GPL-3.0-only | https://github.com/Luna5ama/Alpha-Piscium |
+| `musk_rose_shaders-4.1.zip` | Musk Rose Shaders (шейдер) | Rin | 4.1 | CC0-1.0 | https://github.com/Rinloid/musk_rose_je |
+| `TrueLightFX Lite v5.7.zip` | TrueLightFX Lite (шейдер) | OGCRAFTNET_ | v5.7 | MIT | https://github.com/OGCRAFTNET/TrueLightFX-Lite |
+| `春 v2 261019.zip` | Spring Shaders (Chun) (шейдер) | ZYPanDa | 261019 | CC-BY-NC-SA-4.0 | https://github.com/gjshiwoa/spring-shaders |
+| `SodiumTranslations.zip` | Translations for Sodium (ресурс-пак) | robotkoer | v9.6.0 | CC0-1.0 | https://github.com/Madis0/sodium-fabric-translations |
+| `ChatReportingHelper.zip` | Chat Reporting Helper (ресурс-пак) | robotkoer | 8.4 | MIT | https://github.com/Fabulously-Optimized/fabulously-optimized/tree/main/Resource%20Packs/Chat%20Reporting%20Helper |
+| `EvenBetterEnchants_v3_1.21.5+.zip` | Even Better Enchants (ресурс-пак) | mythitorium | 3-1.21.5 | Apache-2.0 | страница Modrinth |
+| `visual_armor_trims_4.3.zip` | Visual: Armor Trims (ресурс-пак) | thanos | 4.3 | CC-BY-SA-4.0 | https://github.com/Thanos1716/visuals |
+| `RAYs_3D_Rails_v3.8.zip` | RAY's 3D Rails (ресурс-пак) | xR4YM0ND | 3.8 | MIT | https://github.com/xR4YM0ND/RAYs-3D-Rails |
+| `Night Vision v3.0.0+84.0-97.1.zip` | Night Vision (ресурс-пак) | Luracasmus | 3.0.0+84.0-97.1 | CC-BY-4.0 | https://github.com/Luracasmus/night-vision |
+| `RAYs_3D_Ladders_v2.5.zip` | RAY's 3D Ladders (ресурс-пак) | xR4YM0ND | 2.5 | MIT | https://github.com/xR4YM0ND/RAYs-3D-Ladders |
+| `CozyUI+_v1.11_no-fonts.zip` | CozyUI+ (ресурс-пак) | Fogg05 | 1.11 | GPL-3.0-only | https://github.com/Fogg05/CozyUI-Plus |
+| `Redstone Tweaks 2.5.7.zip` | Redstone Tweaks (ресурс-пак) | RexxStone | 2.5.7 | CC-BY-NC-SA-4.0 | страница Modrinth |
+| `Clean Connected Glass [1.20-26.x].zip` | Clean Connected Glass (ресурс-пак) | aka_Jammy | 0.0.2 | CC-BY-NC-SA-4.0 | страница Modrinth |
+| `EnderEyes_26.3_v3.1.zip` | Blinking Ender Eyes (ресурс-пак) | Futureazoo | 26.3_v3.1 | MIT | страница Modrinth |
+| `Connected-Paths 26.4-26.4.1 v3.2.zip` | Connected Paths (ресурс-пак) | Jacosvaldo | 3.2+mc26.4-26.4.1 | CC-BY-NC-SA-4.0 | https://github.com/Jacosvaldo/Connected-Paths |
+| `Clearer Slot Highlight.zip` | Clearer Slot Highlight (ресурс-пак) | blockerlocker | 1 | MIT | страница Modrinth |
+| `Gentler Weather Sounds 2.3.0.zip` | Gentler Weather Sounds (ресурс-пак) | VesMaybeVesper | 2.3.0 | Apache-2.0 | страница Modrinth |
+| `Rainbow Enchanted Glint 1.1.zip` | Rainbow Enchantment Glint (ресурс-пак) | TheEscaper | 1.1 | MIT | страница Modrinth |
+| `Blue Netherite[1.2.1].zip` | Blue Netherite (ресурс-пак) | ThatCuteOne | 1.2.1 | CC-BY-4.0 | страница Modrinth |
+| `MC_Dungeons_Crit_26.4.zip` | Dungeons Crit Sound (ресурс-пак) | SylveHart | 4 | MIT | страница Modrinth |
+| `Fire_Rekindled.zip` | Fire Rekindled (ресурс-пак) | Tec | 0.21 | MIT | https://github.com/Tectato/Fire_Rekindled |
+| `PvP Crosshair.zip` | PvP Crosshair (ресурс-пак) | Discorde | 1.0 | MIT | страница Modrinth |
+| `xali's Enhanced Vanilla -1.11.2b-rev.54d51d4.zip` | xali's Enhanced Vanilla (ресурс-пак) | xalixilax | v1.11.2b | CC-BY-NC-4.0 | https://github.com/xalixilax/xali-s-Enhanced-Vanilla-16x |
+
 ## OSL-3.0
 
 Относится к файлу: Zume. Программное обеспечение распространяется на условиях Open Software License версии 3.0. Полный текст лицензии: https://opensource.org/license/osl-3-0. Исходный код: https://github.com/Nolij/Zume.
@@ -346,6 +394,23 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 Относится к файлу: Realms Button Remover. Программное обеспечение распространяется на условиях GNU Lesser General Public License версии 2.1 только. Полный текст лицензии: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt. Исходный код: https://github.com/BluCobalt/realmsfix.
 
+
+
+## CC-BY-4.0
+
+Относится к файлам: Body Camera (шейдер), Cursed Fog (шейдер), BVS - Best Vanilla Shader (шейдер), Eclipse (шейдер), Night Vision (ресурс-пак), Blue Netherite (ресурс-пак). Creative Commons Attribution 4.0 (с указанием авторства). Полный текст: https://creativecommons.org/licenses/by/4.0/
+
+## CC-BY-NC-4.0
+
+Относится к файлам: Builder's QOL Shaders (шейдер), xali's Enhanced Vanilla (ресурс-пак). Creative Commons Attribution-NonCommercial 4.0 (с указанием авторства, без коммерческого использования). Полный текст: https://creativecommons.org/licenses/by-nc/4.0/
+
+## CC0-1.0
+
+Относится к файлам: Musk Rose Shaders (шейдер), Translations for Sodium (ресурс-пак). Creative Commons Zero 1.0 Universal (общественное достояние). Полный текст: https://creativecommons.org/publicdomain/zero/1.0/
+
+## CC-BY-SA-4.0
+
+Относится к файлам: Visual: Armor Trims (ресурс-пак). Creative Commons Attribution-ShareAlike 4.0 (с указанием авторства и сохранением лицензии). Полный текст: https://creativecommons.org/licenses/by-sa/4.0/
 
 ## Примечания
 
