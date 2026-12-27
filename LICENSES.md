@@ -1,6 +1,6 @@
 # ModHub Files — лицензии и авторы
 
-На этой странице собраны файлы модов, шейдеров и ресурс-паков для Minecraft 1.21.1, которые авторы распространяют по открытым лицензиям. Файлы скачаны с Modrinth без изменений, контрольные суммы SHA-1 сверены при загрузке. Ниже — атрибуция, ссылки на исходный код и тексты лицензий.
+На этой странице собраны файлы модов, шейдеров и ресурс-паков для Minecraft 26.4.1, которые авторы распространяют по открытым лицензиям. Файлы скачаны с Modrinth без изменений, контрольные суммы SHA-1 сверены при загрузке. Ниже — атрибуция, ссылки на исходный код и тексты лицензий.
 
 ## Атрибуция файлов
 
@@ -69,6 +69,68 @@
 | `yet_another_config_lib_v3-3.8.2+1.21.1-fabric.jar` | YetAnotherConfigLib (YACL) | isxander | 3.8.2+1.21.1-fabric | LGPL-3.0-or-later | https://github.com/isXander/YetAnotherConfigLib |
 
 Страницы проектов на Modrinth: `https://modrinth.com/mod/<slug>`, `https://modrinth.com/shader/<slug>` или `https://modrinth.com/resourcepack/<slug>`.
+
+## Обновление файлов до Minecraft 26.4.1
+
+Актуальные версии файлов (Minecraft 26.4.1 и ближайшие поддерживаемые версии; если мод пока поддерживает только более старую версию, она указана в колонке «Версия»). Авторы и лицензии те же, что в таблице выше.
+
+| Файл | Мод / пак | Автор | Версия | Лицензия | Исходный код |
+|---|---|---|---|---|---|
+| `iris-fabric-1.12.5+mc26.4.1.jar` | Iris Shaders | coderbot | 1.12.5+26.4.1-fabric | LGPL-3.0-only | https://github.com/IrisShaders/Iris |
+| `lithium-fabric-0.27.1+mc26.4.jar` | Lithium | jellysquid3 | mc26.4-0.27.1-fabric | LGPL-3.0-only | https://github.com/caffeinemc/lithium-fabric |
+| `modmenu-22.0.0-rc.3.jar` | Mod Menu | Prospector | 22.0.0-rc.3 | MIT | https://github.com/TerraformersMC/ModMenu |
+| `MouseTweaks-fabric-mc26.4-2.32.jar` | Mouse Tweaks | YaLTeR | 26.4-2.32-fabric | BSD-3-Clause | https://github.com/YaLTeR/MouseTweaks |
+| `appleskin-fabric-mc26.4-3.0.10.jar` | AppleSkin | squeek502 | 3.0.10+mc26.4 | Unlicense | https://github.com/squeek502/AppleSkin |
+| `cullleaves-fabric-4.1.2+26.4.jar` | Cull Leaves | Motschen | 4.1.2+26.4-fabric | MIT | https://github.com/TeamMidnightDust/CullLeaves |
+| `freecam-fabric-1.6.1+mc26.4.jar` | Freecam | hashalite | 1.6.1 | MIT | https://github.com/MinecraftFreecam/Freecam |
+| `zoomify-2.17.2+mc26.4-universal.jar` | Zoomify (Zoom) | isxander | 2.17.2+mc26.4 | LGPL-3.0-only | https://github.com/isXander/Zoomify |
+| `litematica-fabric-26.4.1-0.30.2.jar` | Litematica | masa | 0.30.2 | LGPL-3.0-only | https://github.com/sakura-ryoko/litematica |
+| `FallingTree-26.4.1-25.jar` | FallingTree | Rakambda | 26.4.1-26.4.1.2 | LGPL-3.0-only | https://github.com/RakambdaOrg/FallingTree |
+| `carryon-fabric-26.4-2.13.1.jar` | Carry On | Tschipp | 2.13.1 | LGPL-3.0-only | https://github.com/Tschipp/CarryOn |
+| `sound-physics-remastered-fabric-1.5.5+26.4.1.jar` | Sound Physics Remastered | henkelmax | fabric-1.5.5+26.4.1 | GPL-3.0-only | https://github.com/henkelmax/sound-physics-remastered |
+| `sodium-extra-fabric-0.9.10+mc26.4.1.jar` | Sodium Extra | FlashyReese | mc26.4.1-0.9.10+fabric | LGPL-3.0-only | https://github.com/FlashyReese/sodium-extra-fabric |
+| `reeses-sodium-options-fabric-2.2.9+mc26.4.jar` | Reese's Sodium Options | FlashyReese | mc26.4-2.2.9+fabric | MIT | https://github.com/FlashyReese/reeses-sodium-options |
+| `continuity-3.0.1+26.3.jar` | Continuity | Pepper_Bell | 3.0.1+26.3 | LGPL-3.0-only | https://github.com/PepperCode1/Continuity |
+| `entity_model_features-3.3.16-26.4-fabric.jar` | [EMF] Entity Model Features | Traben | 3.3.16-fabric-26.4 | LGPL-3.0-only | https://github.com/Traben-0/Entity_Model_Features |
+| `entity_texture_features-7.2.10-26.4-fabric.jar` | [ETF] Entity Texture Features | Traben | 7.2.10-fabric-26.4 | LGPL-3.0-only | https://github.com/Traben-0/Entity_Texture_Features |
+| `Jade-mc26.4-Fabric-26.4.3.jar` | Jade | Snownee | 26.4.3+fabric | CC-BY-NC-SA-4.0 | https://github.com/Snownee/Jade |
+| `chat_heads-1.3.5-fabric-26.4.jar` | Chat Heads | dzwdz | 1.3.5 | MPL-2.0 | https://github.com/dzwdz/chat_heads |
+| `e4mc-fabric-6.2.3-modern.jar` | e4mc | vgskye | 6.2.3-fabric-modern | MIT | https://github.com/vgskye/e4mc-minecraft-architectury |
+| `veinminer-fabric-2.14.1.jar` | VeinMiner | Miraculixx | 2.14.1 | AGPL-3.0-only | https://github.com/MiraculixxT/Veinminer |
+| `AccurateBlockPlacement-Reborn-1.4.13+mc-26.3-26.4.jar` | Accurate Block Placement Reborn | Kaddicus | 1.4.13 | MIT | https://github.com/KadTheHunter/AccurateBlockPlacement-Reborn |
+| `PatPat-1.3.3+26.4+fabric.jar` | PatPat [Mod & Plugin] | LopyMine | 1.3.3+26.4+fabric | LGPL-3.0-only | https://github.com/LopyMine/PatPat |
+| `Fast Better Grass.zip` | Fast Better Grass (ресурс-пак) | robotkoer | 26.3 | MIT | https://github.com/Fabulously-Optimized/fabulously-optimized |
+| `Default-Dark-Mode-26.4-2026.12.0.zip` | Default Dark Mode (ресурс-пак) | nebulr | 2026.12.0-26.4 | CC-BY-NC-SA-4.0 | https://github.com/nebuIr/Default-Dark-Mode |
+| `fabric-api-0.170.1+26.4.1.jar` | Fabric API | modmuss50 | 0.170.1+26.4.1 | Apache-2.0 | https://github.com/FabricMC/fabric-api |
+| `ferritecore-9.0.0-fabric.jar` | FerriteCore | malte0811 | 9.0.0-fabric | MIT | https://github.com/malte0811/FerriteCore |
+| `ImmediatelyFast-Fabric-1.18.1+26.4.1.jar` | ImmediatelyFast | RaphiMC | 1.18.1+26.4.1-fabric | LGPL-3.0-or-later | https://github.com/RaphiMC/ImmediatelyFast |
+| `cloth-config-fabric-26.4.173.jar` | Cloth Config API | shedaniel | 26.4.173+fabric | LGPL-3.0-only | https://github.com/shedaniel/ClothConfig/ |
+| `architectury-fabric-23.3.6.jar` | Architectury API | MaxNeedsSnacks | 23.3.6+fabric | LGPL-3.0-only | https://github.com/architectury/architectury |
+| `moreculling-fabric-26.4-1.10.0-beta.1.jar` | More Culling | FX | 1.10.0-beta.1 | GPL-3.0-only | https://github.com/fxmorin/moreculling |
+| `dynamic-fps-3.11.11+minecraft-26.4.0-fabric.jar` | Dynamic FPS | juliand665 | 3.11.11 | MIT | https://go.lostluma.net/dynamic-fps-source |
+| `krypton-0.3.3.jar` | Krypton | astei | 0.3.3 | LGPL-3.0-only | https://github.com/astei/krypton |
+| `language-reload-1.7.8+26.3.jar` | Language Reload | Jerozgen | 1.7.8+26.3 | MIT | https://github.com/Jerozgen/LanguageReload |
+| `Clumps-fabric-26.4.1-26.4.1.1.jar` | Clumps | jaredlll08 | 26.4.1.1 | MIT | https://github.com/jaredlll08/Clumps |
+| `Searchables-fabric-26.4.1-1.0.1.jar` | Searchables | jaredlll08 | 1.0.1 | MIT | https://github.com/jaredlll08/searchables |
+| `Controlling-fabric-26.4.1-26.4.1.jar` | Controlling | jaredlll08 | 26.4.1 | MIT | https://github.com/jaredlll08/Controlling |
+| `shulkerboxtooltip-fabric-5.4.4+26.4.jar` | Shulker Box Tooltip | MisterPeModder | 5.4.4+26.4-fabric | MIT | https://github.com/MisterPeModder/ShulkerBoxTooltip |
+| `debugify-26.4.1.0.jar` | Debugify | isxander | 26.4.1.0 | LGPL-3.0-only | https://github.com/isXander/Debugify/ |
+| `BetterF3-20.0.0-Fabric-26.3.jar` | BetterF3 | TreyRuffy | 20.0.0 | MIT | https://github.com/TreyRuffy/BetterF3 |
+| `modelfix-1.21.10-1.12-fabric.jar` | Model Gap Fix | MehVahdJukaar | 1.21.10-1.12 | GPL-3.0-only | https://github.com/MehVahdJukaar/modefix-multi |
+| `visuality-0.8.0+26.4.jar` | Visuality | PinkGoosik | 0.8.0+26.4 | MIT | https://github.com/PinkGoosik/visuality |
+| `cwb-5.0.1+26.3.jar` | Cubes Without Borders | Kira-NT | 5.0.1+26.3 | MIT | https://github.com/Kira-NT/cubes-without-borders |
+| `fallingleaves-2.0.9+26.4.jar` | Falling Leaves | Fourmisain | 2.0.9+26.4 | MIT | https://github.com/Fourmisain/fallingleaves |
+| `polymorph-fabric-1.2.0+1.21.1.jar` | Polymorph | TheIllusiveC4 | 1.2.0+1.21.1 | LGPL-3.0-or-later | https://github.com/illusivesoulworks/polymorph |
+| `bettermounthud-1.3.1.jar` | Better Mount HUD | Lortseam | 1.3.1 | GPL-3.0-only | https://github.com/Lortseam/better-mount-hud |
+| `enhancedblockentities-0.11.3+1.21.4.jar` | Enhanced Block Entities | FoundationGames | 0.11.3+1.21.4 | LGPL-3.0-only | https://github.com/FoundationGames/EnhancedBlockEntities |
+| `fastquit-3.1.5+mc26.2.jar` | FastQuit | contaria | 3.1.5+mc26.2 | MIT | https://github.com/contariaa/FastQuit |
+| `athena-4.9.0.jar` | Athena | ThatGravyBoat, CodexAdrian | 4.9.0 | MIT | https://github.com/terrarium-earth/Athena |
+| `chatanimation-fabric-1.3.7+mc26.4.jar` | Chat Animation [Smooth Chat] | Ezzenix | 1.3.7+fabric-26.4 | MIT | https://github.com/Ezzenix/ChatAnimation |
+| `particlerain-4.0.5+26.4-fabric.jar` | Particle Rain | PigCart | v4.0.5+26.4-fabric | MIT | https://github.com/PigCart/particle-rain |
+| `BadOptimizations-3.0.2-26.1-4.jar` | BadOptimizations | thosea | 3.0.2 | ISC | https://github.com/imthosea/BadOptimizations/ |
+| `yet_another_config_lib_v3-3.9.12+26.4-fabric.jar` | YetAnotherConfigLib (YACL) | isxander | 3.9.12+26.4-fabric | LGPL-3.0-or-later | https://github.com/isXander/YetAnotherConfigLib |
+| `fast-better-grass-26.2.zip` | Fast Better Grass (старая версия) | robotkoer | 26.2 | MIT | https://github.com/Fabulously-Optimized/fabulously-optimized |
+| `default-dark-mode-2026.12.0-1.21.2.zip` | Default Dark Mode (старая версия) | nebulr | 2026.12.0 | CC-BY-NC-SA-4.0 | https://github.com/nebuIr/Default-Dark-Mode |
 
 ## LGPL-3.0-only
 
