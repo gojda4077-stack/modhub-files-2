@@ -111,13 +111,14 @@ h1 .orange{color:var(--orange);text-shadow:0 0 44px rgba(255,106,19,.35)}
 .footer-meta{display:flex;flex-direction:column;gap:8px;align-items:flex-end;text-align:right}
 .ico{text-decoration:none;color:inherit;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
 .ico:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.45)}
-.detail{margin-top:26px}
-body.detail-open main.wrap > section:not(.detail){display:none}
-body.detail-open .site-footer{display:none}
-.detail-back{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;font-size:14px;font-weight:700;color:#ffb27a;text-decoration:none}
-.detail-back:hover{color:#fff}
-.detail-card{position:relative;max-width:860px;padding:32px;border-radius:26px;border:1px solid rgba(255,122,26,.22);background:radial-gradient(700px 380px at 90% 0,rgba(255,106,19,.16),transparent 65%),linear-gradient(180deg,rgba(23,17,14,.94),rgba(13,9,8,.94));box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.detail-head{display:flex;gap:18px;align-items:flex-start;padding-right:46px}
+.detail{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto}
+.detail-backdrop{position:fixed;inset:0;background:rgba(4,3,2,.78);backdrop-filter:blur(5px)}
+.detail-card{position:relative;width:min(760px,100%);max-height:calc(100vh - 48px);overflow-y:auto;padding:30px;border-radius:26px;border:1px solid rgba(255,122,26,.35);background:radial-gradient(700px 380px at 90% 0,rgba(255,106,19,.2),transparent 65%),linear-gradient(180deg,rgba(23,17,14,.98),rgba(13,9,8,.98));box-shadow:0 40px 110px rgba(0,0,0,.7)}
+.detail-card:focus{outline:none}
+body.modal-open{overflow:hidden}
+.detail-close{position:absolute;top:16px;right:16px;z-index:3;width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#e8ded6;font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:border-color .15s,color .15s}
+.detail-close:hover{border-color:var(--orange);color:var(--orange-hot)}
+.detail-head{display:flex;gap:18px;align-items:flex-start;padding-right:48px}
 .detail-ico{width:112px;height:112px;border-radius:22px}
 .detail-ico svg{width:96px;height:96px}
 .detail-title{margin:0;font-family:var(--font-display);font-weight:900;font-style:italic;font-size:clamp(26px,4vw,42px);line-height:1.03;letter-spacing:-.01em;color:var(--white);overflow-wrap:anywhere}
@@ -129,10 +130,15 @@ body.detail-open .site-footer{display:none}
 .detail-meta div{padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);min-width:0}
 .detail-meta span{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .detail-meta b{display:block;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--white);overflow-wrap:anywhere}
-.detail-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07)}
+.detail-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07)}
 .detail-actions .dl{font-size:13px;padding:13px 22px}
 .detail-link{font-size:13px;font-weight:700;color:#ffb27a;text-decoration:none}
 .detail-link:hover{color:#fff}
+.save-inline{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#e8ded6;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.save-inline:hover{border-color:rgba(255,122,26,.6);color:#fff}
+.save-inline.is-saved{background:rgba(255,106,19,.2);border-color:var(--orange);color:var(--orange)}
+.save-inline.is-saved path{fill:currentColor}
+.save-inline svg{flex:none}
 @media (max-width:960px){.steps{grid-template-columns:1fr}}
 @media (max-width:760px){
   .wrap{padding:0 14px}
@@ -144,13 +150,14 @@ body.detail-open .site-footer{display:none}
   .section{margin-top:46px}
   .footer-meta{align-items:flex-start;text-align:left}
   .footer-inner{padding:24px 0 28px}
-  .detail-card{padding:22px 18px;border-radius:20px}
-  .detail-head{gap:14px;padding-right:38px}
+  .detail{padding:12px}
+  .detail-card{padding:22px 18px;border-radius:20px;max-height:calc(100vh - 24px)}
+  .detail-head{gap:14px;padding-right:42px}
   .detail-ico{width:84px;height:84px;border-radius:16px}
   .detail-ico svg{width:64px;height:64px}
   .detail-desc{font-size:15.5px}
 }
-@media (prefers-reduced-motion:reduce){.card,.chip,.dl,.ico{transition:none}}
+@media (prefers-reduced-motion:reduce){.card,.chip,.dl,.ico,.detail-close,.save-inline{transition:none}}
 </style>
 </head>
 <body id="top">
@@ -178,7 +185,6 @@ body.detail-open .site-footer{display:none}
 </header>
 
 <main class="wrap">
-  <section class="detail" id="detail" hidden></section>
   <section class="hero" aria-labelledby="pageTitle">
     <p class="kicker">Моды, шейдеры и паки · Minecraft 1.21.1</p>
     <h1 id="pageTitle">СКАЧИВАЙ <span class="orange">НАПРЯМУЮ</span></h1>
@@ -254,6 +260,11 @@ body.detail-open .site-footer{display:none}
     </div>
   </div>
 </footer>
+
+<div class="detail" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="detail-backdrop" data-close="1"></div>
+  <div class="detail-card" tabindex="-1"></div>
+</div>
 
 <script>
 "use strict";
@@ -1011,8 +1022,13 @@ function pixelIcon(name){
   return s;
 }
 
-var GROUPS = [["all", "Все"], ["MIT", "MIT"], ["LGPL", "LGPL"], ["other", "Другие"]];
-function groupOf(lic){ if (lic === "MIT") return "MIT"; if (lic.indexOf("LGPL") === 0) return "LGPL"; return "other"; }
+var GROUPS = [["all", "Все"], ["mods", "Моды"], ["shaders", "Шейдеры"], ["packs", "Ресурс-паки"]];
+function groupOf(m){
+  var g = m.g || "";
+  if (g.indexOf("Шейдер") === 0) return "shaders";
+  if (g.indexOf("Ресурс-пак") === 0) return "packs";
+  return "mods";
+}
 var activeGroup = "all", query = "";
 var listEl = document.getElementById("list"), chipsEl = document.getElementById("chips"), countEl = document.getElementById("count"), emptyEl = document.getElementById("empty"), emptyTextEl = document.getElementById("emptyText"), qEl = document.getElementById("q"), navFavEl = document.getElementById("navFav"), navFavCountEl = document.getElementById("navFavCount");
 
@@ -1036,7 +1052,7 @@ function updateFavUI(){
 var BOOKMARK_PATH = "M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1Z";
 function matches(m){
   if (activeGroup === "fav"){ if (!fav[m.f]) return false; }
-  else if (activeGroup !== "all" && groupOf(m.lic) !== activeGroup) return false;
+  else if (activeGroup !== "all" && groupOf(m) !== activeGroup) return false;
   var q = query.trim().toLowerCase(); if (!q) return true;
   return (m.n + " " + m.a + " " + m.d + " " + m.lic + " " + m.licId).toLowerCase().indexOf(q) !== -1;
 }
@@ -1048,7 +1064,7 @@ function cardHTML(m){
     '<button class="save-btn' + (on ? " is-saved" : "") + '" type="button" data-fav="' + esc(m.f) + '" aria-pressed="' + on + '" aria-label="' + lab + '" title="' + lab + '">' +
       '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="' + BOOKMARK_PATH + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
     '</button>' +
-    '<div class="head"><a class="ico" href="#mod=' + encodeURIComponent(m.f) + '" target="_blank" rel="noopener" aria-label="Открыть описание: ' + esc(m.n) + '" title="Открыть описание в новой вкладке">' + pixelIcon(m.n) + '</a><div><h3>' + esc(m.n) + '<em>v' + esc(m.v) + '</em></h3>' +
+    '<div class="head"><a class="ico" href="#mod=' + encodeURIComponent(m.f) + '" aria-label="Открыть описание: ' + esc(m.n) + '" title="Открыть описание">' + pixelIcon(m.n) + '</a><div><h3>' + esc(m.n) + '<em>v' + esc(m.v) + '</em></h3>' +
     '<p class="by">автор: ' + esc(m.a) + ' · лицензия <b>' + esc(m.lic) + '</b> · ' + esc(m.g || "Fabric · 1.21.1") + '</p></div></div>' +
     '<p class="desc">' + esc(m.d) + '</p>' +
     (m.req ? '<p class="req">' + esc(m.req).replace("официальной странице Modrinth", '<a href="' + esc(m.reqUrl) + '" target="_blank" rel="noopener">официальной странице Modrinth ↗</a>') + '</p>' : "") +
@@ -1062,6 +1078,7 @@ function setSaveState(btn, on){
   btn.setAttribute("aria-pressed", String(on));
   var lab = on ? "Убрать из избранного" : "В избранное";
   btn.setAttribute("aria-label", lab); btn.title = lab;
+  var sp = btn.querySelector(".save-label"); if (sp) sp.textContent = lab;
 }
 function render(){
   var list = FILES.filter(matches);
@@ -1076,7 +1093,7 @@ function render(){
 }
 function renderChips(){
   var html = GROUPS.map(function(g){
-    var n = g[0] === "all" ? FILES.length : FILES.filter(function(m){ return groupOf(m.lic) === g[0]; }).length;
+    var n = g[0] === "all" ? FILES.length : FILES.filter(function(m){ return groupOf(m) === g[0]; }).length;
     return '<button class="chip" type="button" data-g="' + g[0] + '" aria-pressed="' + (g[0] === activeGroup) + '"><span>' + g[1] + " " + n + '</span></button>';
   }).join("");
   html += '<button class="chip chip-fav" type="button" data-g="fav" aria-pressed="' + (activeGroup === "fav") + '"><span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="' + BOOKMARK_PATH + '" fill="currentColor"/></svg>Избранное <b id="favChipCount">' + favCount() + '</b></span></button>';
@@ -1106,51 +1123,53 @@ if (navFavEl){
 qEl.addEventListener("input", function(){ query = qEl.value; render(); });
 renderChips(); render(); updateFavUI();
 
-/* ---------- страница описания мода (#mod=<файл>, открывается в новой вкладке) ---------- */
-var detailEl = document.getElementById("detail"), baseTitle = document.title;
+/* ---------- всплывающее окно описания мода (#mod=<файл>) ---------- */
+var detailEl = document.getElementById("detail"), detailCardEl = detailEl.querySelector(".detail-card");
 function detailHTML(m){
   var kb = Math.round(m.s / 1024) + " КБ";
   var ext = m.f.split(".").pop();
   var on = !!fav[m.f], lab = on ? "Убрать из избранного" : "В избранное";
-  return '<a class="detail-back" href="#files">← Все файлы</a>' +
-    '<article class="detail-card">' +
-      '<button class="save-btn' + (on ? " is-saved" : "") + '" type="button" data-fav="' + esc(m.f) + '" aria-pressed="' + on + '" aria-label="' + lab + '" title="' + lab + '">' +
+  return '<button class="detail-close" type="button" data-close="1" aria-label="Закрыть">×</button>' +
+    '<div class="detail-head"><span class="ico detail-ico">' + pixelIcon(m.n) + '</span><div>' +
+      '<h2 class="detail-title" id="detailTitle">' + esc(m.n) + '<em>v' + esc(m.v) + '</em></h2>' +
+      '<p class="by">автор: ' + esc(m.a) + ' · лицензия <b>' + esc(m.lic) + '</b> · ' + esc(m.g || "Fabric · 1.21.1") + '</p>' +
+    '</div></div>' +
+    '<p class="detail-desc">' + esc(m.d) + '</p>' +
+    (m.req ? '<p class="req detail-req">' + esc(m.req).replace("официальной странице Modrinth", '<a href="' + esc(m.reqUrl) + '" target="_blank" rel="noopener">официальной странице Modrinth ↗</a>') + '</p>' : "") +
+    '<div class="detail-meta">' +
+      '<div><span>Файл</span><b>' + esc(m.f) + '</b></div>' +
+      '<div><span>Размер</span><b>' + kb + ' · .' + esc(ext) + '</b></div>' +
+      '<div><span>Версия</span><b>' + esc(m.v) + '</b></div>' +
+      '<div><span>Лицензия</span><b>' + esc(m.licId || m.lic) + '</b></div>' +
+    '</div>' +
+    '<div class="detail-actions">' +
+      '<a class="dl" href="' + encodeURI(m.f) + '" download="' + esc(m.f) + '"><span>Скачать .' + esc(ext) + ' ↓</span></a>' +
+      '<button class="save-inline' + (on ? ' is-saved' : '') + '" type="button" data-fav="' + esc(m.f) + '" aria-pressed="' + on + '" aria-label="' + lab + '" title="' + lab + '">' +
         '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="' + BOOKMARK_PATH + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
+        '<span class="save-label">' + (on ? "Убрать из избранного" : "В избранное") + '</span>' +
       '</button>' +
-      '<div class="detail-head"><span class="ico detail-ico">' + pixelIcon(m.n) + '</span><div>' +
-        '<h2 class="detail-title">' + esc(m.n) + '<em>v' + esc(m.v) + '</em></h2>' +
-        '<p class="by">автор: ' + esc(m.a) + ' · лицензия <b>' + esc(m.lic) + '</b> · ' + esc(m.g || "Fabric · 1.21.1") + '</p>' +
-      '</div></div>' +
-      '<p class="detail-desc">' + esc(m.d) + '</p>' +
-      (m.req ? '<p class="req detail-req">' + esc(m.req).replace("официальной странице Modrinth", '<a href="' + esc(m.reqUrl) + '" target="_blank" rel="noopener">официальной странице Modrinth ↗</a>') + '</p>' : "") +
-      '<div class="detail-meta">' +
-        '<div><span>Файл</span><b>' + esc(m.f) + '</b></div>' +
-        '<div><span>Размер</span><b>' + kb + ' · .' + esc(ext) + '</b></div>' +
-        '<div><span>Версия</span><b>' + esc(m.v) + '</b></div>' +
-        '<div><span>Лицензия</span><b>' + esc(m.licId || m.lic) + '</b></div>' +
-      '</div>' +
-      '<div class="detail-actions">' +
-        '<a class="dl" href="' + encodeURI(m.f) + '" download="' + esc(m.f) + '"><span>Скачать .' + esc(ext) + ' ↓</span></a>' +
-        '<a class="detail-link" href="' + esc(m.proj) + '" target="_blank" rel="noopener">Страница на Modrinth ↗</a>' +
-        (m.src ? '<a class="detail-link" href="' + esc(m.src) + '" target="_blank" rel="noopener">Исходный код ↗</a>' : "") +
-      '</div>' +
-    '</article>';
+      '<a class="detail-link" href="' + esc(m.proj) + '" target="_blank" rel="noopener">Страница на Modrinth ↗</a>' +
+      (m.src ? '<a class="detail-link" href="' + esc(m.src) + '" target="_blank" rel="noopener">Исходный код ↗</a>' : "") +
+    '</div>';
 }
 function openDetail(m){
-  detailEl.innerHTML = detailHTML(m);
+  detailCardEl.innerHTML = detailHTML(m);
   detailEl.hidden = false;
-  document.body.classList.add("detail-open");
-  document.title = m.n + " — ModHub Files";
-  window.scrollTo(0, 0);
+  document.body.classList.add("modal-open");
+  detailCardEl.scrollTop = 0;
+  try { detailCardEl.focus({ preventScroll: true }); } catch (e) { detailCardEl.focus(); }
 }
 function closeDetail(){
-  var was = document.body.classList.contains("detail-open");
-  detailEl.hidden = true; detailEl.innerHTML = "";
-  if (was){
-    document.body.classList.remove("detail-open"); document.title = baseTitle; render();
-    var id = (window.location.hash || "").replace("#", "");
-    var el = id ? document.getElementById(id) : null;
-    if (el) el.scrollIntoView();
+  var wasOpen = !detailEl.hidden;
+  if (wasOpen){
+    detailEl.hidden = true;
+    detailCardEl.innerHTML = "";
+    document.body.classList.remove("modal-open");
+    render();
+  }
+  if ((window.location.hash || "").indexOf("#mod=") === 0){
+    try { history.replaceState(null, "", window.location.pathname + window.location.search); }
+    catch (e) { window.location.hash = ""; }
   }
 }
 function findFileByHash(){
@@ -1167,10 +1186,12 @@ function route(){
   closeDetail();
 }
 detailEl.addEventListener("click", favClick);
+detailEl.addEventListener("click", function(e){ if (e.target.closest("[data-close]")) closeDetail(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !detailEl.hidden) closeDetail(); });
 window.addEventListener("hashchange", route);
 route();
 
-/* ---------- фон: летающие блоки — дёрн, бедрок и плачущий обсидиан ---------- */
+/* ---------- фон: летающие блоки — дёрн, алмазный блок и плачущий обсидиан ---------- */
 (function(){
   var canvas = document.getElementById("bg");
   if (!canvas || !canvas.getContext) return;
@@ -1223,26 +1244,21 @@ route();
       return c;
     }
 
-    // бедрок: серые глыбы с трещинами
-    var bedPal = ["#131315", "#1c1c1f", "#27272b", "#333338", "#404046", "#4f4f56", "#616168", "#75757d", "#8c8c94"];
-    var bedA = valueNoise(2111, 4), bedB = valueNoise(2112, 8), r2 = rand(202);
-    var bedrock = makeCanvas(16), gb = bedrock.getContext("2d");
-    for (var by = 0; by < 16; by++) for (var bx = 0; bx < 16; bx++){
-      var bv = 0.68 * bedA(bx / 4, by / 4) + 0.32 * bedB(bx / 8, by / 8);
-      bv = 0.5 + (bv - 0.5) * 1.55 + (r2() - 0.5) * 0.16;
-      px(gb, bx, by, bedPal[Math.floor(Math.max(0, Math.min(0.999, bv)) * bedPal.length)]);
+    // алмазный блок: гранёный бирюзовый куб с бликами
+    var diaPal = ["#0b5878", "#0d7496", "#0e93b8", "#12b3d6", "#22cff0", "#5ce3fa", "#a6f1ff", "#e6fcff"];
+    var diaA = valueNoise(3111, 4), diaB = valueNoise(3112, 8), rD = rand(303);
+    var diamond = makeCanvas(16), gD = diamond.getContext("2d");
+    for (var diy = 0; diy < 16; diy++) for (var dix = 0; dix < 16; dix++){
+      var dv = 0.42 + 0.22 * diaA(dix / 4, diy / 4) + 0.16 * diaB(dix / 8, diy / 8);
+      var diag = (dix + diy) % 8;
+      if (diag === 0) dv += 0.2; else if (diag === 1) dv += 0.1; else if (diag === 4) dv -= 0.12;
+      if (dix === 0 || diy === 0) dv += 0.16;
+      if (dix === 15 || diy === 15) dv -= 0.28;
+      if (dix === 1 || diy === 1) dv += 0.08;
+      dv += (rD() - 0.5) * 0.05;
+      px(gD, dix, diy, diaPal[Math.floor(Math.max(0, Math.min(0.999, dv)) * diaPal.length)]);
     }
-    function crack(x0, y0, steps, dir, seed){
-      var rr = rand(seed), cx = x0, cy = y0;
-      for (var i = 0; i < steps; i++){
-        var wx = ((cx % 16) + 16) % 16, wy = ((cy % 16) + 16) % 16;
-        px(gb, wx, wy, "#0c0c0f");
-        if (rr() < 0.45) px(gb, (wx + 1) % 16, wy, "#77777f");
-        if (rr() < 0.55) cx += dir; else cy += 1;
-      }
-    }
-    crack(2, 2, 8, 1, 411); crack(9, 1, 7, -1, 412); crack(1, 10, 7, 1, 413); crack(11, 9, 6, 1, 414);
-    px(gb, 5, 6, "#9a9aa2"); px(gb, 12, 12, "#8f8f97"); px(gb, 3, 14, "#7c7c84"); px(gb, 14, 4, "#888890");
+    px(gD, 3, 2, "#ffffff"); px(gD, 2, 3, "#ffffff"); px(gD, 11, 6, "#e6fcff"); px(gD, 6, 12, "#e6fcff"); px(gD, 13, 11, "#a6f1ff");
 
     // плачущий обсидиан: тёмное стекло с малиново-фиолетовыми «слезами»
     var cryPal = ["#0b0716", "#100a20", "#160e2b", "#1e133b", "#2a1a52", "#3c2373", "#5a2fa8", "#8a3fe0", "#d24cff", "#ff7af0"];
@@ -1265,7 +1281,7 @@ route();
     px(gC, 6, 6, "#ffd0fb"); px(gC, 12, 8, "#ffd0fb"); px(gC, 4, 13, "#ffd0fb"); px(gC, 15, 13, "#c084ff");
 
     TEX.grass = { top: grassTop, left: grassSide(111), right: grassSide(121) };
-    TEX.bedrock = { top: bedrock, left: bedrock, right: bedrock };
+    TEX.diamond = { top: diamond, left: diamond, right: diamond };
     TEX.crying = { top: crying, left: crying, right: crying };
   }
 
@@ -1286,15 +1302,15 @@ route();
     var all = [
       ["grass", .90, .14, 1.05, .9, 1.1],
       ["crying", .76, .31, .62, .72, .8],
-      ["bedrock", .945, .53, .82, .78, 1.0],
+      ["diamond", .945, .53, .82, .78, 1.0],
       ["grass", .69, .74, .85, .8, 1.05],
-      ["bedrock", .85, .88, .58, .55, .75],
+      ["diamond", .85, .88, .58, .55, .75],
       ["crying", .60, .12, .5, .55, .7],
-      ["bedrock", .06, .20, .78, .48, .65],
+      ["diamond", .06, .20, .78, .48, .65],
       ["crying", .035, .76, .85, .6, .8],
       ["grass", .20, .95, .62, .42, .6],
       ["crying", .37, .58, .45, .4, .55],
-      ["bedrock", .47, .94, .55, .4, .6],
+      ["diamond", .47, .94, .55, .4, .6],
       ["grass", .985, .36, .48, .5, .7]
     ];
     var list = small ? all.slice(0, 7) : all;
