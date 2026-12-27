@@ -314,6 +314,38 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 | `WindowsPriorityBoost-1.0.0.jar` | Windows Priority Boost | girlbossdev | 1.0.0 | MIT | https://github.com/girlbossdev/MinecraftMMCSS |
 | `thorough-keybindings-3.2.1+fabric-unobf.jar` | Thorough Keybindings | crazysmc | 3.2.1+fabric-unobf | MIT | https://github.com/crazysmc/thorough-keybindings |
 | `g1axcrystaloptimizer-1.0.7.jar` | G1ax Crystal Optimizer | tech.anupam | 1.0.7 | MIT | https://github.com/tech-anupam/G1ax-Crystal-Optimizer/ |
+| `zume-1.2.2.jar` | Zume | Nolij | 1.2.2 | OSL-3.0 | https://github.com/Nolij/Zume |
+| `ViaVersion-5.13.3-SNAPSHOT.jar` | ViaVersion | kennytv | 5.13.3-SNAPSHOT+1185 | GPL-3.0-or-later | https://github.com/ViaVersion/ViaVersion |
+| `ViaBackwards-5.13.3-SNAPSHOT.jar` | ViaBackwards | kennytv | 5.13.3-SNAPSHOT+696 | GPL-3.0-only | https://github.com/ViaVersion/ViaBackwards |
+| `ViaFabric-0.4.22+207-26.x.jar` | ViaFabric | kennytv | 0.4.22+207-26.x | GPL-3.0-only | https://github.com/ViaVersion/ViaFabric |
+| `TAB v6.3.0.jar` | TAB | NEZNAMY | 6.3.0 | Apache-2.0 | https://github.com/NEZNAMY/TAB |
+| `enchlevel-langpatch-3.15.1.jar` | Enchantment Level Language Patch | teddyxlandlee | 3.15.1 | WTFPL | https://github.com/teddyxlandlee/enchlevel-langpatch |
+| `ViaRewind-4.2.2-SNAPSHOT.jar` | ViaRewind | kennytv | 4.2.2-SNAPSHOT+408 | GPL-3.0-or-later | https://github.com/ViaVersion/ViaRewind |
+| `vaultpatcher-all-1.5.4.jar` | Vault Patcher | 3093FengMing | 1.5.4 | GPL-3.0-only | https://github.com/3093FengMing/VaultPatcher |
+| `perspectivenametag-fabric-1.2.0+26.2.jar` | Perspective Nametag | KKW557 | fabric-1.2.0+26.2 | MIT | https://github.com/KKW557/perspectivenametag |
+| `replymod-1.4.0.jar` | Reply Mod | AdelinaM17n | fabric-26.1+1.4 | MPL-2.0 | https://github.com/MaheEvil/ReplyMod |
+| `realmsfix-3.0.2.jar` | Realms Button Remover | BluCobalt | 3.0.2 | LGPL-2.1-only | https://github.com/BluCobalt/realmsfix |
+| `crafting+-26.2.jar` | Crafting+ | Kxffie | 26.2+mod | MIT | https://github.com/Kxffie/CraftingPlus |
+| `nostalgic-fishing-1.21.7.0.jar` | Nostalgic Fishing | Kxffie | 1.21.7.0+mod | MIT | https://github.com/Kxffie/Nostalgic-Fishing |
+| `more-blocks-1.21.5.1.jar` | More Blocks | Kxffie | 1.21.5.1+mod | MIT | https://github.com/Kxffie/More-Blocks |
+| `hit-tracker-5.7-RELEASE.jar` | PVP Hittracking | maxwessels11 | 5.7-RELEASE | MIT | страница Modrinth |
+| `librarian-3.1.4.jar` | Librarian | Video | 3.1.4 | GPL-3.0-only | https://github.com/VideoGameSmash12/Librarian |
+| `simple_translate-26.2-fabric-2.2.2.jar` | simpletranslation | baokaixin | 2.2.2-fabric-26.2 | MIT | https://github.com/baokaixina/SimpleTranslate |
+| `mobhealthbar-fabric-26.2-1.1.0.jar` | MobHealthBar | hooneybAdgers | 1.1.0+26.2-fabric | MIT | https://github.com/fmpapierz/Health-Bar-Display |
+| `storagebox-1.4.9-26.3.jar` | StorageBox for Fabric | pitan76 | 1.4.9-26.3 | MIT | https://github.com/PTOM76/storagebox-fabric |
+| `nightvision-fabric+26.2.jar` | NIGHT VISION HOTKEY | hooneybAdgers | 1.0.0+26.2-fabric | MIT | https://github.com/fmpapierz/BetterNightVision |
+## OSL-3.0
+
+Относится к файлу: Zume. Программное обеспечение распространяется на условиях Open Software License версии 3.0. Полный текст лицензии: https://opensource.org/license/osl-3-0. Исходный код: https://github.com/Nolij/Zume.
+
+## WTFPL
+
+Относится к файлу: Enchantment Level Language Patch. Распространяется по лицензии Do What The F*ck You Want To Public License (WTFPL). Полный текст лицензии: http://www.wtfpl.net/txt/copying/. Исходный код: https://github.com/teddyxlandlee/enchlevel-langpatch.
+
+## LGPL-2.1-only
+
+Относится к файлу: Realms Button Remover. Программное обеспечение распространяется на условиях GNU Lesser General Public License версии 2.1 только. Полный текст лицензии: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt. Исходный код: https://github.com/BluCobalt/realmsfix.
+
 
 ## Примечания
 
