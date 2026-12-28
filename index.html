@@ -282,6 +282,68 @@ body.light .ai-quick button{background:rgba(255,106,19,.08);color:#8a3b00}
 .ver-select{flex:1 1 240px;min-width:0;max-width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line-orange);background:#15100d;color:#fff8f2;font:600 13px var(--font-body);outline:none}
 .ver-select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,106,19,.15)}
 body.light .ver-select{background:#fff;color:#24170f;border-color:rgba(80,40,10,.2)}
+
+/* Глобальный поиск, лента, настройки ИИ */
+.gsearch-btn{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#ffcf9e;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;margin-left:auto}
+.gsearch-btn:hover{border-color:var(--orange);color:#fff}
+.header-inner .theme-btn{margin-left:0}
+.gsearch{position:fixed;inset:0;z-index:130;display:flex;align-items:flex-start;justify-content:center;padding:8vh 12px 20px}
+.gsearch-backdrop{position:fixed;inset:0;background:rgba(5,3,2,.72);backdrop-filter:blur(6px)}
+.gsearch-card{position:relative;z-index:1;width:min(740px,100%);max-height:82vh;display:flex;flex-direction:column;border-radius:20px;border:1px solid rgba(255,122,26,.35);background:radial-gradient(560px 260px at 90% 0,rgba(255,106,19,.16),transparent 65%),linear-gradient(180deg,rgba(23,17,14,.99),rgba(12,8,7,.99));box-shadow:0 30px 100px rgba(0,0,0,.75);overflow:hidden}
+.gsearch-top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.gsearch-top svg{flex:none;color:#ffcf9e}
+.gsearch-top input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#fff8f2;font:600 16px var(--font-body);padding:6px 0}
+.gsearch-close{flex:none;width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#e8ded6;font-size:20px;line-height:1;cursor:pointer}
+.gsearch-close:hover{border-color:var(--orange);color:#fff}
+.gsearch-results{overflow-y:auto;padding:10px;display:grid;gap:6px}
+.gsearch-item{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.035);color:#fff8f2;font:inherit;text-decoration:none;cursor:pointer}
+.gsearch-item:hover{border-color:var(--orange);background:rgba(255,106,19,.1)}
+.gsearch-item b{display:block;font-size:14px;color:#fff}
+.gsearch-item small{display:block;margin-top:3px;color:var(--dim);font-size:12px;line-height:1.4}
+.gs-kind{flex:none;min-width:68px;text-align:center;padding:4px 7px;border-radius:999px;border:1px solid rgba(255,122,26,.3);background:rgba(255,106,19,.08);color:#ffcf9e;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.gs-meta{display:block;margin-top:3px;color:var(--muted);font-size:11.5px}
+.gsearch-empty{padding:14px 12px 6px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.feed-item{padding:20px;border-radius:16px;background:linear-gradient(180deg,rgba(23,17,14,.92),rgba(14,10,9,.92));border:1px solid rgba(255,255,255,.07)}
+.feed-date{display:inline-block;margin-bottom:8px;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,122,26,.3);background:rgba(255,106,19,.08);color:#ffcf9e;font-size:11px;font-weight:800;letter-spacing:.03em}
+.feed-item h3{margin:0 0 7px;font-size:17px;color:#fff8f2}
+.feed-item p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.feed-item a{color:#ffb27a;font-size:12.5px;font-weight:700;text-decoration:none}
+.feed-item a:hover{color:#fff}
+.ai-head-actions{display:flex;gap:6px;flex:none}
+.ai-settings{width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#e8ded6;font-size:16px;line-height:1;cursor:pointer}
+.ai-settings:hover{border-color:var(--orange);color:#fff}
+.ai-config{display:grid;gap:7px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(10,7,6,.6);flex:none}
+.ai-config-note{margin:0 0 2px;color:var(--dim);font-size:11.5px;line-height:1.45}
+.ai-config label{display:grid;gap:3px;color:#ffcf9e;font-size:11px;font-weight:700}
+.ai-config input{padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.05);color:#fff8f2;font:12.5px var(--font-body);outline:none}
+.ai-config input:focus{border-color:var(--orange)}
+.ai-config-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ai-config-actions button{padding:7px 10px;border-radius:8px;border:1px solid rgba(255,122,26,.35);background:rgba(255,106,19,.1);color:#ffcf9e;font:700 12px var(--font-body);cursor:pointer}
+.ai-config-actions button:hover{border-color:var(--orange);color:#fff}
+.ai-config-status{margin:0;color:var(--muted);font-size:11.5px;min-height:14px}
+body.light .gsearch-btn,body.light .gsearch-close,body.light .ai-settings{background:#fff;color:#3e2b20;border-color:rgba(80,40,10,.2)}
+body.light .gsearch-card{background:radial-gradient(560px 260px at 90% 0,rgba(255,106,19,.1),transparent 65%),linear-gradient(180deg,#fffdfb,#f6f2ed);border-color:rgba(80,40,10,.18)}
+body.light .gsearch-top{border-bottom-color:rgba(80,40,10,.1)}
+body.light .gsearch-top input{color:#24170f}
+body.light .gsearch-item{background:#fff;border-color:rgba(80,40,10,.14);color:#24170f}
+body.light .gsearch-item b{color:#24170f}
+body.light .gsearch-empty{color:#5a4739}
+body.light .feed-item{background:linear-gradient(180deg,#ffffff,#f8f5f1);border-color:rgba(80,40,10,.15)}
+body.light .feed-item h3{color:#24170f}
+body.light .feed-item p{color:#5a4739}
+body.light .feed-item a{color:#b54800}
+body.light .feed-date,body.light .gs-kind{color:#b54800}
+body.light .ai-config{background:rgba(255,250,245,.75);border-bottom-color:rgba(80,40,10,.1)}
+body.light .ai-config label{color:#8a3b00}
+body.light .ai-config input{background:#fff;color:#24170f;border-color:rgba(80,40,10,.2)}
+@media (max-width:760px){
+  .feed{grid-template-columns:1fr}
+  .gsearch{padding:3vh 8px 12px}
+  .gsearch-card{max-height:90vh;border-radius:16px}
+  .gsearch-item{padding:9px 10px}
+  .gs-kind{min-width:56px;font-size:9.5px}
+}
 </style>
 </head>
 <body id="top">
@@ -301,10 +363,12 @@ body.light .ver-select{background:#fff;color:#24170f;border-color:rgba(80,40,10,
       <a href="#files">Файлы</a>
       <a href="#builds">Сборки</a>
       <a href="#maps">Карты</a>
+      <a href="#feed">Новое</a>
       <a href="#files" id="navFav" class="nav-fav">Избранное <b class="nav-badge" id="navFavCount" hidden>0</b></a>
       <a href="#guides">Гайды</a>
       <a href="#license">Лицензии</a>
     </nav>
+    <button class="gsearch-btn" id="gsearchBtn" type="button" aria-label="Глобальный поиск" title="Глобальный поиск (Ctrl+K)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
     <button class="theme-btn" id="themeToggle" type="button" aria-label="Переключить тему" title="Светлая тема">☀</button>
     <span class="pill"><i></i>скачать напрямую</span>
   </div>
@@ -321,6 +385,14 @@ body.light .ver-select{background:#fff;color:#24170f;border-color:rgba(80,40,10,
       <li>15 датапаков</li>
       <li>Только открытые лицензии</li>
     </ul>
+  </section>
+
+  <section class="section" id="feed" aria-labelledby="feedTitle">
+    <div class="sec-head">
+      <h2 class="sec-title" id="feedTitle">ЧТО <span style="color:var(--orange)">НОВОГО</span></h2>
+      <p class="sec-note">Лента последних обновлений ModLibrary: новые файлы, версии, поиск, ИИ-помощник и оформление сайта.</p>
+    </div>
+    <div class="feed" id="feedList"></div>
   </section>
 
   <section class="section" id="files" aria-labelledby="filesTitle">
@@ -443,16 +515,43 @@ body.light .ver-select{background:#fff;color:#24170f;border-color:rgba(80,40,10,
 </div>
 
 
+<div class="gsearch" id="gsearch" hidden role="dialog" aria-modal="true" aria-labelledby="gsearchTitle">
+  <div class="gsearch-backdrop" data-gs-close="1"></div>
+  <div class="gsearch-card">
+    <div class="gsearch-top">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="gsearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="Глобальный поиск: моды, датапаки, карты, сборки, разделы…" aria-label="Глобальный поиск">
+      <button class="gsearch-close" id="gsearchClose" type="button" aria-label="Закрыть поиск">×</button>
+    </div>
+    <div class="gsearch-results" id="gsearchResults" aria-live="polite"></div>
+  </div>
+</div>
+
 <button class="ai-fab" id="aiFab" type="button" aria-expanded="false" aria-controls="aiPanel" aria-label="Открыть ИИ-помощника">ИИ<span class="ai-fab-dot"></span></button>
 <section class="ai-panel" id="aiPanel" role="dialog" aria-modal="false" aria-labelledby="aiTitle" hidden>
   <div class="ai-head">
-    <div><b id="aiTitle">ИИ-помощник ModLibrary</b><span>Отвечает по файлам, картам, сборкам и гайдам сайта</span></div>
-    <button class="ai-close" id="aiClose" type="button" aria-label="Закрыть помощника">×</button>
+    <div><b id="aiTitle">ИИ-помощник ModLibrary</b><span id="aiModeLabel">Локальный помощник · можно подключить нейросеть</span></div>
+    <div class="ai-head-actions">
+      <button class="ai-settings" id="aiSettingsBtn" type="button" aria-label="Настройки ИИ" title="Настройки ИИ">⚙</button>
+      <button class="ai-close" id="aiClose" type="button" aria-label="Закрыть помощника">×</button>
+    </div>
+  </div>
+  <div class="ai-config" id="aiConfig" hidden>
+    <p class="ai-config-note">Подключите OpenAI-совместимый API для ответов нейросети. Ключ хранится только в вашем браузере и не отправляется на сайт.</p>
+    <label>API URL<input id="aiApiUrl" type="url" placeholder="https://api.openai.com/v1/chat/completions" aria-label="API URL" autocomplete="off"></label>
+    <label>Модель<input id="aiModel" type="text" placeholder="gpt-4o-mini" aria-label="Модель" autocomplete="off"></label>
+    <label>API-ключ<input id="aiApiKey" type="password" placeholder="sk-..." aria-label="API-ключ" autocomplete="off"></label>
+    <div class="ai-config-actions">
+      <button type="button" id="aiConfigSave">Сохранить</button>
+      <button type="button" id="aiConfigClear">Отключить</button>
+    </div>
+    <p class="ai-config-status" id="aiConfigStatus" aria-live="polite"></p>
   </div>
   <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
   <div class="ai-quick" id="aiQuick">
     <button type="button">Что умеешь?</button>
     <button type="button">Сколько файлов?</button>
+    <button type="button">Что нового?</button>
     <button type="button">Как установить Fabric?</button>
     <button type="button">Какие сборки?</button>
     <button type="button">Покажи шейдеры</button>
@@ -462,7 +561,7 @@ body.light .ver-select{background:#fff;color:#24170f;border-color:rgba(80,40,10,
     <input id="aiInput" type="text" autocomplete="off" placeholder="Спросите про мод, карту или установку…" aria-label="Вопрос ИИ-помощнику">
     <button type="submit" id="aiSend">Отправить</button>
   </form>
-  <p class="ai-note">Локальный помощник: отвечает по данным этого сайта, без внешнего ИИ-сервиса.</p>
+  <p class="ai-note">Без API-ключа отвечает локальный помощник по данным сайта. С ключом — нейросеть через OpenAI-совместимый API.</p>
 </section>
 
 <script>
@@ -2353,7 +2452,142 @@ if (themeToggle) themeToggle.addEventListener("click", function(){
   try { window.localStorage.setItem("modhub-theme", on ? "light" : "dark"); } catch (e) {}
 });
 
-renderVersionFilter(); renderChips(); renderTagChips(); renderBuilds(); render(); updateFavUI();
+/* ---------- лента «Что нового» и глобальный поиск ---------- */
+var FEED = [
+  { date:"28.12.2026", title:"Все версии Minecraft и скачивание через сайт", text:"Добавлены все версии Minecraft для модов: 3811 дополнительных версий, а в фильтре «Версия» — 110 версий Minecraft. Скачивание запускается через сайт, без перехода на другие страницы.", href:"#files", cta:"Открыть файлы" },
+  { date:"28.12.2026", title:"Глобальный поиск и лента «Что нового»", text:"В шапке появился поиск по модам, датапакам, картам, сборкам и разделам сайта. Горячая клавиша — Ctrl+K.", href:"#feed", cta:"К ленте" },
+  { date:"28.12.2026", title:"Нейросеть в ИИ-помощнике", text:"В настройках ИИ-помощника (⚙) можно подключить OpenAI-совместимый API и свой ключ. Без ключа работает локальный помощник.", href:"#aiFab", cta:"Открыть помощника" },
+  { date:"28.12.2026", title:"ModLibrary и мягкая светлая тема", text:"Сайт переименован в ModLibrary, светлая тема стала чуть нейтральнее и мягче, а старый адрес перенаправляет на новый сайт.", href:"#top", cta:"Наверх" },
+  { date:"27.12.2026", title:"100 карт Minecraft", text:"14 жанров, превью-картинки, фильтр по версии и сортировка. Карты скачиваются по кнопке прямо на сайте.", href:"#maps", cta:"К картам" },
+  { date:"27.12.2026", title:"Датапаки, сборки, скриншоты и гайды", text:"15 датапаков, 4 сборки модов, скриншоты у 94 проектов, зависимости, избранное с экспортом и PWA.", href:"#builds", cta:"К сборкам" }
+];
+var GS_PAGES = [
+  { title:"Файлы и датапаки", text:"148 файлов, фильтры по версии Minecraft, загрузчику и тегам", href:"#files" },
+  { title:"Сборки модов", text:"Оптимизация, PvP, Строительство и Для слабых ПК", href:"#builds" },
+  { title:"Карты Minecraft", text:"100 карт по 14 жанрам", href:"#maps" },
+  { title:"Гайды и установка", text:"Fabric, Iris, шейдеры, датапаки и FAQ", href:"#guides" },
+  { title:"Лицензии и авторы", text:"Открытые лицензии и атрибуция", href:"#license" },
+  { title:"Новое", text:"Лента обновлений сайта", href:"#feed" }
+];
+function gsNorm(s){ return String(s || "").toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9.]+/g, " ").trim(); }
+function gsKindLabel(m){ var g = groupOf(m); return g === "mods" ? "Мод" : g === "shaders" ? "Шейдер" : g === "packs" ? "Ресурс-пак" : "Датапак"; }
+function gsSearch(q){
+  var query = gsNorm(q); if (!query) return [];
+  var words = query.split(" ").filter(function(w){ return w.length >= 2; });
+  function score(hay, name){
+    var s = 0;
+    if (name && query.indexOf(name) !== -1) s += 80;
+    words.forEach(function(w){ if (name.indexOf(w) !== -1) s += 25; else if (hay.indexOf(w) !== -1) s += 5; });
+    return s;
+  }
+  var res = [];
+  FILES.forEach(function(m){
+    var hay = gsNorm([m.n, m.a, m.d, m.lic, m.licId, m.g, (m.tags || []).map(tagLabel).join(" "), (m.versions || []).map(function(x){ return x.lab || x.g || ""; }).join(" ")].join(" "));
+    var s = score(hay, gsNorm(m.n));
+    if (s > 0) res.push({ kind:"file", m:m, score:s, label:gsKindLabel(m) });
+  });
+  MAPS.forEach(function(m){
+    var hay = gsNorm([m.n, m.a, m.c, m.d, m.v].join(" "));
+    var s = score(hay, gsNorm(m.n));
+    if (s > 0) res.push({ kind:"map", m:m, score:s, label:"Карта" });
+  });
+  BUILDS.forEach(function(b){
+    var hay = gsNorm([b.title, b.desc, b.files.join(" ")].join(" "));
+    var s = score(hay, gsNorm(b.title));
+    if (s > 0) res.push({ kind:"build", m:b, score:s, label:"Сборка" });
+  });
+  FEED.forEach(function(e){
+    var hay = gsNorm([e.title, e.text, e.date].join(" "));
+    var s = score(hay, gsNorm(e.title));
+    if (s > 0) res.push({ kind:"feed", m:e, score:s, label:"Новое" });
+  });
+  GS_PAGES.forEach(function(pg){
+    var hay = gsNorm([pg.title, pg.text].join(" "));
+    var s = score(hay, gsNorm(pg.title));
+    if (s > 0) res.push({ kind:"page", m:pg, score:s, label:"Раздел" });
+  });
+  res.sort(function(a,b){ return b.score - a.score; });
+  return res.slice(0, 14);
+}
+function gsResultHTML(r){
+  if (r.kind === "file") {
+    return '<a class="gsearch-item" href="#mod=' + encodeURIComponent(r.m.f) + '" data-gs-close="1"><span class="gs-kind">' + esc(r.label) + '</span><div><b>' + esc(r.m.n) + '</b><span class="gs-meta">' + esc(r.m.a || "") + ' · v' + esc(r.m.v) + ' · ' + esc(r.m.lic) + '</span><small>' + esc((r.m.d || "").slice(0, 130)) + '</small></div></a>';
+  }
+  if (r.kind === "map") {
+    return '<button class="gsearch-item" type="button" data-gs-map="' + esc(r.m.s) + '"><span class="gs-kind">Карта</span><div><b>' + esc(r.m.n) + '</b><span class="gs-meta">' + esc(r.m.c) + ' · MC ' + esc(r.m.v) + ' · ' + esc(r.m.a || "неизвестен") + '</span><small>' + esc((r.m.d || "").slice(0, 130)) + '</small></div></button>';
+  }
+  if (r.kind === "build") {
+    return '<button class="gsearch-item" type="button" data-gs-scroll="builds"><span class="gs-kind">Сборка</span><div><b>' + esc(r.m.title) + '</b><span class="gs-meta">' + r.m.files.length + ' файлов</span><small>' + esc(r.m.desc) + '</small></div></button>';
+  }
+  if (r.kind === "feed") {
+    return '<a class="gsearch-item" href="#feed" data-gs-close="1"><span class="gs-kind">Новое</span><div><b>' + esc(r.m.title) + '</b><span class="gs-meta">' + esc(r.m.date) + '</span><small>' + esc(r.m.text.slice(0, 130)) + '</small></div></a>';
+  }
+  return '<a class="gsearch-item" href="' + esc(r.m.href) + '" data-gs-close="1"><span class="gs-kind">Раздел</span><div><b>' + esc(r.m.title) + '</b><span class="gs-meta">' + esc(r.m.text) + '</span></div></a>';
+}
+function initGlobalSearch(){
+  var gs = document.getElementById("gsearch"), input = document.getElementById("gsearchInput"), results = document.getElementById("gsearchResults"), btn = document.getElementById("gsearchBtn"), closeBtn = document.getElementById("gsearchClose");
+  if (!gs || !input || !results || !btn) return;
+  function closeGS(){
+    gs.hidden = true;
+    if (typeof detailEl === "undefined" || !detailEl || detailEl.hidden) document.body.classList.remove("modal-open");
+  }
+  function render(q){
+    var query = q.trim();
+    if (!query) {
+      results.innerHTML = '<div class="gsearch-empty">Ищите по 148 файлам, 100 картам, 4 сборкам и разделам сайта. Горячая клавиша — Ctrl+K.</div>' + FEED.slice(0, 4).map(function(e){ return '<a class="gsearch-item" href="#feed" data-gs-close="1"><span class="gs-kind">Новое</span><div><b>' + esc(e.title) + '</b><span class="gs-meta">' + esc(e.date) + '</span><small>' + esc(e.text.slice(0, 130)) + '</small></div></a>'; }).join("");
+      return;
+    }
+    var list = gsSearch(query);
+    results.innerHTML = list.length ? list.map(gsResultHTML).join("") : '<div class="gsearch-empty">Ничего не найдено. Попробуйте название мода, версию Minecraft, жанр карты или слово вроде «шейдер».</div>';
+  }
+  function openGS(){
+    gs.hidden = false; document.body.classList.add("modal-open");
+    render(input.value);
+    try { input.focus(); input.select(); } catch (e) {}
+  }
+  btn.addEventListener("click", openGS);
+  if (closeBtn) closeBtn.addEventListener("click", closeGS);
+  input.addEventListener("input", function(){ render(input.value); });
+  gs.addEventListener("click", function(e){
+    if (e.target.closest("[data-gs-close]")) { closeGS(); return; }
+    var mapBtn = e.target.closest("[data-gs-map]");
+    if (mapBtn) {
+      var slug = mapBtn.getAttribute("data-gs-map");
+      var m = MAPS.filter(function(x){ return x.s === slug; })[0];
+      closeGS();
+      if (m) {
+        mapActiveCat = "Все"; mapQuery = m.n;
+        if (mapQEl) mapQEl.value = m.n;
+        mapActiveVer = "all"; if (mapVerEl) mapVerEl.value = "all";
+        renderMapChips(); renderMaps();
+        var sec = document.getElementById("maps"); if (sec) sec.scrollIntoView({ behavior: "smooth" });
+      }
+      return;
+    }
+    var scrollBtn = e.target.closest("[data-gs-scroll]");
+    if (scrollBtn) {
+      var id = scrollBtn.getAttribute("data-gs-scroll"); closeGS();
+      var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    if (e.target.closest("a")) closeGS();
+  });
+  document.addEventListener("keydown", function(e){
+    if ((e.ctrlKey || e.metaKey) && e.key && e.key.toLowerCase() === "k") { e.preventDefault(); if (gs.hidden) openGS(); else closeGS(); return; }
+    if (e.key === "Escape" && !gs.hidden) { closeGS(); e.stopImmediatePropagation(); }
+  }, true);
+}
+function renderFeed(){
+  var el = document.getElementById("feedList"); if (!el) return;
+  el.innerHTML = FEED.map(function(e){
+    var href = e.href === "#aiFab" ? "#aiFab" : e.href;
+    var attr = href === "#aiFab" ? ' data-feed-ai="1"' : '';
+    return '<article class="feed-item"><span class="feed-date">' + esc(e.date) + '</span><h3>' + esc(e.title) + '</h3><p>' + esc(e.text) + '</p><a href="' + esc(href) + '"' + attr + '>' + esc(e.cta || "Подробнее") + '</a></article>';
+  }).join("");
+  el.addEventListener("click", function(e){ var a = e.target.closest("[data-feed-ai]"); if (a) { e.preventDefault(); var fab = document.getElementById("aiFab"); if (fab) fab.click(); } });
+}
+
+renderFeed(); initGlobalSearch(); renderVersionFilter(); renderChips(); renderTagChips(); renderBuilds(); render(); updateFavUI();
 
 /* ---------- карты Minecraft (скачивание архивов без переходов) ---------- */
 var MAPS = [
@@ -2954,7 +3188,7 @@ document.addEventListener("click", function(e){
 
 /* ---------- встроенный ИИ-помощник по данным сайта ---------- */
 (function(){
-  var fab = document.getElementById("aiFab"), panel = document.getElementById("aiPanel"), closeBtn = document.getElementById("aiClose"), form = document.getElementById("aiForm"), input = document.getElementById("aiInput"), messages = document.getElementById("aiMessages"), quick = document.getElementById("aiQuick");
+  var fab = document.getElementById("aiFab"), panel = document.getElementById("aiPanel"), closeBtn = document.getElementById("aiClose"), form = document.getElementById("aiForm"), input = document.getElementById("aiInput"), messages = document.getElementById("aiMessages"), quick = document.getElementById("aiQuick"), settingsBtn = document.getElementById("aiSettingsBtn"), configPanel = document.getElementById("aiConfig"), apiUrlInput = document.getElementById("aiApiUrl"), modelInput = document.getElementById("aiModel"), apiKeyInput = document.getElementById("aiApiKey"), configSaveBtn = document.getElementById("aiConfigSave"), configClearBtn = document.getElementById("aiConfigClear"), configStatusEl = document.getElementById("aiConfigStatus"), modeLabelEl = document.getElementById("aiModeLabel");
   if (!fab || !panel || !form || !input || !messages) return;
   var greeted = false;
   function groupLabel(m){ var g = groupOf(m); return g === "mods" ? "мод" : g === "shaders" ? "шейдер" : g === "packs" ? "ресурс-пак" : "датапак"; }
@@ -2962,6 +3196,7 @@ document.addEventListener("click", function(e){
   function mapLink(m){ return '<b>' + esc(m.n) + '</b>'; }
   function addMsg(role, html){
     var d = document.createElement("div"); d.className = "ai-msg " + role; d.innerHTML = html; messages.appendChild(d); messages.scrollTop = messages.scrollHeight;
+    return d;
   }
   function addBot(html){ addMsg("bot", html); }
   function addUser(text){ addMsg("user", esc(text)); }
@@ -2996,7 +3231,10 @@ document.addEventListener("click", function(e){
     if (!qn) return "Напиши вопрос — например, «какие шейдеры есть?», «как установить Fabric?» или «расскажи про Iris».";
     if (/^(привет|здравствуй|хай|ку|hello|hi)\b/.test(low)) return "Привет! Я ИИ-помощник ModLibrary. Спроси про мод, карту, сборку, версию Minecraft или установку.";
     if (/спасибо|благодар/.test(low)) return "Пожалуйста! Если нужен ещё ответ — спрашивай.";
-    if (/что (ты )?умеешь|что можно спросить|помощь|help/.test(low)) return "Я умею искать файлы и карты по названию, рассказывать о версиях и лицензиях, подсказывать, как установить Fabric, Iris, шейдеры, ресурс-паки и датапаки, показывать сборки и жанры карт. Попробуй: «Покажи шейдеры», «Какие сборки?», «Сколько карт?», «Расскажи про Iris».";
+    if (/что (ты )?умеешь|что можно спросить|помощь|help/.test(low)) return "Я умею искать файлы и карты по названию, рассказывать о версиях, лицензиях, сборках, ленте новостей и установке. В шапке есть глобальный поиск (Ctrl+K). В настройках ⚙ можно подключить нейросеть по API-ключу. Попробуй: «Что нового?», «Покажи шейдеры», «Какие сборки?», «Сколько карт?».";
+    if (/что нового|обновлен|лента|последн|новости/.test(low)) {
+      return "<b>Что нового:</b><br>" + FEED.slice(0, 5).map(function(e){ return "• <b>" + esc(e.date) + "</b> — " + esc(e.title) + ": " + esc(e.text); }).join("<br>");
+    }
     if (/сколько|количеств/.test(low) && /файл|мод|карт|датапак|шейдер|ресурс|пак|сборк/.test(low)) {
       var parts = ["Всего на сайте: " + FILES.length + " файлов и " + MAPS.length + " карт (всего " + (FILES.length + MAPS.length) + " карточек)."];
       if (/мод/.test(low)) parts.push("Модов: " + countGroup("mods") + ".");
@@ -3082,13 +3320,67 @@ document.addEventListener("click", function(e){
     }
     return "Не нашёл точный ответ. Я знаю файлы, карты, сборки, версии, лицензии и установку. Попробуй спросить: «Сколько файлов?», «Какие сборки?», «Как установить Fabric?», «Покажи шейдеры» или «Карты по жанрам».";
   }
+  var AI_CFG_KEY = "modlibrary-ai-config";
+  function getAiCfg(){
+    try { var c = JSON.parse(window.localStorage.getItem(AI_CFG_KEY) || "null"); if (c && c.url && c.model && c.key) return c; } catch (e) {}
+    return null;
+  }
+  function setAiStatus(t){ if (configStatusEl) configStatusEl.textContent = t || ""; }
+  function updateAiMode(){
+    var c = getAiCfg();
+    if (modeLabelEl) modeLabelEl.textContent = c ? ("Нейросеть подключена · " + c.model) : "Локальный помощник · можно подключить нейросеть";
+  }
+  function aiContext(q){
+    var lines = ["Сайт ModLibrary — каталог файлов для Minecraft. Всего: " + FILES.length + " файлов (моды: " + countGroup("mods") + ", датапаки: " + countGroup("datapacks") + ", шейдеры: " + countGroup("shaders") + ", ресурс-паки: " + countGroup("packs") + "), " + MAPS.length + " карт по 14 жанрам, " + BUILDS.length + " сборки."];
+    lines.push("Лента обновлений: " + FEED.slice(0, 4).map(function(e){ return e.date + " — " + e.title + ": " + e.text; }).join(" | "));
+    var fs = searchFiles(norm(q)).slice(0, 5).map(function(x){ var m = x.m; return m.n + " (" + groupLabel(m) + ", версия " + m.v + ", автор " + m.a + ", лицензия " + m.lic + ")"; });
+    if (fs.length) lines.push("Подходящие файлы: " + fs.join("; "));
+    var ms = searchMaps(norm(q)).slice(0, 5).map(function(x){ var m = x.m; return m.n + " (карта, жанр " + m.c + ", MC " + m.v + ", автор " + m.a + ")"; });
+    if (ms.length) lines.push("Подходящие карты: " + ms.join("; "));
+    return lines.join("\n");
+  }
+  function aiExternalAnswer(q, cfg){
+    var system = "Ты — ИИ-помощник сайта ModLibrary. Отвечай кратко и по-русски, используя только факты из контекста ниже. Если данных нет — скажи, что не знаешь, и не придумывай версии и ссылки.\\n\\nКонтекст:\\n" + aiContext(q);
+    return fetch(cfg.url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.key },
+      body: JSON.stringify({ model: cfg.model, messages: [{ role: "system", content: system }, { role: "user", content: q }], temperature: 0.2 })
+    }).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function(data){
+      var t = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      if (!t) throw new Error("empty answer");
+      return String(t);
+    });
+  }
+  if (settingsBtn && configPanel){
+    settingsBtn.addEventListener("click", function(){
+      configPanel.hidden = !configPanel.hidden;
+      if (!configPanel.hidden) { var c = getAiCfg(); if (c){ apiUrlInput.value = c.url; modelInput.value = c.model; apiKeyInput.value = c.key; } setAiStatus("API должен разрешать запросы из браузера (CORS)."); }
+    });
+  }
+  if (configSaveBtn) configSaveBtn.addEventListener("click", function(){
+    var url = apiUrlInput.value.trim(), model = modelInput.value.trim(), key = apiKeyInput.value.trim();
+    if (!/^https:\/\//i.test(url)) { setAiStatus("Укажите HTTPS-адрес API."); return; }
+    if (!model || !key) { setAiStatus("Заполните модель и API-ключ."); return; }
+    try { window.localStorage.setItem(AI_CFG_KEY, JSON.stringify({ url: url, model: model, key: key })); setAiStatus("Сохранено. Ключ хранится только в этом браузере."); updateAiMode(); } catch (e) { setAiStatus("Не удалось сохранить настройки."); }
+  });
+  if (configClearBtn) configClearBtn.addEventListener("click", function(){
+    try { window.localStorage.removeItem(AI_CFG_KEY); } catch (e) {}
+    if (apiUrlInput) apiUrlInput.value = ""; if (modelInput) modelInput.value = ""; if (apiKeyInput) apiKeyInput.value = "";
+    setAiStatus("Нейросеть отключена. Работает локальный помощник."); updateAiMode();
+  });
+  updateAiMode();
   function ask(text){
     var q = String(text || "").trim(); if (!q) return;
-    addUser(q); addBot(answer(q));
+    addUser(q);
+    var cfg = getAiCfg();
+    if (cfg){
+      var loading = addMsg("bot", "Нейросеть думает…");
+      aiExternalAnswer(q, cfg).then(function(txt){ loading.remove(); addBot(esc(txt).replace(/\n/g, "<br>")); }, function(){ loading.remove(); addBot("Не удалось получить ответ нейросети, отвечаю локально:<br>" + answer(q)); });
+    } else addBot(answer(q));
   }
   function openAI(){
     panel.hidden = false; fab.setAttribute("aria-expanded", "true"); fab.classList.add("is-open");
-    if (!greeted){ greeted = true; addBot("Привет! Я встроенный <b>ИИ-помощник ModLibrary</b>. Спроси про мод, карту, сборку, версию Minecraft или установку — отвечу по данным сайта."); }
+    if (!greeted){ greeted = true; addBot("Привет! Я встроенный <b>ИИ-помощник ModLibrary</b>. Спроси про мод, карту, сборку, версию Minecraft, новости сайта или установку — отвечу по данным сайта. Нейросеть можно подключить в ⚙."); }
     try { input.focus(); } catch (e) {}
   }
   function closeAI(){ panel.hidden = true; fab.setAttribute("aria-expanded", "false"); fab.classList.remove("is-open"); }
