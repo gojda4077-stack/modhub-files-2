@@ -3079,7 +3079,11 @@ document.addEventListener("click", function(e){
 })();
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function(reg){
+      try { reg.update(); } catch (e) {}
+    }).catch(function(){});
+  });
 }
 </script>
 </body>
