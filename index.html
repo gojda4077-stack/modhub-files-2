@@ -238,6 +238,45 @@ body.light .build-list a,body.light .dep-list a,body.light .similar-list a{backg
   .map-shot{height:104px}
 }
 @media (prefers-reduced-motion:reduce){.shot,.map-shot{transition:none}}
+
+/* ИИ-помощник */
+.ai-fab{position:fixed;right:20px;bottom:20px;z-index:95;display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;border:1px solid rgba(255,138,48,.65);background:linear-gradient(135deg,#ff6a13,#d84a05);color:#160b04;font:800 13px var(--font-body);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 24px rgba(255,106,19,.25);transition:transform .15s,box-shadow .15s}
+.ai-fab:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 30px rgba(255,106,19,.35)}
+.ai-fab-dot{width:8px;height:8px;border-radius:50%;background:#160b04;box-shadow:0 0 0 3px rgba(22,11,4,.18)}
+.ai-panel{position:fixed;right:20px;bottom:78px;z-index:96;width:min(400px,calc(100vw - 24px));height:min(560px,calc(100vh - 104px));display:flex;flex-direction:column;border-radius:20px;border:1px solid rgba(255,122,26,.35);background:radial-gradient(500px 260px at 90% 0,rgba(255,106,19,.18),transparent 65%),linear-gradient(180deg,rgba(23,17,14,.99),rgba(12,8,7,.99));box-shadow:0 30px 90px rgba(0,0,0,.7);overflow:hidden}
+.ai-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 16px 13px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(12,8,7,.72)}
+.ai-head b{display:block;font-size:15px;color:#fff8f2}
+.ai-head span{display:block;margin-top:3px;font-size:11.5px;line-height:1.35;color:var(--dim)}
+.ai-close{flex:none;width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#e8ded6;font-size:20px;line-height:1;cursor:pointer}
+.ai-close:hover{border-color:var(--orange);color:#fff}
+.ai-messages{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ai-msg{max-width:92%;padding:10px 12px;border-radius:13px;font-size:13.5px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.ai-msg.bot{align-self:flex-start;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);color:#e8ded6;border-bottom-left-radius:5px}
+.ai-msg.user{align-self:flex-end;background:rgba(255,106,19,.2);border:1px solid rgba(255,122,26,.38);color:#fff8f2;border-bottom-right-radius:5px}
+.ai-msg a{color:#ffb27a;font-weight:700}
+.ai-msg a:hover{color:#fff}
+.ai-msg b{color:#fff8f2}
+.ai-quick{display:flex;gap:6px;padding:8px 12px 0;overflow-x:auto;scrollbar-width:none;flex:none}
+.ai-quick::-webkit-scrollbar{display:none}
+.ai-quick button{flex:none;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,122,26,.28);background:rgba(255,106,19,.07);color:#ffcf9e;font:600 11.5px var(--font-body);cursor:pointer;white-space:nowrap}
+.ai-quick button:hover{border-color:var(--orange);color:#fff}
+.ai-form{display:flex;gap:8px;padding:10px 12px 4px;flex:none}
+.ai-form input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.05);color:#fff8f2;font:500 13.5px var(--font-body);outline:none}
+.ai-form input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,106,19,.15)}
+.ai-form button{padding:10px 14px;border-radius:10px;border:1px solid var(--orange);background:var(--orange);color:var(--ink);font:800 13px var(--font-body);cursor:pointer}
+.ai-form button:hover{filter:brightness(1.08)}
+.ai-note{margin:0;padding:4px 14px 12px;font-size:10.5px;line-height:1.35;color:var(--dim);flex:none}
+body.light .ai-panel{background:radial-gradient(500px 260px at 90% 0,rgba(255,106,19,.12),transparent 65%),linear-gradient(180deg,#fffaf5,#f4ebe1);border-color:rgba(80,40,10,.18)}
+body.light .ai-head{background:rgba(255,250,245,.92);border-bottom-color:rgba(80,40,10,.1)}
+body.light .ai-head b,body.light .ai-msg b{color:#24170f}
+body.light .ai-close,body.light .ai-form input{background:#fff;color:#24170f;border-color:rgba(80,40,10,.2)}
+body.light .ai-msg.bot{background:#fff;border-color:rgba(80,40,10,.14);color:#3e2b20}
+body.light .ai-msg a{color:#b54800}
+body.light .ai-quick button{background:rgba(255,106,19,.08);color:#8a3b00}
+@media (max-width:760px){
+  .ai-fab{right:12px;bottom:12px;padding:11px 14px}
+  .ai-panel{right:12px;bottom:66px;width:calc(100vw - 24px);height:min(540px,calc(100vh - 84px));border-radius:16px}
+}
 </style>
 </head>
 <body id="top">
@@ -399,6 +438,29 @@ body.light .build-list a,body.light .dep-list a,body.light .similar-list a{backg
   <div class="detail-backdrop" data-close="1"></div>
   <div class="detail-card" tabindex="-1"></div>
 </div>
+
+
+<button class="ai-fab" id="aiFab" type="button" aria-expanded="false" aria-controls="aiPanel" aria-label="Открыть ИИ-помощника">ИИ<span class="ai-fab-dot"></span></button>
+<section class="ai-panel" id="aiPanel" role="dialog" aria-modal="false" aria-labelledby="aiTitle" hidden>
+  <div class="ai-head">
+    <div><b id="aiTitle">ИИ-помощник ModHub Files</b><span>Отвечает по файлам, картам, сборкам и гайдам сайта</span></div>
+    <button class="ai-close" id="aiClose" type="button" aria-label="Закрыть помощника">×</button>
+  </div>
+  <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
+  <div class="ai-quick" id="aiQuick">
+    <button type="button">Что умеешь?</button>
+    <button type="button">Сколько файлов?</button>
+    <button type="button">Как установить Fabric?</button>
+    <button type="button">Какие сборки?</button>
+    <button type="button">Покажи шейдеры</button>
+    <button type="button">Карты по жанрам</button>
+  </div>
+  <form class="ai-form" id="aiForm">
+    <input id="aiInput" type="text" autocomplete="off" placeholder="Спросите про мод, карту или установку…" aria-label="Вопрос ИИ-помощнику">
+    <button type="submit" id="aiSend">Отправить</button>
+  </form>
+  <p class="ai-note">Локальный помощник: отвечает по данным этого сайта, без внешнего ИИ-сервиса.</p>
+</section>
 
 <script>
 "use strict";
@@ -2707,6 +2769,155 @@ route();
   });
   buildTextures(); start();
 })();
+
+/* ---------- встроенный ИИ-помощник по данным сайта ---------- */
+(function(){
+  var fab = document.getElementById("aiFab"), panel = document.getElementById("aiPanel"), closeBtn = document.getElementById("aiClose"), form = document.getElementById("aiForm"), input = document.getElementById("aiInput"), messages = document.getElementById("aiMessages"), quick = document.getElementById("aiQuick");
+  if (!fab || !panel || !form || !input || !messages) return;
+  var greeted = false;
+  function groupLabel(m){ var g = groupOf(m); return g === "mods" ? "мод" : g === "shaders" ? "шейдер" : g === "packs" ? "ресурс-пак" : "датапак"; }
+  function modLink(m){ return '<a href="#mod=' + encodeURIComponent(m.f) + '">' + esc(m.n) + '</a>'; }
+  function mapLink(m){ return '<a href="https://klauncher.gg/minecraft/maps/' + encodeURIComponent(m.s) + '" target="_blank" rel="noopener">' + esc(m.n) + '</a>'; }
+  function addMsg(role, html){
+    var d = document.createElement("div"); d.className = "ai-msg " + role; d.innerHTML = html; messages.appendChild(d); messages.scrollTop = messages.scrollHeight;
+  }
+  function addBot(html){ addMsg("bot", html); }
+  function addUser(text){ addMsg("user", esc(text)); }
+  function norm(s){ return String(s || "").toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9.]+/g, " ").trim(); }
+  var STOP = ["как","что","где","про","для","мод","моды","мода","карта","карты","карту","расскажи","покажи","какие","какой","какая","есть","на","сайте","скачать","установить","версия","версии","мне","нужно","можно","ли","или","и","в","с","по","о","об","а","the","это","такое"];
+  function tokens(q){ return norm(q).split(" ").filter(function(w){ return w.length >= 2 && STOP.indexOf(w) === -1; }); }
+  var CAT_SYN = [["Скайблок","скайблок","скай блок","skyblock","oneblock"],["Города","город","города","сити","city"],["РП","рп","ролев","roleplay"],["Паркур","паркур","parkour"],["Прохождение","прохожд","сюжет","story"],["Выживание","выживан","survival"],["Приключения","приключ","adventure"],["Пазлы","пазл","головолом","puzzle"],["Хардкор","хардкор","hardcore"],["Хоррор","хоррор","ужас","horror"],["PvP","pvp","пвп"],["Мини-игры","мини игры","мини-игры","minigame","минигр"],["Прятки","прятк","hide and seek"],["Зомби-апокалипсис","зомби","zombie","апокалипсис"]];
+  function detectCat(qn){ for (var i = 0; i < CAT_SYN.length; i++) for (var j = 1; j < CAT_SYN[i].length; j++) if (qn.indexOf(CAT_SYN[i][j]) !== -1) return CAT_SYN[i][0]; return ""; }
+  function searchFiles(qn){
+    var words = tokens(qn), low = norm(qn);
+    return FILES.map(function(m){
+      var nameN = norm(m.n), hay = norm(m.n + " " + m.a + " " + (m.d || "") + " " + (m.tags || []).map(tagLabel).join(" "));
+      var score = 0;
+      if (nameN && low.indexOf(nameN) !== -1) score += 100;
+      words.forEach(function(w){ if (nameN.indexOf(w) !== -1) score += 30; else if (hay.indexOf(w) !== -1) score += 4; });
+      return { m: m, score: score };
+    }).filter(function(x){ return x.score > 0; }).sort(function(a,b){ return b.score - a.score; });
+  }
+  function searchMaps(qn){
+    var words = tokens(qn), low = norm(qn);
+    return MAPS.map(function(m){
+      var nameN = norm(m.n), hay = norm(m.n + " " + m.a + " " + m.c + " " + (m.d || ""));
+      var score = 0;
+      if (nameN && low.indexOf(nameN) !== -1) score += 100;
+      words.forEach(function(w){ if (nameN.indexOf(w) !== -1) score += 30; else if (hay.indexOf(w) !== -1) score += 4; });
+      return { m: m, score: score };
+    }).filter(function(x){ return x.score > 0; }).sort(function(a,b){ return b.score - a.score; });
+  }
+  function countGroup(g){ return FILES.filter(function(m){ return groupOf(m) === g; }).length; }
+  function answer(q){
+    var qn = norm(q), low = qn;
+    if (!qn) return "Напиши вопрос — например, «какие шейдеры есть?», «как установить Fabric?» или «расскажи про Iris».";
+    if (/^(привет|здравствуй|хай|ку|hello|hi)\b/.test(low)) return "Привет! Я ИИ-помощник ModHub Files. Спроси про мод, карту, сборку, версию Minecraft или установку.";
+    if (/спасибо|благодар/.test(low)) return "Пожалуйста! Если нужен ещё ответ — спрашивай.";
+    if (/что (ты )?умеешь|что можно спросить|помощь|help/.test(low)) return "Я умею искать файлы и карты по названию, рассказывать о версиях и лицензиях, подсказывать, как установить Fabric, Iris, шейдеры, ресурс-паки и датапаки, показывать сборки и жанры карт. Попробуй: «Покажи шейдеры», «Какие сборки?», «Сколько карт?», «Расскажи про Iris».";
+    if (/сколько|количеств/.test(low) && /файл|мод|карт|датапак|шейдер|ресурс|пак|сборк/.test(low)) {
+      var parts = ["Всего на сайте: " + FILES.length + " файлов и " + MAPS.length + " карт (всего " + (FILES.length + MAPS.length) + " карточек)."];
+      if (/мод/.test(low)) parts.push("Модов: " + countGroup("mods") + ".");
+      if (/датапак/.test(low)) parts.push("Датапаков: " + countGroup("datapacks") + ".");
+      if (/шейдер/.test(low)) parts.push("Шейдеров: " + countGroup("shaders") + ".");
+      if (/ресурс|пак/.test(low)) parts.push("Ресурс-паков: " + countGroup("packs") + ".");
+      if (/карт/.test(low)) parts.push("Карт: " + MAPS.length + " по 14 жанрам.");
+      if (/сборк/.test(low)) parts.push("Сборок: " + BUILDS.length + ".");
+      return parts.join(" ");
+    }
+    if (/установ|инструкц|куда класть|не запускается|вылетает|ошибк|краш/.test(low) || (/(fabric|фабрик|iris|шейдер|ресурс|датапак)/.test(low) && /(как|установ|подключ|куда|класть|скачив|запуск)/.test(low))) {
+      if (/не запускается|вылетает|ошибк|краш/.test(low)) return "Проверь, что установлена нужная версия Fabric и все моды поддерживают 26.4.1. Убери несовместимые моды, проверь Fabric API и зависимости в окне мода, посмотри logs/latest.log.";
+      if (/fabric|фабрик/.test(low)) return "Установи Fabric Loader с официального сайта fabricmc.net, выбери Minecraft 26.4.1, запусти игру один раз. Затем клади .jar модов в папку .minecraft/mods и запускай профиль Fabric 26.4.1.";
+      if (/iris|шейдер/.test(low) && /установ|как|подключ/.test(low)) return "Для шейдеров установи Fabric Loader, положи в mods Iris Shaders и Sodium, запусти игру. Открой Настройки → Графика → Наборы шейдеров и выбери .zip из папки shaderpacks.";
+      if (/датапак/.test(low)) return "Датапаки (.zip) кладите в папку datapacks вашего мира: .minecraft/saves/Мир/datapacks, не распаковывая. Потом перезайдите в мир. В разделе «Файлы» есть вкладка «Датапаки».";
+      if (/ресурс/.test(low)) return "Ресурс-паки (.zip) кладите в папку resourcepacks, не распаковывая, и включите в настройках игры. В каталоге они во вкладке «Ресурс-паки».";
+      return "Моды (.jar) — в папку mods, шейдеры (.zip) — в shaderpacks, ресурс-паки (.zip) — в resourcepacks, датапаки (.zip) — в datapacks вашего мира. Подробные шаги — в разделе «Гайды» и в FAQ на сайте.";
+    }
+    if (/избран|поделиться|экспорт|импорт/.test(low)) return "В разделе «Файлы» под фильтрами есть кнопки: «Экспорт избранного» (скачать JSON), «Импорт» (загрузить JSON) и «Поделиться подборкой» (скопировать ссылку). Закладка на карточке добавляет файл в избранное.";
+    if (/лиценз|автор|откуда|безопасн|modrinth|klauncher|права|источник/.test(low)) return "В каталоге только файлы с открытыми лицензиями. Моды, шейдеры и паки взяты с Modrinth, датапаки — по ссылкам Modrinth CDN, карты — на KLauncher. Авторы и лицензии перечислены в LICENSES.md; контрольные суммы SHA-1 сверены у файлов на сайте.";
+    if (/скриншот|зависимост|похож|тег|фильтр|сортировк/.test(low)) return "В карточке мода есть теги, скриншоты (раскрывающийся блок), зависимости и похожие моды. В разделе «Файлы» можно фильтровать по версии Minecraft, загрузчику и тегам, а также сортировать по названию и размеру.";
+    if (/светл|тема|pwa|телефон|приложен/.test(low)) return "Светлая тема включается кнопкой ☀ в шапке. Сайт поддерживает PWA: открой меню браузера и выбери «Установить приложение» или «Добавить на главный экран».";
+    if (/сборк|подборк|слаб.*пк|строительств|^pvp$|пвп/.test(low) || /оптимизац/.test(low)) {
+      var b = null;
+      if (/оптимизац/.test(low)) b = BUILDS.filter(function(x){ return x.id === "optimization"; })[0];
+      else if (/pvp|пвп/.test(low)) b = BUILDS.filter(function(x){ return x.id === "pvp"; })[0];
+      else if (/строительств/.test(low)) b = BUILDS.filter(function(x){ return x.id === "building"; })[0];
+      else if (/слаб|низк|слабых/.test(low)) b = BUILDS.filter(function(x){ return x.id === "lowend"; })[0];
+      if (b) {
+        var items = b.files.map(function(f){ return FILES.filter(function(m){ return m.f === f; })[0]; }).filter(Boolean);
+        return "<b>" + esc(b.title) + "</b> — " + esc(b.desc) + "<br>" + items.slice(0, 10).map(modLink).join(", ") + (items.length > 10 ? " и ещё " + (items.length - 10) : "") + ".<br>Открыть список: раздел «Сборки».";
+      }
+      return "На сайте 4 сборки: " + BUILDS.map(function(x){ return "<b>" + esc(x.title) + "</b>"; }).join(", ") + ". Спроси, например, «Что в сборке для слабых ПК?»";
+    }
+    if (/верси|1\.21|1\.20|1\.12|26\.4/.test(low)) {
+      if (/карт/.test(low)) {
+        var vv = (low.match(/(1\.21\.11|1\.20(?:\.\d+)?|1\.12\.2|26\.4(?:\.1)?)/) || [])[1];
+        if (vv) { var cm = MAPS.filter(function(m){ return m.v === vv; }).length; return "Карт для Minecraft " + esc(vv) + ": " + cm + ". В разделе «Карты» можно выбрать версию в фильтре «Версия MC»."; }
+        return "В разделе «Карты» есть фильтр по версии Minecraft и сортировка. Всего 100 карт; нажми вкладку «Карты» или прокрути к разделу «Карты Minecraft».";
+      }
+      var mvv = (low.match(/(1\.21\.11|1\.20(?:\.\d+)?|1\.12\.2|26\.4(?:\.1)?)/) || [])[1];
+      if (mvv) {
+        var nv = normVer(mvv), cnt = FILES.filter(function(m){ return mcSet(m).indexOf(nv) !== -1; }).length;
+        return "Для Minecraft " + esc(mvv) + " доступно файлов: " + cnt + ". Выбери версию в фильтре «Версия» в разделе «Файлы»; у модов дополнительные версии выбираются в окне карточки.";
+      }
+      return "В разделе «Файлы» есть фильтр по версиям 26.4.1, 1.21.11, 1.20 и 1.12.2. Дополнительные версии открываются в окне мода в блоке «Версия».";
+    }
+    var cat = detectCat(low);
+    if (cat) {
+      var ms = MAPS.filter(function(m){ return m.c === cat; });
+      return "Жанр «" + esc(cat) + "» — " + ms.length + " " + plural(ms.length, "карта", "карты", "карт") + ": " + ms.slice(0, 6).map(function(m){ return mapLink(m) + " (MC " + esc(m.v) + ")"; }).join(", ") + (ms.length > 6 ? " и ещё " + (ms.length - 6) : "") + ".<br>Все карты жанра — во вкладке «Карты».";
+    }
+    if (/карт|жанр|мап/.test(low)) {
+      if (/какие|список|жанр|все/.test(low)) {
+        var catCounts = MAP_CATS.slice(1).map(function(c){ return c + " " + MAPS.filter(function(m){ return m.c === c; }).length; });
+        return "100 карт по жанрам: " + esc(catCounts.join(", ")) + ". Открой вкладку «Карты» в каталоге или раздел «Карты Minecraft» — там превью, поиск, фильтр версии и сортировка.";
+      }
+      var foundMaps = searchMaps(qn);
+      if (foundMaps.length) {
+        return "Нашёл карты:<br>" + foundMaps.slice(0, 5).map(function(x){ var m = x.m; return "• " + mapLink(m) + " — " + esc(m.c) + ", MC " + esc(m.v) + ", автор " + esc(m.a || "неизвестен"); }).join("<br>");
+      }
+    }
+    if (/шейдер/.test(low) && /какие|список|покажи|все/.test(low)) return "Шейдеры (" + countGroup("shaders") + "): " + FILES.filter(function(m){ return groupOf(m) === "shaders"; }).slice(0, 12).map(modLink).join(", ") + " и другие. Открой вкладку «Шейдеры».";
+    if (/ресурс|пак/.test(low) && /какие|список|покажи|все/.test(low)) return "Ресурс-паки (" + countGroup("packs") + "): " + FILES.filter(function(m){ return groupOf(m) === "packs"; }).slice(0, 12).map(modLink).join(", ") + " и другие. Открой вкладку «Ресурс-паки».";
+    if (/датапак/.test(low) && /какие|список|покажи|все/.test(low)) return "Датапаки (" + countGroup("datapacks") + "): " + FILES.filter(function(m){ return groupOf(m) === "datapacks"; }).slice(0, 12).map(modLink).join(", ") + " и другие. Открой вкладку «Датапаки».";
+    if (/мод/.test(low) && /какие|список|покажи|все/.test(low)) return "Моды (" + countGroup("mods") + "): " + FILES.filter(function(m){ return groupOf(m) === "mods"; }).slice(0, 12).map(modLink).join(", ") + " и другие. Всего 86 модов — смотри вкладку «Моды».";
+    var found = searchFiles(qn);
+    if (!found.length) found = searchMaps(qn);
+    if (found.length) {
+      if (found[0].m.c && !found[0].m.vers && !found[0].m.f) {
+        var mm = found[0].m;
+        return "Карта «" + mapLink(mm) + "» — " + esc(mm.c) + ", MC " + esc(mm.v) + ", автор " + esc(mm.a || "неизвестен") + ".<br>" + esc((mm.d || "").slice(0, 220));
+      }
+      if (found[0].score >= 30 || found.length === 1) {
+        var m = found[0].m;
+        var extra = [];
+        if (m.tags && m.tags.length) extra.push("Теги: " + m.tags.map(tagLabel).join(", ") + ".");
+        if (m.deps && m.deps.length) extra.push("Зависимости: " + m.deps.map(function(d){ return d[0]; }).join(", ") + ".");
+        if (m.shots && m.shots.length) extra.push("Скриншотов: " + m.shots.length + ".");
+        return "<b>" + modLink(m) + "</b> — " + groupLabel(m) + ", версия " + esc(m.v) + ", автор " + esc(m.a) + ", лицензия " + esc(m.lic) + ".<br>" + esc((m.d || "").slice(0, 260)) + (extra.length ? "<br>" + esc(extra.join(" ")) : "") + "<br><a href=\"#mod=" + encodeURIComponent(m.f) + "\">Открыть карточку</a>";
+      }
+      return "Нашёл похожие файлы:<br>" + found.slice(0, 5).map(function(x){ var m = x.m; return "• " + modLink(m) + " — " + groupLabel(m) + ", v" + esc(m.v); }).join("<br>") + "<br>Уточни название, если нужен другой файл.";
+    }
+    return "Не нашёл точный ответ. Я знаю файлы, карты, сборки, версии, лицензии и установку. Попробуй спросить: «Сколько файлов?», «Какие сборки?», «Как установить Fabric?», «Покажи шейдеры» или «Карты по жанрам».";
+  }
+  function ask(text){
+    var q = String(text || "").trim(); if (!q) return;
+    addUser(q); addBot(answer(q));
+  }
+  function openAI(){
+    panel.hidden = false; fab.setAttribute("aria-expanded", "true"); fab.classList.add("is-open");
+    if (!greeted){ greeted = true; addBot("Привет! Я встроенный <b>ИИ-помощник ModHub Files</b>. Спроси про мод, карту, сборку, версию Minecraft или установку — отвечу по данным сайта."); }
+    try { input.focus(); } catch (e) {}
+  }
+  function closeAI(){ panel.hidden = true; fab.setAttribute("aria-expanded", "false"); fab.classList.remove("is-open"); }
+  fab.addEventListener("click", function(){ if (panel.hidden) openAI(); else closeAI(); });
+  if (closeBtn) closeBtn.addEventListener("click", closeAI);
+  form.addEventListener("submit", function(e){ e.preventDefault(); var v = input.value.trim(); if (!v) return; input.value = ""; ask(v); });
+  if (quick) quick.addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; ask(b.textContent.trim()); });
+  messages.addEventListener("click", function(e){ if (e.target.closest("a")) closeAI(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !panel.hidden) closeAI(); });
+})();
+
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
 }
