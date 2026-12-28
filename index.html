@@ -2658,10 +2658,20 @@ detailEl.addEventListener("toggle", function(e){
     el.style.backgroundImage = "url('" + el.getAttribute("data-bg").replace(/'/g, "%27") + "')";
   });
 }, true);
-function downloadViaFrame(url){
+function ownDownloadUrl(url, filename){
+  if (!url) return "";
+  if (location.protocol === "file:" || !window.__swProxyReady) return url;
+  try {
+    var target = new URL("dl", location.href);
+    target.search = "?u=" + encodeURIComponent(url) + "&f=" + encodeURIComponent(filename || "file.bin");
+    return target.href;
+  } catch (e) { return url; }
+}
+function downloadViaFrame(url, filename){
   if (!url) return;
+  var src = ownDownloadUrl(url, filename);
   var frame = document.createElement("iframe");
-  frame.style.display = "none"; frame.hidden = true; frame.title = "Скачивание файла"; frame.src = url;
+  frame.style.display = "none"; frame.hidden = true; frame.title = "Скачивание файла"; frame.src = src;
   document.body.appendChild(frame);
   setTimeout(function(){ if (frame.parentNode) frame.parentNode.removeChild(frame); }, 180000);
 }
@@ -2678,7 +2688,7 @@ detailEl.addEventListener("click", function(e){
     if (!ver) return;
     var sp = dl.querySelector("span");
     if (sp){ var old = sp.textContent; sp.textContent = "Скачивание…"; setTimeout(function(){ sp.textContent = old; }, 2500); }
-    if (ver.u) downloadViaFrame(ver.u);
+    if (ver.u) downloadViaFrame(ver.u, ver.f);
     else {
       var a = document.createElement("a"); a.href = encodeURI(ver.f); a.download = ver.f;
       document.body.appendChild(a); a.click(); a.remove();
@@ -3079,6 +3089,17 @@ document.addEventListener("click", function(e){
 })();
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.__swProxyReady = false;
+  var pingSwProxy = function(){
+    if (!navigator.serviceWorker.controller) return;
+    try {
+      var ch = new MessageChannel();
+      ch.port1.onmessage = function(e){ if (e.data && e.data.type === "pong-proxy") window.__swProxyReady = true; };
+      navigator.serviceWorker.controller.postMessage({ type: "ping-proxy" }, [ch.port2]);
+    } catch (e) {}
+  };
+  pingSwProxy();
+  navigator.serviceWorker.addEventListener("controllerchange", function(){ window.__swProxyReady = false; pingSwProxy(); });
   window.addEventListener("load", function(){
     navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function(reg){
       try { reg.update(); } catch (e) {}
