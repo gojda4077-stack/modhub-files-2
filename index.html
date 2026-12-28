@@ -335,7 +335,7 @@ body.light .ver-select{background:#fff;color:#24170f;border-color:rgba(80,40,10,
       </label>
       <div class="chips" id="chips" role="group" aria-label="Фильтр по типу"></div>
       <div class="select-row" aria-label="Фильтры и сортировка">
-        <label class="sel"><span>Версия</span><select id="verFilter"><option value="all">Все версии</option><option value="26.4.1">26.4.1</option><option value="1.21.11">1.21.11</option><option value="1.20">1.20</option><option value="1.12.2">1.12.2</option></select></label>
+        <label class="sel"><span>Версия</span><select id="verFilter"><option value="all">Все версии</option></select></label>
         <label class="sel"><span>Загрузчик</span><select id="loaderFilter"><option value="all">Все</option><option value="fabric">Fabric</option><option value="iris">Iris / OptiFine</option><option value="datapack">Датапак</option><option value="pack">Ресурс-пак</option></select></label>
         <label class="sel"><span>Сортировка</span><select id="sortBy"><option value="default">По умолчанию</option><option value="name">А–Я</option><option value="size-asc">Размер ↑</option><option value="size-desc">Размер ↓</option></select></label>
       </div>
@@ -2076,22 +2076,21 @@ function updateFavUI(){
 var BOOKMARK_PATH = "M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1Z";
 var activeVer = "all", activeLoader = "all", activeTag = "all", sortBy = "default";
 function normVer(v){
-  v = String(v || "");
-  if (/^26\.4(\.|\b)/.test(v)) return "26.4.1";
-  if (/^1\.20(\.|\b)/.test(v)) return "1.20";
-  if (v.indexOf("1.21.11") >= 0) return "1.21.11";
-  if (v.indexOf("1.12.2") >= 0) return "1.12.2";
-  return "";
+  var mm = String(v || "").match(/\d+\.\d+(?:\.\d+)?/);
+  return mm ? mm[0] : "";
 }
 function mcSet(m){
   if (m._mc) return m._mc;
   var set = {};
   function scan(txt){
-    var re = /(26\.4(?:\.\d+)?|1\.21\.11|1\.20(?:\.\d+)?|1\.12\.2)/g, mm;
-    while ((mm = re.exec(String(txt || "")))){ var nv = normVer(mm[1]); if (nv) set[nv] = 1; }
+    var re = /\b\d+\.\d+(?:\.\d+)?\b/g, mm;
+    while ((mm = re.exec(String(txt || "")))) set[mm[0]] = 1;
   }
   if (m.mc) m.mc.forEach(scan);
-  (m.versions || []).forEach(function(x){ scan(x.g); scan(x.lab); scan(x.v); });
+  (m.versions || []).forEach(function(x){
+    if (x.lab) scan(x.lab);
+    else if (x.g) scan(x.g);
+  });
   m._mc = Object.keys(set);
   return m._mc;
 }
@@ -2200,6 +2199,19 @@ if (navFavEl){
 qEl.addEventListener("input", function(){ query = qEl.value; render(); });
 /* ---------- фильтры, теги, сборки, инструменты избранного, тема ---------- */
 var verFilterEl = document.getElementById("verFilter"), loaderFilterEl = document.getElementById("loaderFilter"), sortByEl = document.getElementById("sortBy"), tagChipsEl = document.getElementById("tagChips");
+function renderVersionFilter(){
+  if (!verFilterEl) return;
+  var counts = {};
+  FILES.forEach(function(m){ mcSet(m).forEach(function(v){ counts[v] = (counts[v] || 0) + 1; }); });
+  var vers = Object.keys(counts).sort(function(a, b){
+    var aa = a.split(".").map(Number), bb = b.split(".").map(Number);
+    for (var i = 0; i < Math.max(aa.length, bb.length); i++){ var x = aa[i] || 0, y = bb[i] || 0; if (x !== y) return y - x; }
+    return b.localeCompare(a);
+  });
+  verFilterEl.innerHTML = '<option value="all">Все версии</option>' + vers.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + ' (' + counts[v] + ')</option>'; }).join('');
+  if (activeVer !== "all" && !counts[activeVer]) activeVer = "all";
+  verFilterEl.value = activeVer;
+}
 function renderTagChips(){
   if (!tagChipsEl) return;
   var html = '<button class="chip" type="button" data-tag="all" aria-pressed="' + (activeTag === "all") + '"><span>Все теги</span></button>';
@@ -2341,7 +2353,7 @@ if (themeToggle) themeToggle.addEventListener("click", function(){
   try { window.localStorage.setItem("modhub-theme", on ? "light" : "dark"); } catch (e) {}
 });
 
-renderChips(); renderTagChips(); renderBuilds(); render(); updateFavUI();
+renderVersionFilter(); renderChips(); renderTagChips(); renderBuilds(); render(); updateFavUI();
 
 /* ---------- карты Minecraft (скачивание архивов без переходов) ---------- */
 var MAPS = [
