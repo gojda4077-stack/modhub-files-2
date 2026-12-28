@@ -1,6 +1,6 @@
 {
-  "name": "ModHub Files — Minecraft",
-  "short_name": "ModHub Files",
+  "name": "ModLibrary — Minecraft",
+  "short_name": "ModLibrary",
   "description": "Моды, датапаки, шейдеры, ресурс-паки и карты Minecraft 26.4.1",
   "start_url": "./",
   "scope": "./",

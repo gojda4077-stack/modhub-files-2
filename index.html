@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>ModHub Files — моды, датапаки, шейдеры, ресурс-паки и карты для Minecraft 26.4.1</title>
-<meta name="description" content="ModHub Files — моды, датапаки, шейдеры, ресурс-паки и 100 карт Minecraft 26.4.1 с открытыми лицензиями: скачивание с сайта и Modrinth CDN.">
+<title>ModLibrary — моды, датапаки, шейдеры, ресурс-паки и карты для Minecraft 26.4.1</title>
+<meta name="description" content="ModLibrary — моды, датапаки, шейдеры, ресурс-паки и 100 карт Minecraft 26.4.1 с открытыми лицензиями: скачивание с сайта и Modrinth CDN.">
 <meta name="theme-color" content="#0b0807">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 22 7 12 12 2 7Z' fill='%237cc646'/%3E%3Cpath d='M2 7 12 12 12 22 2 17Z' fill='%237a5335'/%3E%3Cpath d='M22 7 12 12 12 22 22 17Z' fill='%235a3c26'/%3E%3C/svg%3E">
 <style>
@@ -285,13 +285,13 @@ body.light .ai-quick button{background:rgba(255,106,19,.08);color:#8a3b00}
 <div class="veil" aria-hidden="true"></div>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="logo" href="#top" aria-label="ModHub Files — наверх">
+    <a class="logo" href="#top" aria-label="ModLibrary — наверх">
       <span class="logo-mark">
         <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" shape-rendering="crispEdges">
           <path d="M12 2 22 7 12 12 2 7Z" fill="#7cc646"/><path d="M2 7 12 12 12 22 2 17Z" fill="#7a5335"/><path d="M22 7 12 12 12 22 22 17Z" fill="#5a3c26"/><path d="M2 7 12 12 12 14 2 9Z" fill="#5ea834"/><path d="M22 7 12 12 12 14 22 9Z" fill="#4a8a2a"/>
         </svg>
       </span>
-      <span class="logo-text">MODHUB<span>.files</span></span>
+      <span class="logo-text">Mod<span>Library</span></span>
     </a>
     <nav class="nav" aria-label="Навигация">
       <a href="#files">Файлы</a>
@@ -426,9 +426,9 @@ body.light .ai-quick button{background:rgba(255,106,19,.08);color:#8a3b00}
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div>ModHub Files — файлы модов с открытыми лицензиями.<br>Репозиторий: <a href="https://github.com/gojda4077-stack/modhub-files-2" target="_blank" rel="noopener">github.com/gojda4077-stack/modhub-files-2 ↗</a></div>
+    <div>ModLibrary — файлы модов с открытыми лицензиями.<br>Репозиторий: <a href="https://github.com/gojda4077-stack/modhub-files-2" target="_blank" rel="noopener">github.com/gojda4077-stack/modhub-files-2 ↗</a></div>
     <div class="footer-meta">
-      <span>© 2026 ModHub Files</span>
+      <span>© 2026 ModLibrary</span>
     </div>
   </div>
 </footer>
@@ -442,7 +442,7 @@ body.light .ai-quick button{background:rgba(255,106,19,.08);color:#8a3b00}
 <button class="ai-fab" id="aiFab" type="button" aria-expanded="false" aria-controls="aiPanel" aria-label="Открыть ИИ-помощника">ИИ<span class="ai-fab-dot"></span></button>
 <section class="ai-panel" id="aiPanel" role="dialog" aria-modal="false" aria-labelledby="aiTitle" hidden>
   <div class="ai-head">
-    <div><b id="aiTitle">ИИ-помощник ModHub Files</b><span>Отвечает по файлам, картам, сборкам и гайдам сайта</span></div>
+    <div><b id="aiTitle">ИИ-помощник ModLibrary</b><span>Отвечает по файлам, картам, сборкам и гайдам сайта</span></div>
     <button class="ai-close" id="aiClose" type="button" aria-label="Закрыть помощника">×</button>
   </div>
   <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
@@ -2150,8 +2150,8 @@ function favIds(){ return Object.keys(fav); }
 if (favExportBtn) favExportBtn.addEventListener("click", function(){
   var ids = favIds(); if (!ids.length){ setFavStatus("В избранном пока ничего нет."); return; }
   var a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "modhub-files", version: 1, files: ids }, null, 2)], { type: "application/json" }));
-  a.download = "modhub-files-favorites.json"; document.body.appendChild(a); a.click();
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "modlibrary", version: 1, files: ids }, null, 2)], { type: "application/json" }));
+  a.download = "modlibrary-favorites.json"; document.body.appendChild(a); a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 600);
   setFavStatus("Файл избранного скачан.");
 });
@@ -2831,7 +2831,7 @@ document.addEventListener("click", function(e){
   function answer(q){
     var qn = norm(q), low = qn;
     if (!qn) return "Напиши вопрос — например, «какие шейдеры есть?», «как установить Fabric?» или «расскажи про Iris».";
-    if (/^(привет|здравствуй|хай|ку|hello|hi)\b/.test(low)) return "Привет! Я ИИ-помощник ModHub Files. Спроси про мод, карту, сборку, версию Minecraft или установку.";
+    if (/^(привет|здравствуй|хай|ку|hello|hi)\b/.test(low)) return "Привет! Я ИИ-помощник ModLibrary. Спроси про мод, карту, сборку, версию Minecraft или установку.";
     if (/спасибо|благодар/.test(low)) return "Пожалуйста! Если нужен ещё ответ — спрашивай.";
     if (/что (ты )?умеешь|что можно спросить|помощь|help/.test(low)) return "Я умею искать файлы и карты по названию, рассказывать о версиях и лицензиях, подсказывать, как установить Fabric, Iris, шейдеры, ресурс-паки и датапаки, показывать сборки и жанры карт. Попробуй: «Покажи шейдеры», «Какие сборки?», «Сколько карт?», «Расскажи про Iris».";
     if (/сколько|количеств/.test(low) && /файл|мод|карт|датапак|шейдер|ресурс|пак|сборк/.test(low)) {
@@ -2925,7 +2925,7 @@ document.addEventListener("click", function(e){
   }
   function openAI(){
     panel.hidden = false; fab.setAttribute("aria-expanded", "true"); fab.classList.add("is-open");
-    if (!greeted){ greeted = true; addBot("Привет! Я встроенный <b>ИИ-помощник ModHub Files</b>. Спроси про мод, карту, сборку, версию Minecraft или установку — отвечу по данным сайта."); }
+    if (!greeted){ greeted = true; addBot("Привет! Я встроенный <b>ИИ-помощник ModLibrary</b>. Спроси про мод, карту, сборку, версию Minecraft или установку — отвечу по данным сайта."); }
     try { input.focus(); } catch (e) {}
   }
   function closeAI(){ panel.hidden = true; fab.setAttribute("aria-expanded", "false"); fab.classList.remove("is-open"); }
