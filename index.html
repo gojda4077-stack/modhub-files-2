@@ -1871,7 +1871,7 @@ function pixelIcon(name, group, seed){
   return s;
 }
 
-var GROUPS = [["all", "Все"], ["mods", "Моды"], ["datapacks", "Датапаки"], ["shaders", "Шейдеры"], ["packs", "Ресурс-паки"]];
+var GROUPS = [["all", "Все"], ["maps", "Карты"], ["mods", "Моды"], ["datapacks", "Датапаки"], ["shaders", "Шейдеры"], ["packs", "Ресурс-паки"]];
 function groupOf(m){
   var g = m.g || "";
   if (g.indexOf("Шейдер") === 0) return "shaders";
@@ -1963,6 +1963,20 @@ function setSaveState(btn, on){
   var sp = btn.querySelector(".save-label"); if (sp) sp.textContent = lab;
 }
 function render(){
+  var fileOnly = document.querySelectorAll("#files .select-row, #files .tag-chips, #files .fav-tools");
+  for (var fi = 0; fi < fileOnly.length; fi++) fileOnly[fi].hidden = activeGroup === "maps";
+  if (activeGroup === "maps"){
+    var mq = query.trim().toLowerCase();
+    var ml = MAPS.filter(function(m){ return !mq || (m.n + " " + m.a + " " + m.c + " " + m.d + " " + m.v).toLowerCase().indexOf(mq) !== -1; });
+    if (sortBy === "name") ml.sort(function(a,b){ return a.n.localeCompare(b.n, "ru"); });
+    else if (sortBy === "size-asc") ml.sort(function(a,b){ return (a.sz || 0) - (b.sz || 0); });
+    else if (sortBy === "size-desc") ml.sort(function(a,b){ return (b.sz || 0) - (a.sz || 0); });
+    listEl.innerHTML = ml.map(mapCardHTML).join("");
+    emptyEl.hidden = ml.length !== 0;
+    if (!ml.length) emptyTextEl.textContent = "Карты по запросу «" + query.trim() + "» не найдены.";
+    countEl.textContent = ml.length ? "Показано " + ml.length + " из " + MAPS.length + " карт" : "Карты не найдены";
+    return;
+  }
   var list = sortList(FILES.filter(matches));
   listEl.innerHTML = list.map(cardHTML).join("");
   emptyEl.hidden = list.length !== 0;
@@ -1975,7 +1989,7 @@ function render(){
 }
 function renderChips(){
   var html = GROUPS.map(function(g){
-    var n = g[0] === "all" ? FILES.length : FILES.filter(function(m){ return groupOf(m) === g[0]; }).length;
+    var n = g[0] === "all" ? FILES.length : g[0] === "maps" ? (typeof MAPS !== "undefined" ? MAPS.length : 0) : FILES.filter(function(m){ return groupOf(m) === g[0]; }).length;
     return '<button class="chip" type="button" data-g="' + g[0] + '" aria-pressed="' + (g[0] === activeGroup) + '"><span>' + g[1] + " " + n + '</span></button>';
   }).join("");
   html += '<button class="chip chip-fav" type="button" data-g="fav" aria-pressed="' + (activeGroup === "fav") + '"><span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="' + BOOKMARK_PATH + '" fill="currentColor"/></svg>Избранное <b id="favChipCount">' + favCount() + '</b></span></button>';
@@ -2341,6 +2355,7 @@ if (mapChipsEl && mapListEl){
   renderMapVersions();
   renderMapChips();
   renderMaps();
+  if (chipsEl) renderChips();
 }
 
 /* ---------- всплывающее окно описания мода (#mod=<файл>) ---------- */
