@@ -434,6 +434,34 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 | Lucky Blocks | lullaby | AGPL-3.0 | https://modrinth.com/datapack/ly-lucky-blocks |
 | Snowy Biomes: Enhanced | e3l3rno | LGPL-3.0 | https://modrinth.com/datapack/better-snowy-biome |
 
+## Новые файлы (28.12.2026)
+
+Добавлены 8 шейдеров, 7 ресурс-паков и 6 датапаков. Файлы скачаны с Modrinth без изменений; лицензии и авторы указаны ниже.
+
+| Файл | Проект | Автор | Версия | Лицензия | Исходный код / страница |
+|---|---|---|---|---|---|
+| `dreamlight-shaders-1.5.zip` | DreamLight Shaders | HoneyStudios | 1.5 | MIT | https://github.com/HoneyStudiosOfficial/DreamLight-Shaders |
+| `crumb-CrumbShaders-alpha.7.zip` | Crumb Shaders | MonkePixel | CrumbShaders-alpha.7 | GPL-3.0-only | https://github.com/BobHasAJobDotCom/CrumbShaders |
+| `baked-potato-shaders-2.0.zip` | Baked Potato Shaders | GenWasTaken | 2.0 | MIT | https://modrinth.com/shader/baked-potato-shaders |
+| `steadfast-shaders-0.9.0.zip` | Steadfast | coderbot | 0.9.0 | GPL-3.0-only | https://github.com/coderbot16/Steadfast |
+| `lost-signal-vhs-1.8.1.zip` | Lost Signal VHS | AlexDarkStalker | 1.8.1 | MIT | https://modrinth.com/shader/lost-signal-vhs |
+| `black-and-white-shaders-3.0.zip` | Black And White Shaders | Duucked | 3.0 | MIT | https://modrinth.com/shader/black-and-white-shaders |
+| `verdantlight-1.5.0.zip` | VerdantLight | IonHex975 | 1.5.0 | Apache-2.0 | https://modrinth.com/shader/verdantlight |
+| `makeup-breezy-shaders-1.0.1.zip` | MakeUp - Breezy | ENA-QWQ | 1.0.1 | LGPL-3.0-or-later | https://github.com/ENA-QWQ/MakeUp-Breezy |
+| `invisible-item-frames-V6.zip` | Invisible Item Frames | MattyWalker | V6 | MIT | https://modrinth.com/resourcepack/invisible-item-frames |
+| `vanilla-connected-glass-1.2.0.zip` | Vanilla Connected Glass | sniffercraft34 | 1.2.0 | MIT | https://github.com/sniffercraft34/Vanilla-Connected-Glass |
+| `villager-in-a-pack-1.0.0.zip` | Villager In A Pack | JustDoom | 1.0.0 | MIT | https://github.com/JustDoom/VillagerInABukkit |
+| `nautilus3d-26.4.zip` | Nautilus 3D | FabianMPunkt | 26.4 | AGPL-3.0-only | https://github.com/FabianMPunkt/Nautilus3D |
+| `3d-default-1.16.1.zip` | 3D Default | GeForceLegend | 1.16.1 | GPL-3.0-only | https://github.com/GeForceLegend/Minecraft-3D-Default |
+| `cute-pumpkin-1.3.zip` | Cute Pumpkin | novflix | 1.3 | MIT | https://modrinth.com/resourcepack/cute-pumpkin |
+| `glass-bottom-boat-32x-0.6.zip` | Glass Bottom Boat [32x] | SagXD | 0.6 | CC-BY-4.0 | https://modrinth.com/resourcepack/glass-bottom-boat-32x |
+| `skyblock-advancements-1.0.13.zip` | SkyBlock Advancements | TheEpyonProject | 1.0.13 | MIT | https://github.com/BPR02/SkyBlock_Collection |
+| `arboria-1.3.3.zip` | Arboria: Biome Enhancement | Sunna | 1.3.3 | MIT | https://modrinth.com/datapack/arboria |
+| `daycounter-4.zip` | Day Counter (Original) | justwilly | 4 | CC0-1.0 | https://modrinth.com/datapack/daycounter |
+| `remove-terralith-intro-message-1.2.2.zip` | Remove Stardust Labs Intro Message | Starmute | 1.2.2 | MIT | https://github.com/catter1/Stardust_Remove_Intro_Message |
+| `dispensers-place-blocks-0.0.4.zip` | Dispensers Place Blocks | adamanti | 0.0.4 | MIT | https://gitlab.com/adamanti2/dispensers-place-blocks |
+| `shimmer-by-zhuinz-1.1.2.zip` | Shimmer - Uncrafting Table | ZhuinZ | 1.1.2 | GPL-3.0-only | https://github.com/ZhuinZ/shimmer |
+
 ## Карты
 
 В разделе «Карты» собраны 100 карт Minecraft. Карты скачиваются напрямую по кнопке «Скачать карту» из архивов CurseForge CDN; файлы карт на ModLibrary не размещаются, права принадлежат их авторам. Названия и краткие описания приведены для навигации.

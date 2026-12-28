@@ -344,6 +344,81 @@ body.light .ai-config input{background:#fff;color:#24170f;border-color:rgba(80,4
   .gsearch-item{padding:9px 10px}
   .gs-kind{min-width:56px;font-size:9.5px}
 }
+
+/* Конструктор сборки + небольшое обновление интерфейса */
+html{scroll-behavior:smooth}
+section[id],#top{scroll-margin-top:86px}
+.site-header{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(9,7,6,.8);border-bottom:1px solid rgba(255,255,255,.07)}
+body.light .site-header{background:rgba(248,246,243,.88)}
+.card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,122,26,.34);box-shadow:0 16px 38px rgba(0,0,0,.34)}
+body.light .card:hover{box-shadow:0 14px 32px rgba(80,40,10,.11)}
+.chip{transition:background .15s,border-color .15s,color .15s,transform .15s}
+.chip:hover{transform:translateY(-1px);border-color:rgba(255,122,26,.5)}
+.tool-btn,.dl{transition:background .15s,border-color .15s,color .15s,transform .15s}
+.tool-btn:hover,.dl:hover{transform:translateY(-1px)}
+.sec-title::after{content:"";display:block;width:52px;height:3px;margin-top:10px;border-radius:999px;background:linear-gradient(90deg,var(--orange),rgba(255,106,19,0))}
+.hero h1 .orange{background:linear-gradient(100deg,#ff7a1a,#ffb15c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.builder{display:grid;gap:14px}
+.builder-controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(15,11,9,.72)}
+.builder-search{flex:1 1 230px}
+.builder-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);gap:14px}
+.builder-mods-wrap,.builder-side{padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(15,11,9,.72);min-width:0}
+.builder-sub{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;color:var(--muted);font-size:12.5px}
+.builder-sub b{color:var(--white);font-size:14px}
+.builder-mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:420px;overflow-y:auto;padding-right:4px}
+.builder-mods::-webkit-scrollbar{width:6px}
+.builder-mods::-webkit-scrollbar-thumb{background:rgba(255,122,26,.35);border-radius:999px}
+.b-mod{display:flex;gap:9px;align-items:flex-start;padding:10px;border-radius:11px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);cursor:pointer;transition:border-color .15s,background .15s}
+.b-mod:hover{border-color:rgba(255,122,26,.4)}
+.b-mod.is-on{border-color:var(--orange);background:rgba(255,106,19,.1)}
+.b-mod input{margin:3px 0 0;accent-color:var(--orange);flex:none}
+.b-mod-body{min-width:0;display:grid;gap:2px}
+.b-mod-body b{font-size:13px;color:var(--white);overflow-wrap:anywhere}
+.b-meta,.b-tags{font-size:11px;color:var(--dim);line-height:1.35;overflow-wrap:anywhere}
+.builder-side{display:flex;flex-direction:column;gap:10px}
+.builder-selected{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
+.b-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 7px 5px 9px;border-radius:999px;border:1px solid rgba(255,122,26,.28);background:rgba(255,106,19,.08);color:#ffcf9e;font-size:12px}
+.b-chip a{color:inherit;text-decoration:none;font-weight:600}
+.b-chip button{border:0;background:rgba(255,255,255,.1);color:#fff;width:17px;height:17px;border-radius:50%;cursor:pointer;line-height:1;font-size:12px;padding:0}
+.builder-empty,.builder-hint,.builder-ok,.builder-warn{font-size:13px;line-height:1.5;margin:0}
+.builder-empty,.builder-hint{color:var(--dim)}
+.builder-ok{color:#8bd253;font-weight:700}
+.builder-warn{color:#ffb27a;font-weight:700}
+.builder-deps{padding:10px;border-radius:11px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);font-size:12.5px;line-height:1.55;color:var(--muted)}
+.builder-deps b{color:var(--white)}
+.builder-deps button{margin-top:7px;padding:6px 9px;border-radius:8px;border:1px solid rgba(255,122,26,.35);background:rgba(255,106,19,.1);color:#ffcf9e;font:700 12px var(--font-body);cursor:pointer}
+.builder-deps button:hover{border-color:var(--orange);color:#fff}
+.builder-actions{display:flex;flex-wrap:wrap;gap:8px}
+.builder-clear{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--muted)}
+.builder-status{margin:0;color:#8bd253;font-size:12px;min-height:16px}
+body.light .builder-controls,body.light .builder-mods-wrap,body.light .builder-side{background:linear-gradient(180deg,#fff,#f8f5f1);border-color:rgba(80,40,10,.15)}
+body.light .b-mod{background:#fff;border-color:rgba(80,40,10,.12)}
+body.light .b-mod.is-on{background:rgba(255,106,19,.08);border-color:rgba(255,122,26,.4)}
+body.light .b-mod-body b,body.light .builder-sub b,body.light .builder-deps b{color:#24170f}
+body.light .b-meta,body.light .b-tags,body.light .builder-sub,body.light .builder-deps{color:#5a4739}
+body.light .builder-ok,body.light .builder-status{color:#3f7a13}
+body.light .builder-warn{color:#b54800}
+body.light .b-chip{background:#fff;border-color:rgba(255,122,26,.3);color:#8a3b00}
+body.light .builder-deps button{background:rgba(255,106,19,.08);color:#8a3b00}
+@media (max-width:960px){.builder-grid{grid-template-columns:1fr}.builder-mods{max-height:340px}}
+@media (max-width:760px){.builder-mods{grid-template-columns:1fr}.builder-controls{padding:12px}.builder-mods-wrap,.builder-side{padding:12px}}
+/* Шапка: не даём навигации вылезать за край на средних экранах */
+.header-inner{gap:16px}
+.nav{gap:14px}
+.nav a{font-size:12px;letter-spacing:.085em}
+@media (max-width:1180px){
+  .header-inner{gap:12px}
+  .nav{gap:12px}
+  .pill{display:none}
+}
+@media (max-width:980px) and (min-width:761px){
+  .header-inner{gap:10px}
+  .logo{flex:none}
+  .nav{flex:1 1 auto;min-width:0;margin-left:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:4px 0}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:none}
+}
 </style>
 </head>
 <body id="top">
@@ -362,6 +437,7 @@ body.light .ai-config input{background:#fff;color:#24170f;border-color:rgba(80,4
     <nav class="nav" aria-label="Навигация">
       <a href="#files">Файлы</a>
       <a href="#builds">Сборки</a>
+      <a href="#builder">Конструктор</a>
       <a href="#maps">Карты</a>
       <a href="#feed">Новое</a>
       <a href="#files" id="navFav" class="nav-fav">Избранное <b class="nav-badge" id="navFavCount" hidden>0</b></a>
@@ -378,11 +454,11 @@ body.light .ai-config input{background:#fff;color:#24170f;border-color:rgba(80,4
   <section class="hero" aria-labelledby="pageTitle">
     <p class="kicker">Моды, датапаки, шейдеры, паки и карты · Minecraft 26.4.1</p>
     <h1 id="pageTitle">СКАЧИВАЙ <span class="orange">НАПРЯМУЮ</span></h1>
-    <p class="sub">148 файлов: 133 файла модов, шейдеров и ресурс-паков на сайте + 15 датапаков по ссылкам Modrinth CDN. Открытые лицензии — MIT, LGPL, BSD, GPL, AGPL, MPL, Apache, ISC, Unlicense и CC BY-NC-SA. Дополнительные версии 1.21.11, 1.20 и 1.12.2 скачиваются с Modrinth CDN. Ниже — подборки, карты и гайды.</p>
+    <p class="sub">169 файлов: 148 файлов модов, шейдеров и ресурс-паков на сайте + 21 датапак по ссылкам Modrinth CDN. Открытые лицензии — MIT, LGPL, BSD, GPL, AGPL, MPL, Apache, ISC, Unlicense, CC0, CC BY и CC BY-NC-SA. Дополнительные версии 1.21.11, 1.20 и 1.12.2 скачиваются с Modrinth CDN. Ниже — подборки, карты и гайды.</p>
     <ul class="facts">
-      <li>148 файлов</li>
+      <li>169 файлов</li>
       <li>100 карт</li>
-      <li>15 датапаков</li>
+      <li>21 датапак</li>
       <li>Только открытые лицензии</li>
     </ul>
   </section>
@@ -432,6 +508,39 @@ body.light .ai-config input{background:#fff;color:#24170f;border-color:rgba(80,4
       <p class="sec-note">Готовые наборы для типичных задач: оптимизация, PvP, строительство и слабые ПК. Нажмите на мод в подборке, чтобы открыть его описание.</p>
     </div>
     <div class="builds" id="buildList"></div>
+  </section>
+
+  <section class="section" id="builder" aria-labelledby="builderTitle">
+    <div class="sec-head">
+      <h2 class="sec-title" id="builderTitle">КОНСТРУКТОР <span style="color:var(--orange)">СБОРКИ</span></h2>
+      <p class="sec-note">Выберите версию Minecraft и нужные моды — сайт проверит зависимости, покажет, чего не хватает, и поможет выгрузить список сборки.</p>
+    </div>
+    <div class="builder">
+      <div class="builder-controls">
+        <label class="sel"><span>Версия Minecraft</span><select id="builderVer" aria-label="Версия Minecraft для сборки"></select></label>
+        <label class="sel"><span>Тег</span><select id="builderTag" aria-label="Тег модов сборки"><option value="all">Все теги</option></select></label>
+        <label class="search builder-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="builderSearch" type="search" autocomplete="off" spellcheck="false" placeholder="Поиск модов для сборки…" aria-label="Поиск модов для сборки">
+        </label>
+      </div>
+      <div class="builder-grid">
+        <div class="builder-mods-wrap">
+          <div class="builder-sub"><b>Моды</b><span id="builderCount"></span></div>
+          <div class="builder-mods" id="builderMods"></div>
+        </div>
+        <aside class="builder-side">
+          <div class="builder-sub"><b>Сборка</b><span id="builderSelectedCount">Выбрано: 0</span></div>
+          <div class="builder-selected" id="builderSelected"></div>
+          <div class="builder-check" id="builderCheck"></div>
+          <div class="builder-actions">
+            <button class="tool-btn" type="button" id="builderExport">Скачать список .txt</button>
+            <button class="tool-btn builder-clear" type="button" id="builderClear">Очистить</button>
+          </div>
+          <p class="builder-status" id="builderStatus" aria-live="polite"></p>
+        </aside>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="maps" aria-labelledby="mapsTitle">
@@ -980,7 +1089,28 @@ var FILES = [
   {"n":"Better Babies","a":"GenMode","f":"better_babies.zip","v":"0.8.10","lic":"MIT","licId":"MIT","s":3278211,"g":"Датапак · 26.4.1","d":"Делает детёнышей мобов более милыми.","proj":"https://modrinth.com/datapack/better-babies","u":"https://cdn.modrinth.com/data/W9qgAZfz/versions/R368hHWV/better_babies.zip","mc":["26.1","26.1.1","26.1.2","26.2","26.3","26.4.1","26.4"]},
   {"n":"Sleep","a":"Jodek","f":"sleep-v4.5.2.zip","v":"v4.5.2","lic":"MIT","licId":"MIT","s":44809,"g":"Датапак · 26.4.1","d":"Один игрок может уснуть за всех; показывает спящих и ускоряет время.","proj":"https://modrinth.com/datapack/sleep","u":"https://cdn.modrinth.com/data/WTzuSu8P/versions/VLuNTtf8/sleep-v4.5.2.zip","mc":["26.4","26.3","26.2","26.1.2","26.1.1","26.1","1.21.11","1.21.10","1.21.9","26.4.1"],"src":"https://codeberg.org/jodeks-datapacks/sleep"},
   {"n":"Lucky Blocks","a":"lullaby","f":"Lucky Blocks v1.3.3 [26.3].zip","v":"1.3.3","lic":"AGPL-3.0","licId":"AGPL-3.0-or-later","s":70638,"g":"Датапак · 26.4.1","d":"Лаки-блоки в ванильном Minecraft без ресурс-пака.","proj":"https://modrinth.com/datapack/ly-lucky-blocks","u":"https://cdn.modrinth.com/data/eYz1XI70/versions/zbmz8DKR/Lucky%20Blocks%20v1.3.3%20%5B26.3%5D.zip","mc":["26.3","26.4.1","26.4"],"src":"https://github.com/lullaby6/data-packs"},
-  {"n":"Snowy Biomes: Enhanced","a":"e3l3rno","f":"snowy-biomes-enhanced-26.4-v2.6.zip","v":"2.6","lic":"LGPL-3.0","licId":"LGPL-3.0-only","s":219420,"g":"Датапак · 26.4.1","d":"Улучшенные снежные биомы: белеющая листва, плавный снег и другое.","proj":"https://modrinth.com/datapack/better-snowy-biome","u":"https://cdn.modrinth.com/data/qW8hUuD1/versions/ztgfpCwK/snowy-biomes-enhanced-26.4-v2.6.zip","mc":["26.4.1","26.4"]}
+  {"n":"Snowy Biomes: Enhanced","a":"e3l3rno","f":"snowy-biomes-enhanced-26.4-v2.6.zip","v":"2.6","lic":"LGPL-3.0","licId":"LGPL-3.0-only","s":219420,"g":"Датапак · 26.4.1","d":"Улучшенные снежные биомы: белеющая листва, плавный снег и другое.","proj":"https://modrinth.com/datapack/better-snowy-biome","u":"https://cdn.modrinth.com/data/qW8hUuD1/versions/ztgfpCwK/snowy-biomes-enhanced-26.4-v2.6.zip","mc":["26.4.1","26.4"]},
+  {"n":"DreamLight Shaders","a":"HoneyStudios","f":"dreamlight-shaders-1.5.zip","v":"1.5","lic":"MIT","licId":"MIT","s":1167329,"u":"https://cdn.modrinth.com/data/4A1AZFli/versions/HqDOnXal/DreamLight%20Shaders%20v1.5.zip","g":"Шейдер · Iris / OptiFine · 26.1","d":"Мягкий, чуть сказочный шейдер с цветным освещением, бликами и хорошей производительностью.","proj":"https://modrinth.com/shader/dreamlight-shaders","src":"https://github.com/HoneyStudiosOfficial/DreamLight-Shaders","mc":["1.18","1.18.1","1.18.2","1.19","1.19.1","1.19.2","1.19.3","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2"]},
+  {"n":"Crumb Shaders","a":"MonkePixel","f":"crumb-CrumbShaders-alpha.7.zip","v":"CrumbShaders-alpha.7","lic":"GPL-3.0","licId":"GPL-3.0-only","s":309389,"u":"https://cdn.modrinth.com/data/IncNSyyi/versions/lL7N18mU/CrumbShaders.zip","g":"Шейдер · Iris / OptiFine · 26.4","d":"Очень лёгкий шейдер для слабых ПК: атмосферное освещение, тени и приятные цвета.","proj":"https://modrinth.com/shader/crumb","src":"https://github.com/BobHasAJobDotCom/CrumbShaders","mc":["26.4","26.3","26.2","26.1.2","26.1.1","26.1","1.21.11","1.21.10","1.21.9","1.21.8","1.21.7","1.21.6","1.21.5","1.21.4","1.21.3","1.21.2","1.21.1","1.21","1.20.6","1.20.5","1.20.4","1.20.3","1.20.2","1.20.1","1.20"]},
+  {"n":"Baked Potato Shaders","a":"GenWasTaken","f":"baked-potato-shaders-2.0.zip","v":"2.0","lic":"MIT","licId":"MIT","s":133558,"u":"https://cdn.modrinth.com/data/x1ZfjCSo/versions/WiWDE9WL/BakedPotatoFinal.zip","g":"Шейдер · Iris / OptiFine · 26.1","d":"Лёгкий шейдер для слабого железа: тёплые цвета, тени и отражения без лишней нагрузки.","proj":"https://modrinth.com/shader/baked-potato-shaders","mc":["1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3"]},
+  {"n":"Steadfast","a":"coderbot","f":"steadfast-shaders-0.9.0.zip","v":"0.9.0","lic":"GPL-3.0","licId":"GPL-3.0-only","s":218328,"u":"https://cdn.modrinth.com/data/ch1yZBko/versions/OJkE3DWh/Steadfast-0.9.0.zip","g":"Шейдер · Iris / OptiFine · 26.1","d":"Быстрый и ненавязчивый шейдер с аккуратной атмосферой, тенями и отражениями.","proj":"https://modrinth.com/shader/steadfast-shaders","src":"https://github.com/coderbot16/Steadfast","mc":["1.18.2","1.19","1.19.1","1.19.2","1.19.3","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","1.7.10","26.1","26.1.1","26.1.2","26.2","26.3"]},
+  {"n":"Lost Signal VHS","a":"AlexDarkStalker","f":"lost-signal-vhs-1.8.1.zip","v":"1.8.1","lic":"MIT","licId":"MIT","s":53211,"u":"https://cdn.modrinth.com/data/lYoE5ym5/versions/WeLRi7Dn/Lost_Signal_VHS_v1.8.1_Packaging_Hotfix.zip","g":"Шейдер · Iris / OptiFine · 26.1.2","d":"Атмосферный VHS-шейдер в духе Backrooms: аналоговый туман, помехи и развёртка.","proj":"https://modrinth.com/shader/lost-signal-vhs","mc":["1.18.2","1.19.4","1.20.1","1.20.4","1.20.6","1.21.1","1.21.10","1.21.11","1.21.4","1.21.5","1.21.8","26.1.2","26.2"]},
+  {"n":"Black And White Shaders","a":"Duucked","f":"black-and-white-shaders-3.0.zip","v":"3.0","lic":"MIT","licId":"MIT","s":5236,"u":"https://cdn.modrinth.com/data/wFfhUbYQ/versions/LdV3W96n/Black_And_White_Shaders.zip","g":"Шейдер · Iris / OptiFine · 26.1","d":"Кинематографичный чёрно-белый шейдер с контрастной картинкой.","proj":"https://modrinth.com/shader/black-and-white-shaders","mc":["1.16.5","1.17","1.17.1","1.18","1.18.1","1.18.2","1.19","1.19.1","1.19.2","1.19.3","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2"]},
+  {"n":"VerdantLight","a":"IonHex975","f":"verdantlight-1.5.0.zip","v":"1.5.0","lic":"Apache-2.0","licId":"Apache-2.0","s":184202,"u":"https://cdn.modrinth.com/data/gvVxbJat/versions/N9BLPyT7/1.5.0.zip","g":"Шейдер · Iris / OptiFine · 26.1","d":"Лёгкий шейдер в ванильном стиле с естественным освещением и тенями.","proj":"https://modrinth.com/shader/verdantlight","mc":["1.18","1.18.1","1.18.2","1.19","1.19.1","1.19.2","1.19.3","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2"]},
+  {"n":"MakeUp - Breezy","a":"ENA-QWQ","f":"makeup-breezy-shaders-1.0.1.zip","v":"1.0.1","lic":"LGPL-3.0+","licId":"LGPL-3.0-or-later","s":412584,"u":"https://cdn.modrinth.com/data/ZsT2QmUU/versions/TWg7NH7p/MakeUp-Breezy-1.0.1.zip","g":"Шейдер · Iris / OptiFine · 26.1","d":"Рисованный cel-shading в аниме-стиле на базе MakeUp UltraFast.","proj":"https://modrinth.com/shader/makeup-breezy-shaders","src":"https://github.com/ENA-QWQ/MakeUp-Breezy","mc":["1.12.2","1.13","1.13.1","1.13.2","1.14","1.14.1","1.14.2","1.14.3","1.14.4","1.15","1.15.1","1.15.2","1.16","1.16.1","1.16.2","1.16.3","1.16.4","1.16.5","1.17","1.17.1","1.18","1.18.1","1.18.2","1.19","1.19.1","1.19.2","1.19.3","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2"]},
+  {"n":"Invisible Item Frames","a":"MattyWalker","f":"invisible-item-frames-V6.zip","v":"V6","lic":"MIT","licId":"MIT","s":91995,"u":"https://cdn.modrinth.com/data/gfr4403r/versions/SVxFWAm4/Invisible-Item-Frames-V6.zip","g":"Ресурс-пак · 26.4.1","d":"Делает рамки для предметов невидимыми — удобно оформлять витрины и интерьеры.","proj":"https://modrinth.com/resourcepack/invisible-item-frames","mc":["1.10","1.10.1","1.10.2","1.11","1.11.1","1.11.2","1.12","1.12.1","1.12.2","1.13","1.13.1","1.13.2","1.14","1.14.1","1.14.2","1.14.3","1.14.4","1.15","1.15.1","1.15.2","1.16","1.16.1","1.16.2","1.16.3","1.16.4","1.16.5","1.17","1.17.1","1.18","1.18.1","1.18.2","1.19","1.19.1","1.19.2","1.19.3","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","1.4","1.4.1","1.4.2","1.4.3","1.4.4","1.4.5","1.4.6","1.4.7","1.5","1.5.1","1.5.2","1.6","1.6.1","1.6.2","1.6.3","1.6.4","1.7","1.7.1","1.7.10","1.7.2","1.7.3","1.7.4","1.7.5","1.7.6","1.7.7","1.7.8","1.7.9","1.8","1.8.1","1.8.2","1.8.3","1.8.4","1.8.5","1.8.6","1.8.7","1.8.8","1.8.9","1.9","1.9.1","1.9.2","1.9.3","1.9.4","26.1","26.1.1","26.1.2","26.2","26.3","26.4","26.4.1"]},
+  {"n":"Vanilla Connected Glass","a":"sniffercraft34","f":"vanilla-connected-glass-1.2.0.zip","v":"1.2.0","lic":"MIT","licId":"MIT","s":437236,"u":"https://cdn.modrinth.com/data/CUC4h0GP/versions/EpFH0g22/vanilla-connected-glass-1.2.0.zip","g":"Ресурс-пак · 26.4.1","d":"Соединяет стёкла без OptiFine и работает вместе с другими ресурс-паками.","proj":"https://modrinth.com/resourcepack/vanilla-connected-glass","src":"https://github.com/sniffercraft34/Vanilla-Connected-Glass","mc":["26.4","26.4.1"]},
+  {"n":"Villager In A Pack","a":"JustDoom","f":"villager-in-a-pack-1.0.0.zip","v":"1.0.0","lic":"MIT","licId":"MIT","s":8545,"u":"https://cdn.modrinth.com/data/9tf9GGch/versions/ZBgqIN0Y/VillagerInABukkitPack.zip","g":"Ресурс-пак · 26.4.1","d":"Небольшой ресурс-пак для тех, кто использует плагин Villager In A Bukkit.","proj":"https://modrinth.com/resourcepack/villager-in-a-pack","src":"https://github.com/JustDoom/VillagerInABukkit","mc":["1.21.10","1.21.11","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3","26.4.1","26.4"]},
+  {"n":"Nautilus 3D","a":"FabianMPunkt","f":"nautilus3d-26.4.zip","v":"26.4","lic":"AGPL-3.0","licId":"AGPL-3.0-only","s":5887019,"u":"https://cdn.modrinth.com/data/1MyOrwfu/versions/ZiTh9TUa/Nautilus3D-26.4.zip","g":"Ресурс-пак · 26.4.1","d":"Объёмные 3D-модели предметов и блоков в ванильном стиле.","proj":"https://modrinth.com/resourcepack/nautilus3d","src":"https://github.com/FabianMPunkt/Nautilus3D","mc":["26.4.1","26.4","26.3"]},
+  {"n":"3D Default","a":"GeForceLegend","f":"3d-default-1.16.1.zip","v":"1.16.1","lic":"GPL-3.0","licId":"GPL-3.0-only","s":975718,"u":"https://cdn.modrinth.com/data/5aPp18Lx/versions/sijMaZcF/3D%20Default%201.21.2%2B%20v1.16.1.zip","g":"Ресурс-пак · 26.4.1","d":"Лёгкий ресурс-пак с объёмными 3D-моделями в ванильном стиле.","proj":"https://modrinth.com/resourcepack/3d-default","src":"https://github.com/GeForceLegend/Minecraft-3D-Default","mc":["1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","1.21.10","1.21.11","26.4","26.3","26.2","26.1.2","26.1.1","26.1","26.4.1"]},
+  {"n":"Cute Pumpkin","a":"novflix","f":"cute-pumpkin-1.3.zip","v":"1.3","lic":"MIT","licId":"MIT","s":141841,"u":"https://cdn.modrinth.com/data/EJtEdO0N/versions/zGo77elW/Cute%20Pumpkin.zip","g":"Ресурс-пак · 1.21.9","d":"Меняет жуткое лицо тыквы-светильника на милую и дружелюбную мордочку.","proj":"https://modrinth.com/resourcepack/cute-pumpkin","mc":["1.18","1.18.1","1.18.2","1.19","1.19.1","1.19.2","1.19.3","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9"]},
+  {"n":"Glass Bottom Boat [32x]","a":"SagXD","f":"glass-bottom-boat-32x-0.6.zip","v":"0.6","lic":"CC BY 4.0","licId":"CC-BY-4.0","s":960728,"u":"https://cdn.modrinth.com/data/X2XuCI6o/versions/YSoDSxWE/%C2%A72%5B1.21.7%5D%20%C2%A76Glass-Bottom%20Boat%20%C2%A77%5B32x%5D.zip","g":"Ресурс-пак · 1.21.8","d":"Стеклянное дно у лодки в 32x — видно воду и то, что под лодкой.","proj":"https://modrinth.com/resourcepack/glass-bottom-boat-32x","mc":["1.21.4","1.21.5","1.21.6","1.21.7","1.21.8"]},
+  {"n":"SkyBlock Advancements","a":"TheEpyonProject","f":"skyblock-advancements-1.0.13.zip","v":"1.0.13","lic":"MIT","licId":"MIT","s":343561,"u":"https://cdn.modrinth.com/data/xuhPkHjq/versions/9l7nrSYY/skyvoid_advancements_v1_0_13-MC_26_2.zip","g":"Датапак · 26.2","d":"Перестраивает дерево достижений и добавляет подсказки для прохождения SkyBlock.","proj":"https://modrinth.com/datapack/skyblock-advancements","src":"https://github.com/BPR02/SkyBlock_Collection","mc":["26.2"]},
+  {"n":"Arboria: Biome Enhancement","a":"Sunna","f":"arboria-1.3.3.zip","v":"1.3.3","lic":"MIT","licId":"MIT","s":2065790,"u":"https://cdn.modrinth.com/data/IuVnevHX/versions/unZF8tmM/arboria_v1.3.3.zip","g":"Датапак · 26.2","d":"Улучшает деревья и биомы Верхнего мира, сохраняя ванильную атмосферу.","proj":"https://modrinth.com/datapack/arboria","mc":["26.2"]},
+  {"n":"Day Counter (Original)","a":"justwilly","f":"daycounter-4.zip","v":"4","lic":"CC0","licId":"CC0-1.0","s":2213,"u":"https://cdn.modrinth.com/data/RWVRgj8Z/versions/DEQt1MM4/daycounter-start-from0.zip","g":"Датапак · 26.4","d":"Показывает счётчик дней прямо над хотбаром — удобно для выживания и челленджей.","proj":"https://modrinth.com/datapack/daycounter","mc":["26.1","26.1.1","26.1.2","26.2","26.3","26.4"]},
+  {"n":"Remove Stardust Labs Intro Message","a":"Starmute","f":"remove-terralith-intro-message-1.2.2.zip","v":"1.2.2","lic":"MIT","licId":"MIT","s":9477,"u":"https://cdn.modrinth.com/data/sk4iFZGy/versions/xP2c7poa/zRemove_SDL_Intro_v1.2.2.zip","g":"Датапак · 26.1","d":"Убирает вступительное сообщение Stardust Labs при входе в мир.","proj":"https://modrinth.com/datapack/remove-terralith-intro-message","src":"https://github.com/catter1/Stardust_Remove_Intro_Message","mc":["1.19","1.19.1","1.19.2","1.19.3","1.19.4","1.20","1.20.1","1.20.2","1.20.3","1.20.4","1.20.5","1.20.6","1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2","26.3"]},
+  {"n":"Dispensers Place Blocks","a":"adamanti","f":"dispensers-place-blocks-0.0.4.zip","v":"0.0.4","lic":"MIT","licId":"MIT","s":678023,"u":"https://cdn.modrinth.com/data/YLmPAXR1/versions/vypAcFvr/dispensersplaceblocks_0.0.4_data_pack.zip","g":"Датапак · 1.21","d":"Раздатчики получают возможность ставить блоки перед собой в ванильном Minecraft.","proj":"https://modrinth.com/datapack/dispensers-place-blocks","src":"https://gitlab.com/adamanti2/dispensers-place-blocks","mc":["1.21"]},
+  {"n":"Shimmer - Uncrafting Table","a":"ZhuinZ","f":"shimmer-by-zhuinz-1.1.2.zip","v":"1.1.2","lic":"GPL-3.0","licId":"GPL-3.0-only","s":1989701,"u":"https://cdn.modrinth.com/data/EFSx5FpH/versions/fpYHh2el/%C2%A7b%C2%A7lShimmer%20%C2%A7rv1.1.2%20%C2%A76by%20ZhuinZ.zip","g":"Датапак · 26.1","d":"Незеритовая таблица для «распаковки» предметов: брось вещь в воду и получи материалы обратно.","proj":"https://modrinth.com/datapack/shimmer-by-zhuinz","src":"https://github.com/ZhuinZ/shimmer","mc":["1.21","1.21.1","1.21.10","1.21.11","1.21.2","1.21.3","1.21.4","1.21.5","1.21.6","1.21.7","1.21.8","1.21.9","26.1","26.1.1","26.1.2","26.2"]}
 ];
 
 /* обновление файлов до актуальных версий под Minecraft 26.4.1 (и максимально свежие доступные для остальных) */
@@ -1450,7 +1580,28 @@ var ENHANCE = {
   "better_babies.zip": {"shots":[],"cats":["datapack","game-mechanics","mobs"],"deps":[],"tags":["qol"]},
   "sleep-v4.5.2.zip": {"shots":[],"cats":["datapack","adventure","game-mechanics","social"],"deps":[],"tags":["qol"]},
   "Lucky Blocks v1.3.3 [26.3].zip": {"shots":[],"cats":["datapack","adventure","game-mechanics","utility"],"deps":[],"tags":["qol"]},
-  "snowy-biomes-enhanced-26.4-v2.6.zip": {"shots":[],"cats":["datapack","decoration","worldgen"],"deps":[],"tags":["graphics"]}
+  "snowy-biomes-enhanced-26.4-v2.6.zip": {"shots":[],"cats":["datapack","decoration","worldgen"],"deps":[],"tags":["graphics"]},
+  "dreamlight-shaders-1.5.zip": {"shots":[["https://cdn.modrinth.com/data/4A1AZFli/images/26e7f564a590b15a2aabe432b8271299c6739968_350.webp","https://cdn.modrinth.com/data/4A1AZFli/images/26e7f564a590b15a2aabe432b8271299c6739968.png","DreamLight Shaders"],["https://cdn.modrinth.com/data/4A1AZFli/images/dc55566771cf844d9573757f15e635207e33b106_350.webp","https://cdn.modrinth.com/data/4A1AZFli/images/dc55566771cf844d9573757f15e635207e33b106.png","DreamLight Shaders - SunSet"],["https://cdn.modrinth.com/data/4A1AZFli/images/0a686b8fd3f9448c07e973f9f97ce8f8ce5a9f89_350.webp","https://cdn.modrinth.com/data/4A1AZFli/images/0a686b8fd3f9448c07e973f9f97ce8f8ce5a9f89.png","DreamLight Shaders - Sunrise"]],"cats":["bloom","fantasy","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "crumb-CrumbShaders-alpha.7.zip": {"shots":[["https://cdn.modrinth.com/data/IncNSyyi/images/85bd81ed7d7420c8e84cf6db0900536d541a8a61_350.webp","https://cdn.modrinth.com/data/IncNSyyi/images/85bd81ed7d7420c8e84cf6db0900536d541a8a61.png","Dessert"],["https://cdn.modrinth.com/data/IncNSyyi/images/3e1ee18e664d13a54f5b71be8878efd17d3a4ae4_350.webp","https://cdn.modrinth.com/data/IncNSyyi/images/3e1ee18e664d13a54f5b71be8878efd17d3a4ae4.png","Birch Forest"],["https://cdn.modrinth.com/data/IncNSyyi/images/ded0edebf99470a5a502917801b8a3ad6cb71177_350.webp","https://cdn.modrinth.com/data/IncNSyyi/images/ded0edebf99470a5a502917801b8a3ad6cb71177.png","Ice Mountains"]],"cats":["atmosphere","potato","shadows"],"deps":[],"tags":["graphics"]},
+  "baked-potato-shaders-2.0.zip": {"shots":[["https://cdn.modrinth.com/data/x1ZfjCSo/images/cb2d08cd5f464f952bf2cc2d60448d721e62de4f_350.webp","https://cdn.modrinth.com/data/x1ZfjCSo/images/cb2d08cd5f464f952bf2cc2d60448d721e62de4f.png","Crimson"],["https://cdn.modrinth.com/data/x1ZfjCSo/images/79a2d6217650ad0b9aed52d17f5c94234e4acb80_350.webp","https://cdn.modrinth.com/data/x1ZfjCSo/images/79a2d6217650ad0b9aed52d17f5c94234e4acb80.png",""],["https://cdn.modrinth.com/data/x1ZfjCSo/images/81c1bc5b554c86e792b0e0669575986e269e0e57_350.webp","https://cdn.modrinth.com/data/x1ZfjCSo/images/81c1bc5b554c86e792b0e0669575986e269e0e57.png",""]],"cats":["colored-lighting","potato","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "steadfast-shaders-0.9.0.zip": {"shots":[["https://cdn.modrinth.com/data/ch1yZBko/images/4aae4f7da41dc54cfcd8e429be01f9aa7bbcd3e8_350.webp","https://cdn.modrinth.com/data/ch1yZBko/images/4aae4f7da41dc54cfcd8e429be01f9aa7bbcd3e8.png","Desert Village"],["https://cdn.modrinth.com/data/ch1yZBko/images/865f8d4c1e9d31fcf10575baba5adf96308112bc_350.webp","https://cdn.modrinth.com/data/ch1yZBko/images/865f8d4c1e9d31fcf10575baba5adf96308112bc.png","Tropical Island"],["https://cdn.modrinth.com/data/ch1yZBko/images/1618d8ea3c48f10a4f464532970dc9340044c19b_350.webp","https://cdn.modrinth.com/data/ch1yZBko/images/1618d8ea3c48f10a4f464532970dc9340044c19b.png","Valley"]],"cats":["fantasy","low","semi-realistic"],"deps":[],"tags":["graphics"]},
+  "lost-signal-vhs-1.8.1.zip": {"shots":[["https://cdn.modrinth.com/data/lYoE5ym5/images/0175316de2f95c5b77909d0af8640d4cf2609b42_350.webp","https://cdn.modrinth.com/data/lYoE5ym5/images/0175316de2f95c5b77909d0af8640d4cf2609b42.png","Red Corridor Ghosting"],["https://cdn.modrinth.com/data/lYoE5ym5/images/3a6d869ff16a8107ad41db611d633c7f357f1ce1_350.webp","https://cdn.modrinth.com/data/lYoE5ym5/images/3a6d869ff16a8107ad41db611d633c7f357f1ce1.png","Bright Overscan Hall"],["https://cdn.modrinth.com/data/lYoE5ym5/images/939ebf0ea2edc0198a9406ddd0061addd3db75aa_350.webp","https://cdn.modrinth.com/data/lYoE5ym5/images/939ebf0ea2edc0198a9406ddd0061addd3db75aa.png","Damaged Tape Backrooms"]],"cats":["atmosphere","cursed","low"],"deps":[],"tags":["graphics"]},
+  "black-and-white-shaders-3.0.zip": {"shots":[["https://cdn.modrinth.com/data/wFfhUbYQ/images/d1e896925d24486a022046339e5dc881bee346d9_350.webp","https://cdn.modrinth.com/data/wFfhUbYQ/images/d1e896925d24486a022046339e5dc881bee346d9.png","Dark Oak Forest"],["https://cdn.modrinth.com/data/wFfhUbYQ/images/295bc30ce39e2d6f70e41f2178ee8b394ad191b1_350.webp","https://cdn.modrinth.com/data/wFfhUbYQ/images/295bc30ce39e2d6f70e41f2178ee8b394ad191b1.png","Dark Oak Forest 2"],["https://cdn.modrinth.com/data/wFfhUbYQ/images/4369419de184665ebd97b90e1523093fe7dcaa0e_350.webp","https://cdn.modrinth.com/data/wFfhUbYQ/images/4369419de184665ebd97b90e1523093fe7dcaa0e.png","Village"]],"cats":["atmosphere","potato","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "verdantlight-1.5.0.zip": {"shots":[["https://cdn.modrinth.com/data/gvVxbJat/images/8835fefc1fe869f31c55aec40268fc9bc6c5eafb_350.webp","https://cdn.modrinth.com/data/gvVxbJat/images/8835fefc1fe869f31c55aec40268fc9bc6c5eafb.png",""]],"cats":["low","shadows","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "makeup-breezy-shaders-1.0.1.zip": {"shots":[["https://cdn.modrinth.com/data/ZsT2QmUU/images/8301eb3dc2bff705d3e0237eb66e2db87532d1f4_350.webp","https://cdn.modrinth.com/data/ZsT2QmUU/images/8301eb3dc2bff705d3e0237eb66e2db87532d1f4.png",""],["https://cdn.modrinth.com/data/ZsT2QmUU/images/6add37626609b9aabd1c9dc31fd5ce1097b11a1f_350.webp","https://cdn.modrinth.com/data/ZsT2QmUU/images/6add37626609b9aabd1c9dc31fd5ce1097b11a1f.png",""],["https://cdn.modrinth.com/data/ZsT2QmUU/images/e8132c9f4895a4f0f1f6871f6f537aaf5a4e8f4c_350.webp","https://cdn.modrinth.com/data/ZsT2QmUU/images/e8132c9f4895a4f0f1f6871f6f537aaf5a4e8f4c.png",""]],"cats":["cartoon","potato","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "invisible-item-frames-V6.zip": {"shots":[["https://cdn.modrinth.com/data/gfr4403r/images/d164558ee6d1f69f0454a26454beb21bb65a3e39_350.webp","https://cdn.modrinth.com/data/gfr4403r/images/a368a68801bb9ad14a4c15b458b4098cd0bdc5e8.png"," Newer versions"],["https://cdn.modrinth.com/data/gfr4403r/images/b08deb73bcd075a2b7b895f3bd5ed1a1771d00c6_350.webp","https://cdn.modrinth.com/data/gfr4403r/images/4d3c84fc6647772526a7c534c95d43ae76d2bccb.png","Older versions"]],"cats":["decoration","entities","tweaks"],"deps":[],"tags":["build","graphics"]},
+  "vanilla-connected-glass-1.2.0.zip": {"shots":[["https://cdn.modrinth.com/data/CUC4h0GP/images/117237de1a4477533fcfa18e77ddf6dbcd849f02_350.webp","https://cdn.modrinth.com/data/CUC4h0GP/images/117237de1a4477533fcfa18e77ddf6dbcd849f02.jpeg","Neat looking glass panes!"],["https://cdn.modrinth.com/data/CUC4h0GP/images/8ea6e34d2d2e7ce574628eb8b57c6d00a71a14a6_350.webp","https://cdn.modrinth.com/data/CUC4h0GP/images/8ea6e34d2d2e7ce574628eb8b57c6d00a71a14a6.jpeg",""],["https://cdn.modrinth.com/data/CUC4h0GP/images/eeb3e3a40553f639ef7241cb9d4cec5ddd4490ef_350.webp","https://cdn.modrinth.com/data/CUC4h0GP/images/eeb3e3a40553f639ef7241cb9d4cec5ddd4490ef.jpeg","Resource pack compat!"]],"cats":["decoration","tweaks","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "villager-in-a-pack-1.0.0.zip": {"shots":[["https://cdn.modrinth.com/data/9tf9GGch/images/cd2a6afbecd760b327d91260dcc07fdbab8b2b74_350.webp","https://cdn.modrinth.com/data/9tf9GGch/images/cd2a6afbecd760b327d91260dcc07fdbab8b2b74.png","Different villager variants"]],"cats":["16x","cursed","items"],"deps":[],"tags":["graphics","qol"]},
+  "nautilus3d-26.4.zip": {"shots":[["https://cdn.modrinth.com/data/1MyOrwfu/images/6dcbf95363ebe69dba0708fb8f1b933672cbaaf2_350.webp","https://cdn.modrinth.com/data/1MyOrwfu/images/8db4cb372c1abf8756c4e009461898ab293f967b.jpeg","Examples"],["https://cdn.modrinth.com/data/1MyOrwfu/images/a2c3f16739b32705ae9cc41307d1e64d75c1b9a3_350.webp","https://cdn.modrinth.com/data/1MyOrwfu/images/ccf61c18bd986ad93ae2cf18acfedc427593599f.jpeg","Rails"],["https://cdn.modrinth.com/data/1MyOrwfu/images/19b5c7745b7865b656e03bcbb8bc2680bbc39289_350.webp","https://cdn.modrinth.com/data/1MyOrwfu/images/9538aad7ee0b555539d09f397da4e025b4b6a970.jpeg","Cherry blossom"]],"cats":["decoration","models","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "3d-default-1.16.1.zip": {"shots":[["https://cdn.modrinth.com/data/5aPp18Lx/images/7d153928db34a1c1bcbd19f186dbd7342534ccd8_350.webp","https://cdn.modrinth.com/data/5aPp18Lx/images/2306a8172f5af204fdead74b7966774cbe3c381a.png","Block models"],["https://cdn.modrinth.com/data/5aPp18Lx/images/5e04c4a90871d2541b0282fca301f50fa3334280_350.webp","https://cdn.modrinth.com/data/5aPp18Lx/images/439793c9584ebc24238d25b4fee9cc42904a3b00.png","Item models"]],"cats":["blocks","models","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "cute-pumpkin-1.3.zip": {"shots":[["https://cdn.modrinth.com/data/EJtEdO0N/images/991e97902a4e0c4c9dbd65553d8d3e684e1f40ff_350.webp","https://cdn.modrinth.com/data/EJtEdO0N/images/991e97902a4e0c4c9dbd65553d8d3e684e1f40ff.png",""],["https://cdn.modrinth.com/data/EJtEdO0N/images/d6c1a4b26360e747b5b9c6ff1a372cbadf22e542_350.webp","https://cdn.modrinth.com/data/EJtEdO0N/images/d6c1a4b26360e747b5b9c6ff1a372cbadf22e542.png",""],["https://cdn.modrinth.com/data/EJtEdO0N/images/e60854b6145ecc2645fbab42d6e5ccba3c0ad71e_350.webp","https://cdn.modrinth.com/data/EJtEdO0N/images/e60854b6145ecc2645fbab42d6e5ccba3c0ad71e.png",""]],"cats":["blocks","simplistic","vanilla-like"],"deps":[],"tags":["graphics"]},
+  "glass-bottom-boat-32x-0.6.zip": {"shots":[["https://cdn.modrinth.com/data/X2XuCI6o/images/8b050eb2e185e2ab603b7b257b5c44d86685e450_350.webp","https://cdn.modrinth.com/data/X2XuCI6o/images/8b050eb2e185e2ab603b7b257b5c44d86685e450.jpeg","Easily see Underwater."],["https://cdn.modrinth.com/data/X2XuCI6o/images/72baab09be54e80b3e030ae5c0a90dc233d4747e_350.webp","https://cdn.modrinth.com/data/X2XuCI6o/images/fe80e1e57049a9cf24856163555b3ee0ca921669.png","Another Image"],["https://cdn.modrinth.com/data/X2XuCI6o/images/645ad1a44abd166e68bdb614d7372fdc35ec1532_350.webp","https://cdn.modrinth.com/data/X2XuCI6o/images/645ad1a44abd166e68bdb614d7372fdc35ec1532.jpeg","All Boats"]],"cats":["32x","tweaks","utility"],"deps":[],"tags":["graphics","qol"]},
+  "skyblock-advancements-1.0.13.zip": {"shots":[["https://cdn.modrinth.com/data/xuhPkHjq/images/1cdccb4d16535684d80b6b89f41bb3531e117354.png","https://cdn.modrinth.com/data/xuhPkHjq/images/1cdccb4d16535684d80b6b89f41bb3531e117354.png","Rearranged Advancements"],["https://cdn.modrinth.com/data/xuhPkHjq/images/c7fdd6821520afad2bcf27d72db9a605dc76199a_350.webp","https://cdn.modrinth.com/data/xuhPkHjq/images/9b77a0ef4d348b04bec63e23db3a58423c8cc138.png","Tutorial of Cobblestone Generator"],["https://cdn.modrinth.com/data/xuhPkHjq/images/9d04d39dd9f31e2844ee166321f644002e2cf034.png","https://cdn.modrinth.com/data/xuhPkHjq/images/9d04d39dd9f31e2844ee166321f644002e2cf034.png","Guided Advancements"]],"cats":["adventure"],"deps":[],"tags":["qol"]},
+  "arboria-1.3.3.zip": {"shots":[["https://cdn.modrinth.com/data/IuVnevHX/images/082f1016770fccf192c60f7bfd66a5d506bb8f7d_350.webp","https://cdn.modrinth.com/data/IuVnevHX/images/082f1016770fccf192c60f7bfd66a5d506bb8f7d.png","Forest"],["https://cdn.modrinth.com/data/IuVnevHX/images/445cccd917177a379c361bb487e548ce89185351_350.webp","https://cdn.modrinth.com/data/IuVnevHX/images/aa179b9f2d770ff7c27c8a81d2ae4daeea7ff7a1.png","Snowy Plains"],["https://cdn.modrinth.com/data/IuVnevHX/images/f680119a54c69383644613f080691f214e62b9ef_350.webp","https://cdn.modrinth.com/data/IuVnevHX/images/d0b141687629298e464b83f100d98eba6a46b246.png","Old Growth Pine Taiga"]],"cats":["worldgen"],"deps":[],"tags":["graphics","qol"]},
+  "daycounter-4.zip": {"shots":[["https://cdn.modrinth.com/data/RWVRgj8Z/images/1007698343e0b75a9c7313768c1a94584a2fcccf_350.webp","https://cdn.modrinth.com/data/RWVRgj8Z/images/957bb73640fd071f98c09d7baddaf34a30e97386.png",""],["https://cdn.modrinth.com/data/RWVRgj8Z/images/c4480be877cac4c58144d2c9b2e76ba69de803c1_350.webp","https://cdn.modrinth.com/data/RWVRgj8Z/images/c4480be877cac4c58144d2c9b2e76ba69de803c1.png","Day Counter + (with Coordinate and 24H Time)"],["https://cdn.modrinth.com/data/RWVRgj8Z/images/df941e13ee46e80914fc0247cf14f8399df86cf8_350.webp","https://cdn.modrinth.com/data/RWVRgj8Z/images/df941e13ee46e80914fc0247cf14f8399df86cf8.png","Day 1"]],"cats":["game-mechanics","utility"],"deps":[],"tags":["qol"]},
+  "remove-terralith-intro-message-1.2.2.zip": {"shots":[["https://cdn.modrinth.com/data/sk4iFZGy/images/5b299a498790a3005a1738a329606e3e94ea0db9_350.webp","https://cdn.modrinth.com/data/sk4iFZGy/images/5b299a498790a3005a1738a329606e3e94ea0db9.png","The Intro Message"]],"cats":["utility"],"deps":[],"tags":["qol"]},
+  "dispensers-place-blocks-0.0.4.zip": {"shots":[],"cats":["game-mechanics","technology","utility"],"deps":[],"tags":["qol","build"]},
+  "shimmer-by-zhuinz-1.1.2.zip": {"shots":[["https://cdn.modrinth.com/data/EFSx5FpH/images/475c279fe0612605783ad3f957dae8b8d2bb05e3_350.webp","https://cdn.modrinth.com/data/EFSx5FpH/images/475c279fe0612605783ad3f957dae8b8d2bb05e3.png","Shimmer Liquid"],["https://cdn.modrinth.com/data/EFSx5FpH/images/8145b04c456cf7afdb77bd348420735fb8ebb70a_350.webp","https://cdn.modrinth.com/data/EFSx5FpH/images/8145b04c456cf7afdb77bd348420735fb8ebb70a.png","Sparkling Shimmer Lake"]],"cats":["economy","game-mechanics","utility"],"deps":[],"tags":["qol"]}
 };
 FILES.forEach(function(m){
   var e = ENHANCE[m.f];
@@ -2454,6 +2605,8 @@ if (themeToggle) themeToggle.addEventListener("click", function(){
 
 /* ---------- лента «Что нового» и глобальный поиск ---------- */
 var FEED = [
+  { date:"28.12.2026", title:"Больше шейдеров, ресурс-паков и датапаков", text:"Каталог пополнился: 8 новых шейдеров, 7 ресурс-паков и 6 датапаков. Всего — 169 файлов, 100 карт и обновлённый конструктор сборки.", href:"#files", cta:"Смотреть файлы" },
+  { date:"28.12.2026", title:"Конструктор сборки с проверкой зависимостей", text:"Выберите версию Minecraft и моды — сайт покажет недостающие внутренние зависимости, внешние требования и поможет скачать список сборки.", href:"#builder", cta:"Открыть конструктор" },
   { date:"28.12.2026", title:"Все версии Minecraft и скачивание через сайт", text:"Добавлены все версии Minecraft для модов: 3811 дополнительных версий, а в фильтре «Версия» — 110 версий Minecraft. Скачивание запускается через сайт, без перехода на другие страницы.", href:"#files", cta:"Открыть файлы" },
   { date:"28.12.2026", title:"Глобальный поиск и лента «Что нового»", text:"В шапке появился поиск по модам, датапакам, картам, сборкам и разделам сайта. Горячая клавиша — Ctrl+K.", href:"#feed", cta:"К ленте" },
   { date:"28.12.2026", title:"Нейросеть в ИИ-помощнике", text:"В настройках ИИ-помощника (⚙) можно подключить OpenAI-совместимый API и свой ключ. Без ключа работает локальный помощник.", href:"#aiFab", cta:"Открыть помощника" },
@@ -2462,7 +2615,8 @@ var FEED = [
   { date:"27.12.2026", title:"Датапаки, сборки, скриншоты и гайды", text:"15 датапаков, 4 сборки модов, скриншоты у 94 проектов, зависимости, избранное с экспортом и PWA.", href:"#builds", cta:"К сборкам" }
 ];
 var GS_PAGES = [
-  { title:"Файлы и датапаки", text:"148 файлов, фильтры по версии Minecraft, загрузчику и тегам", href:"#files" },
+  { title:"Конструктор сборки", text:"Сборка модов с проверкой зависимостей", href:"#builder" },
+  { title:"Файлы и датапаки", text:"169 файлов, фильтры по версии Minecraft, загрузчику и тегам", href:"#files" },
   { title:"Сборки модов", text:"Оптимизация, PvP, Строительство и Для слабых ПК", href:"#builds" },
   { title:"Карты Minecraft", text:"100 карт по 14 жанрам", href:"#maps" },
   { title:"Гайды и установка", text:"Fabric, Iris, шейдеры, датапаки и FAQ", href:"#guides" },
@@ -2534,7 +2688,7 @@ function initGlobalSearch(){
   function render(q){
     var query = q.trim();
     if (!query) {
-      results.innerHTML = '<div class="gsearch-empty">Ищите по 148 файлам, 100 картам, 4 сборкам и разделам сайта. Горячая клавиша — Ctrl+K.</div>' + FEED.slice(0, 4).map(function(e){ return '<a class="gsearch-item" href="#feed" data-gs-close="1"><span class="gs-kind">Новое</span><div><b>' + esc(e.title) + '</b><span class="gs-meta">' + esc(e.date) + '</span><small>' + esc(e.text.slice(0, 130)) + '</small></div></a>'; }).join("");
+      results.innerHTML = '<div class="gsearch-empty">Ищите по 169 файлам, 100 картам, 4 сборкам и разделам сайта. Горячая клавиша — Ctrl+K.</div>' + FEED.slice(0, 4).map(function(e){ return '<a class="gsearch-item" href="#feed" data-gs-close="1"><span class="gs-kind">Новое</span><div><b>' + esc(e.title) + '</b><span class="gs-meta">' + esc(e.date) + '</span><small>' + esc(e.text.slice(0, 130)) + '</small></div></a>'; }).join("");
       return;
     }
     var list = gsSearch(query);
@@ -2587,7 +2741,149 @@ function renderFeed(){
   el.addEventListener("click", function(e){ var a = e.target.closest("[data-feed-ai]"); if (a) { e.preventDefault(); var fab = document.getElementById("aiFab"); if (fab) fab.click(); } });
 }
 
-renderFeed(); initGlobalSearch(); renderVersionFilter(); renderChips(); renderTagChips(); renderBuilds(); render(); updateFavUI();
+/* ---------- конструктор сборки с проверкой зависимостей ---------- */
+var builderSel = {};
+function builderEntryMc(x){
+  var txt = x && (x.lab || x.g) || "";
+  var mm = String(txt).match(/\d+\.\d+(?:\.\d+)?/);
+  return mm ? mm[0] : "";
+}
+function builderVersionFor(m, mc){
+  var vs = m.versions || [];
+  for (var i = 0; i < vs.length; i++) if (builderEntryMc(vs[i]) === mc) return vs[i];
+  return null;
+}
+function builderAllVersions(){
+  var set = {};
+  FILES.forEach(function(m){
+    if (groupOf(m) !== "mods") return;
+    (m.versions || []).forEach(function(x){ var mc = builderEntryMc(x); if (mc) set[mc] = 1; });
+  });
+  return Object.keys(set).sort(function(a, b){
+    var aa = a.split(".").map(Number), bb = b.split(".").map(Number);
+    for (var i = 0; i < Math.max(aa.length, bb.length); i++){ var x = aa[i] || 0, y = bb[i] || 0; if (x !== y) return y - x; }
+    return b.localeCompare(a);
+  });
+}
+function initBuilder(){
+  var root = document.getElementById("builder"); if (!root) return;
+  var verEl = document.getElementById("builderVer"), tagEl = document.getElementById("builderTag"), searchEl = document.getElementById("builderSearch"), listEl = document.getElementById("builderMods"), countEl = document.getElementById("builderCount"), selCountEl = document.getElementById("builderSelectedCount"), selEl = document.getElementById("builderSelected"), checkEl = document.getElementById("builderCheck"), statusEl = document.getElementById("builderStatus"), exportBtn = document.getElementById("builderExport"), clearBtn = document.getElementById("builderClear");
+  if (!verEl || !tagEl || !searchEl || !listEl || !checkEl) return;
+  var versions = builderAllVersions();
+  verEl.innerHTML = versions.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
+  var defVer = versions.indexOf("26.4.1") !== -1 ? "26.4.1" : (versions[0] || "");
+  verEl.value = defVer;
+  tagEl.innerHTML = '<option value="all">Все теги</option>' + TAG_DEFS.map(function(td){ return '<option value="' + esc(td[0]) + '">' + esc(td[1]) + '</option>'; }).join('');
+  function setStatus(msg){ if (statusEl) statusEl.textContent = msg || ""; }
+  function curMc(){ return verEl.value || defVer; }
+  function compatible(m, mc){ return groupOf(m) === "mods" && mcSet(m).indexOf(mc) !== -1; }
+  function modsForList(){
+    var mc = curMc(), tag = tagEl.value, q = searchEl.value.trim().toLowerCase().replace(/ё/g, "е");
+    return FILES.filter(function(m){
+      if (!compatible(m, mc)) return false;
+      if (tag !== "all" && (m.tags || []).indexOf(tag) === -1) return false;
+      if (!q) return true;
+      return (m.n + " " + m.a + " " + (m.d || "") + " " + (m.tags || []).map(tagLabel).join(" ")).toLowerCase().replace(/ё/g, "е").indexOf(q) !== -1;
+    });
+  }
+  function renderMods(){
+    var list = modsForList(), mc = curMc();
+    var totalCompat = FILES.filter(function(m){ return compatible(m, mc); }).length;
+    if (countEl) countEl.textContent = "Доступно: " + list.length + " из " + totalCompat + " модов для " + mc;
+    if (!list.length){ listEl.innerHTML = '<div class="builder-empty">Моды по фильтру не найдены. Сбросьте тег или измените запрос.</div>'; return; }
+    listEl.innerHTML = list.map(function(m){
+      var ver = builderVersionFor(m, mc) || m.versions[0] || m;
+      var tags = (m.tags || []).map(function(t){ return tagLabel(t); }).join(" · ");
+      var depN = (m.deps || []).length;
+      var on = !!builderSel[m.f];
+      return '<label class="b-mod' + (on ? ' is-on' : '') + '"><input type="checkbox" data-b-mod="' + esc(m.f) + '"' + (on ? ' checked' : '') + '><span class="b-mod-body"><b>' + esc(m.n) + '</b><span class="b-meta">v' + esc(ver.v) + ' · ' + esc(m.a) + ' · ' + esc(m.lic) + '</span><span class="b-tags">' + esc(tags || "QoL") + (depN ? ' · ' + depN + ' зав.' : '') + '</span></span></label>';
+    }).join("");
+  }
+  function selectedMods(){
+    return Object.keys(builderSel).map(function(f){ return FILES.filter(function(m){ return m.f === f; })[0]; }).filter(Boolean);
+  }
+  function sizeLabel(bytes){
+    if (!bytes) return "0 КБ";
+    if (bytes >= 1048576) return (bytes / 1048576).toFixed(1).replace(".", ",") + " МБ";
+    return Math.max(1, Math.round(bytes / 1024)) + " КБ";
+  }
+  function renderSelected(){
+    var mods = selectedMods(), mc = curMc();
+    var total = mods.reduce(function(s, m){ var v = builderVersionFor(m, mc) || m; return s + (v.s || m.s || 0); }, 0);
+    if (selCountEl) selCountEl.textContent = "Выбрано: " + mods.length + " · " + sizeLabel(total);
+    if (selEl){
+      selEl.innerHTML = mods.length
+        ? mods.map(function(m){ return '<span class="b-chip"><a href="#mod=' + encodeURIComponent(m.f) + '">' + esc(m.n) + '</a><button type="button" data-b-remove="' + esc(m.f) + '" aria-label="Убрать ' + esc(m.n) + '">×</button></span>'; }).join("")
+        : '<div class="builder-empty">Отметьте моды слева — зависимости проверятся автоматически.</div>';
+    }
+    var missing = [], ext = [], seenMissing = {}, seenExt = {};
+    mods.forEach(function(m){
+      (m.deps || []).forEach(function(d){
+        if (!d || !d[1]) return;
+        var href = d[1], isExt = !!d[2];
+        if (!isExt && href.indexOf("#mod=") === 0){
+          var depF = ""; try { depF = decodeURIComponent(href.slice(5)); } catch (e) { depF = href.slice(5); }
+          if (!builderSel[depF]){
+            var dm = FILES.filter(function(x){ return x.f === depF; })[0];
+            if (dm && compatible(dm, mc)){
+              if (!seenMissing[dm.f]){ seenMissing[dm.f] = 1; missing.push(dm); }
+            } else if (!seenExt[d[0]]) { seenExt[d[0]] = 1; ext.push({ name: d[0] }); }
+          }
+        } else if (!seenExt[d[0]]) { seenExt[d[0]] = 1; ext.push({ name: d[0] }); }
+      });
+    });
+    var html = "";
+    if (!mods.length) html = '<p class="builder-hint">Выберите моды — сайт проверит, все ли зависимости выбраны.</p>';
+    else if (!missing.length && !ext.length) html = '<p class="builder-ok">✓ Все зависимости учтены.</p>';
+    else {
+      html += '<p class="builder-warn">Проверка зависимостей:</p>';
+      if (missing.length) html += '<div class="builder-deps"><b>Не хватает в сборке:</b> ' + missing.map(function(m){ return esc(m.n); }).join(", ") + '<br><button type="button" data-b-add-deps="' + esc(missing.map(function(m){ return m.f; }).join(",")) + '">Добавить недостающие (' + missing.length + ')</button></div>';
+      if (ext.length) html += '<div class="builder-deps ext"><b>Внешние зависимости:</b> ' + ext.map(function(d){ return esc(d.name); }).join(", ") + ' — их нет в каталоге, установите отдельно.</div>';
+    }
+    checkEl.innerHTML = html;
+  }
+  function refresh(){ renderMods(); renderSelected(); }
+  verEl.addEventListener("change", function(){
+    var mc = curMc(), removed = [];
+    Object.keys(builderSel).forEach(function(f){
+      var m = FILES.filter(function(x){ return x.f === f; })[0];
+      if (!m || !compatible(m, mc)){ delete builderSel[f]; if (m) removed.push(m.n); }
+    });
+    refresh();
+    setStatus(removed.length ? "Убраны несовместимые с " + mc + ": " + removed.join(", ") : "");
+  });
+  tagEl.addEventListener("change", renderMods);
+  searchEl.addEventListener("input", renderMods);
+  listEl.addEventListener("change", function(e){
+    var cb = e.target.closest("[data-b-mod]"); if (!cb) return;
+    var f = cb.getAttribute("data-b-mod");
+    if (cb.checked) builderSel[f] = true; else delete builderSel[f];
+    refresh();
+  });
+  if (selEl) selEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-b-remove]"); if (!b) return;
+    delete builderSel[b.getAttribute("data-b-remove")]; refresh();
+  });
+  checkEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-b-add-deps]"); if (!b) return;
+    b.getAttribute("data-b-add-deps").split(",").forEach(function(f){ if (f) builderSel[f] = true; });
+    refresh(); setStatus("Недостающие зависимости добавлены.");
+  });
+  if (clearBtn) clearBtn.addEventListener("click", function(){ builderSel = {}; refresh(); setStatus("Сборка очищена."); });
+  if (exportBtn) exportBtn.addEventListener("click", function(){
+    var mods = selectedMods(); if (!mods.length){ setStatus("Сначала выберите моды для сборки."); return; }
+    var mc = curMc(), lines = ["ModLibrary — сборка для Minecraft " + mc, "Модов: " + mods.length, ""];
+    mods.forEach(function(m){ var v = builderVersionFor(m, mc) || m.versions[0] || m; lines.push("- " + m.n + " — v" + v.v + " — " + v.f + " (" + m.a + ", " + m.lic + ")"); });
+    if (checkEl && /Не хватает|Внешние/.test(checkEl.textContent)) lines.push("", "Проверка зависимостей: " + checkEl.textContent.replace(/\s+/g, " ").trim());
+    var blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "modlibrary-build-" + mc + ".txt"; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 600);
+    setStatus("Список сборки скачан.");
+  });
+  refresh();
+}
+
+renderFeed(); initGlobalSearch(); initBuilder(); renderVersionFilter(); renderChips(); renderTagChips(); renderBuilds(); render(); updateFavUI();
 
 /* ---------- карты Minecraft (скачивание архивов без переходов) ---------- */
 var MAPS = [
