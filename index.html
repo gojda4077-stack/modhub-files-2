@@ -419,6 +419,35 @@ body.light .builder-deps button{background:rgba(255,106,19,.08);color:#8a3b00}
   .nav::-webkit-scrollbar{display:none}
   .nav a{flex:none}
 }
+/* Лаунчер ModLibrary */
+.launcher-card{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:24px;padding:30px;border-radius:24px;overflow:hidden;border:1px solid rgba(255,122,26,.25);background:radial-gradient(520px 320px at 90% 0,rgba(255,106,19,.24),transparent 65%),linear-gradient(120deg,rgba(16,11,9,.96),rgba(24,15,10,.86));box-shadow:0 24px 70px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05)}
+.launcher-card::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:42px 42px;-webkit-mask-image:linear-gradient(90deg,transparent 10%,#000 85%);mask-image:linear-gradient(90deg,transparent 10%,#000 85%)}
+.launcher-card>*{position:relative}
+.launcher-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-soft)}
+.launcher-kicker::before{content:"";width:8px;height:8px;background:var(--orange);transform:rotate(45deg)}
+.launcher-info h3{margin:0 0 10px;font-family:var(--font-display);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(23px,2.8vw,34px);line-height:1.03;color:var(--white)}
+.launcher-info p{margin:0;max-width:590px;font-size:14px;line-height:1.6;color:var(--muted)}
+.launcher-features{list-style:none;margin:17px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.launcher-features li{display:flex;align-items:flex-start;gap:8px;color:#dbd0c8;font-size:12.5px;line-height:1.45}
+.launcher-features li::before{content:"";width:6px;height:6px;margin-top:5px;background:var(--orange);transform:rotate(45deg);flex:none}
+.launcher-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.launcher-download{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;background:linear-gradient(135deg,var(--orange),#ff8b2e);color:var(--ink)!important;text-decoration:none;font-family:var(--font-display);font-style:italic;font-weight:900;text-transform:uppercase;font-size:15px;letter-spacing:.03em;box-shadow:0 12px 28px rgba(255,106,19,.25);transition:transform .15s,filter .15s}
+.launcher-download:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.launcher-download span{font-family:var(--font-body);font-style:normal;font-size:11px;font-weight:800;opacity:.72}
+.launcher-size{color:var(--dim);font-size:12px;line-height:1.4}
+.launcher-steps{padding:18px;border-radius:16px;border:1px solid var(--line);background:rgba(9,7,6,.5);display:grid;gap:11px;align-content:start}
+.launcher-step{display:flex;gap:11px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--soft)}
+.launcher-step b{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:7px;background:rgba(255,106,19,.14);border:1px solid rgba(255,122,26,.35);color:var(--orange-soft);font-size:12px}
+.launcher-step code,.launcher-note code{font:600 12px Consolas,"Cascadia Mono",monospace;color:#ffcf9e;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.launcher-note{margin:3px 0 0;padding-top:11px;border-top:1px solid rgba(255,255,255,.07);font-size:12px;line-height:1.55;color:var(--dim)}
+body.light .launcher-card{background:radial-gradient(520px 320px at 90% 0,rgba(255,106,19,.13),transparent 65%),linear-gradient(120deg,#fffdfb,#f6f2ed);border-color:rgba(80,40,10,.2);box-shadow:0 18px 50px rgba(80,40,10,.12)}
+body.light .launcher-info h3{color:#24170f}
+body.light .launcher-info p,body.light .launcher-features li,body.light .launcher-step{color:#5a4739}
+body.light .launcher-steps{background:rgba(255,250,245,.72);border-color:rgba(80,40,10,.14)}
+body.light .launcher-kicker,body.light .launcher-step b{color:#b54800}
+body.light .launcher-step code,body.light .launcher-note code{color:#8a3b00;background:#fff;border-color:rgba(80,40,10,.18)}
+@media (max-width:960px){.launcher-card{grid-template-columns:1fr;padding:22px}}
+@media (max-width:760px){.launcher-card{padding:18px;border-radius:20px}.launcher-features{grid-template-columns:1fr}.launcher-actions{align-items:stretch}.launcher-download{width:100%}.launcher-size{width:100%}}
 </style>
 </head>
 <body id="top">
@@ -437,6 +466,7 @@ body.light .builder-deps button{background:rgba(255,106,19,.08);color:#8a3b00}
     <nav class="nav" aria-label="Навигация">
       <a href="#files">Файлы</a>
       <a href="#builds">Сборки</a>
+      <a href="#launcher">Лаунчер</a>
       <a href="#builder">Конструктор</a>
       <a href="#maps">Карты</a>
       <a href="#feed">Новое</a>
@@ -459,6 +489,7 @@ body.light .builder-deps button{background:rgba(255,106,19,.08);color:#8a3b00}
       <li>169 файлов</li>
       <li>100 карт</li>
       <li>21 датапак</li>
+      <li>Лаунчер для Windows</li>
       <li>Только открытые лицензии</li>
     </ul>
   </section>
@@ -508,6 +539,36 @@ body.light .builder-deps button{background:rgba(255,106,19,.08);color:#8a3b00}
       <p class="sec-note">Готовые наборы для типичных задач: оптимизация, PvP, строительство и слабые ПК. Нажмите на мод в подборке, чтобы открыть его описание.</p>
     </div>
     <div class="builds" id="buildList"></div>
+  </section>
+
+  <section class="section" id="launcher" aria-labelledby="launcherTitle">
+    <div class="sec-head">
+      <h2 class="sec-title" id="launcherTitle">ЛАУНЧЕР <span style="color:var(--orange)">MODLIBRARY</span></h2>
+      <p class="sec-note">Отдельный Windows-лаунчер в стиле сайта: находит установленные версии Minecraft, запускает игру и показывает содержимое .minecraft.</p>
+    </div>
+    <div class="launcher-card">
+      <div class="launcher-info">
+        <span class="launcher-kicker">Windows 10/11 · версия 1.0 · бесплатно</span>
+        <h3>Твой Minecraft — в стиле ModLibrary</h3>
+        <p>Тёмная тема, оранжевые акценты и пиксельные блоки. Лаунчер сам находит установленные версии в .minecraft, позволяет выбрать ник и память, а затем запускает игру одной кнопкой.</p>
+        <ul class="launcher-features">
+          <li>Fabric, Vanilla, Forge и NeoForge</li>
+          <li>Быстрый запуск и проверка команды</li>
+          <li>Моды, ресурс-паки, шейдеры и миры</li>
+          <li>Настройки ника, памяти и папки игры</li>
+        </ul>
+        <div class="launcher-actions">
+          <a class="launcher-download" href="ModLibraryLauncher.zip" download>Скачать лаунчер <span>.zip</span></a>
+          <span class="launcher-size">24 КБ · нужен PowerShell и Java из runtime игры</span>
+        </div>
+      </div>
+      <div class="launcher-steps">
+        <div class="launcher-step"><b>1</b><span>Скачай архив и распакуй его в отдельную папку.</span></div>
+        <div class="launcher-step"><b>2</b><span>Запусти <code>ModLibraryLauncher.cmd</code> — откроется окно лаунчера в стиле сайта.</span></div>
+        <div class="launcher-step"><b>3</b><span>Выбери версию, ник и нажми «Запустить Minecraft».</span></div>
+        <p class="launcher-note">Нужны установленные версии Minecraft в <code>%APPDATA%\\.minecraft</code>. Аккаунт не требуется: используется выбранный ник и офлайн-профиль.</p>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="builder" aria-labelledby="builderTitle">
@@ -2605,6 +2666,7 @@ if (themeToggle) themeToggle.addEventListener("click", function(){
 
 /* ---------- лента «Что нового» и глобальный поиск ---------- */
 var FEED = [
+  { date:"31.12.2026", title:"Лаунчер ModLibrary для Windows", text:"Опубликован отдельный лаунчер в стиле сайта: находит версии в .minecraft, запускает игру и показывает моды, паки, шейдеры и миры.", href:"#launcher", cta:"Скачать лаунчер" },
   { date:"28.12.2026", title:"Больше шейдеров, ресурс-паков и датапаков", text:"Каталог пополнился: 8 новых шейдеров, 7 ресурс-паков и 6 датапаков. Всего — 169 файлов, 100 карт и обновлённый конструктор сборки.", href:"#files", cta:"Смотреть файлы" },
   { date:"28.12.2026", title:"Конструктор сборки с проверкой зависимостей", text:"Выберите версию Minecraft и моды — сайт покажет недостающие внутренние зависимости, внешние требования и поможет скачать список сборки.", href:"#builder", cta:"Открыть конструктор" },
   { date:"28.12.2026", title:"Все версии Minecraft и скачивание через сайт", text:"Добавлены все версии Minecraft для модов: 3811 дополнительных версий, а в фильтре «Версия» — 110 версий Minecraft. Скачивание запускается через сайт, без перехода на другие страницы.", href:"#files", cta:"Открыть файлы" },
@@ -2615,6 +2677,7 @@ var FEED = [
   { date:"27.12.2026", title:"Датапаки, сборки, скриншоты и гайды", text:"15 датапаков, 4 сборки модов, скриншоты у 94 проектов, зависимости, избранное с экспортом и PWA.", href:"#builds", cta:"К сборкам" }
 ];
 var GS_PAGES = [
+  { title:"Лаунчер ModLibrary", text:"Windows-лаунчер в стиле сайта: скачать .zip", href:"#launcher" },
   { title:"Конструктор сборки", text:"Сборка модов с проверкой зависимостей", href:"#builder" },
   { title:"Файлы и датапаки", text:"169 файлов, фильтры по версии Minecraft, загрузчику и тегам", href:"#files" },
   { title:"Сборки модов", text:"Оптимизация, PvP, Строительство и Для слабых ПК", href:"#builds" },
