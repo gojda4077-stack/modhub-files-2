@@ -1,4 +1,4 @@
-const CACHE = "modlibrary-v4";
+const CACHE = "modlibrary-v5";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
   event.waitUntil(
