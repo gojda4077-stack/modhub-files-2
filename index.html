@@ -544,29 +544,29 @@ body.light .launcher-step code,body.light .launcher-note code{color:#8a3b00;back
   <section class="section" id="launcher" aria-labelledby="launcherTitle">
     <div class="sec-head">
       <h2 class="sec-title" id="launcherTitle">ЛАУНЧЕР <span style="color:var(--orange)">MODLIBRARY</span></h2>
-      <p class="sec-note">Отдельный Windows-лаунчер в стиле сайта: находит установленные версии Minecraft, запускает игру и показывает содержимое .minecraft.</p>
+      <p class="sec-note">Полноценный Windows-лаунчер в стиле сайта: устанавливает Vanilla и Fabric, докачивает библиотеки и ресурсы, чинит версии и запускает игру.</p>
     </div>
     <div class="launcher-card">
       <div class="launcher-info">
-        <span class="launcher-kicker">Windows 10/11 · версия 1.0 · бесплатно</span>
+        <span class="launcher-kicker">Windows 10/11 · версия 1.1 · бесплатно</span>
         <h3>Твой Minecraft — в стиле ModLibrary</h3>
-        <p>Тёмная тема, оранжевые акценты и пиксельные блоки. Лаунчер сам находит установленные версии в .minecraft, позволяет выбрать ник и память, а затем запускает игру одной кнопкой.</p>
+        <p>Тёмная тема, оранжевые акценты и пиксельные блоки. Лаунчер устанавливает любую версию с Mojang, ставит Fabric, сам докачивает библиотеки и ресурсы, чинит уже установленные сборки и запускает игру одной кнопкой.</p>
         <ul class="launcher-features">
-          <li>Fabric, Vanilla, Forge и NeoForge</li>
-          <li>Быстрый запуск и проверка команды</li>
-          <li>Моды, ресурс-паки, шейдеры и миры</li>
-          <li>Настройки ника, памяти и папки игры</li>
+          <li>Установка Vanilla и Fabric с Mojang</li>
+          <li>Автозагрузка клиента, библиотек и ресурсов</li>
+          <li>Починка установленных версий и запуск</li>
+          <li>Моды, ресурс-паки, шейдеры, миры и настройки</li>
         </ul>
         <div class="launcher-actions">
           <a class="launcher-download" href="ModLibraryLauncher.zip" download>Скачать лаунчер <span>.zip</span></a>
-          <span class="launcher-size">24 КБ · нужен PowerShell и Java из runtime игры</span>
+          <span class="launcher-size">Windows 10/11 · PowerShell и Java из runtime игры</span>
         </div>
       </div>
       <div class="launcher-steps">
         <div class="launcher-step"><b>1</b><span>Скачай архив и распакуй его в отдельную папку.</span></div>
         <div class="launcher-step"><b>2</b><span>Запусти <code>ModLibraryLauncher.cmd</code> — откроется окно лаунчера в стиле сайта.</span></div>
-        <div class="launcher-step"><b>3</b><span>Выбери версию, ник и нажми «Запустить Minecraft».</span></div>
-        <p class="launcher-note">Нужны установленные версии Minecraft в <code>%APPDATA%\\.minecraft</code>. Аккаунт не требуется: используется выбранный ник и офлайн-профиль.</p>
+        <div class="launcher-step"><b>3</b><span>Установи нужную версию или выбери готовую и нажми «Запустить Minecraft».</span></div>
+        <p class="launcher-note">Vanilla и Fabric устанавливаются прямо из лаунчера, а установленные версии можно починить. Аккаунт не требуется: используется выбранный ник и офлайн-профиль.</p>
       </div>
     </div>
   </section>
@@ -2666,7 +2666,7 @@ if (themeToggle) themeToggle.addEventListener("click", function(){
 
 /* ---------- лента «Что нового» и глобальный поиск ---------- */
 var FEED = [
-  { date:"31.12.2026", title:"Лаунчер ModLibrary для Windows", text:"Опубликован отдельный лаунчер в стиле сайта: находит версии в .minecraft, запускает игру и показывает моды, паки, шейдеры и миры.", href:"#launcher", cta:"Скачать лаунчер" },
+  { date:"31.12.2026", title:"Лаунчер ModLibrary 1.1: установка Minecraft и Fabric", text:"Полноценный лаунчер в стиле сайта: устанавливает Vanilla и Fabric с Mojang, докачивает библиотеки и ресурсы, чинит версии и запускает игру.", href:"#launcher", cta:"Скачать лаунчер 1.1" },
   { date:"28.12.2026", title:"Больше шейдеров, ресурс-паков и датапаков", text:"Каталог пополнился: 8 новых шейдеров, 7 ресурс-паков и 6 датапаков. Всего — 169 файлов, 100 карт и обновлённый конструктор сборки.", href:"#files", cta:"Смотреть файлы" },
   { date:"28.12.2026", title:"Конструктор сборки с проверкой зависимостей", text:"Выберите версию Minecraft и моды — сайт покажет недостающие внутренние зависимости, внешние требования и поможет скачать список сборки.", href:"#builder", cta:"Открыть конструктор" },
   { date:"28.12.2026", title:"Все версии Minecraft и скачивание через сайт", text:"Добавлены все версии Minecraft для модов: 3811 дополнительных версий, а в фильтре «Версия» — 110 версий Minecraft. Скачивание запускается через сайт, без перехода на другие страницы.", href:"#files", cta:"Открыть файлы" },
