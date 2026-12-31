@@ -1,4 +1,4 @@
-const CACHE = "modlibrary-v3";
+const CACHE = "modlibrary-v4";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -45,8 +45,10 @@ self.addEventListener("fetch", (event) => {
   }
   const isPage = event.request.mode === "navigate" || event.request.destination === "document" || url.pathname.endsWith("/") || url.pathname.endsWith(".html");
   if (isPage) {
+    const freshUrl = new URL(event.request.url);
+    freshUrl.searchParams.set("_fresh", Date.now());
     event.respondWith(
-      fetch(event.request, { cache: "no-store" })
+      fetch(freshUrl.href, { cache: "no-store" })
         .then((response) => {
           const copy = response.clone();
           caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
@@ -57,7 +59,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   event.respondWith(
-    fetch(event.request).then((response) => {
+    fetch(event.request, { cache: "no-store" }).then((response) => {
       const copy = response.clone();
       caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
       return response;

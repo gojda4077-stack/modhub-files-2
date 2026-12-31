@@ -7,6 +7,9 @@
 <title>ModLibrary — моды, датапаки, шейдеры, ресурс-паки и карты для Minecraft 26.4.1</title>
 <meta name="description" content="ModLibrary — моды, датапаки, шейдеры, ресурс-паки и 100 карт Minecraft 26.4.1 с открытыми лицензиями: скачивание с сайта и Modrinth CDN.">
 <meta name="theme-color" content="#0b0807">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 22 7 12 12 2 7Z' fill='%237cc646'/%3E%3Cpath d='M2 7 12 12 12 22 2 17Z' fill='%237a5335'/%3E%3Cpath d='M22 7 12 12 12 22 22 17Z' fill='%235a3c26'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
@@ -544,29 +547,29 @@ body.light .launcher-step code,body.light .launcher-note code{color:#8a3b00;back
   <section class="section" id="launcher" aria-labelledby="launcherTitle">
     <div class="sec-head">
       <h2 class="sec-title" id="launcherTitle">ЛАУНЧЕР <span style="color:var(--orange)">MODLIBRARY</span></h2>
-      <p class="sec-note">Полноценный Windows-лаунчер в стиле сайта: 3 аккаунта, друзья и предложения, моды из каталога ModLibrary, установка Vanilla и Fabric, починка версий и запуск игры.</p>
+      <p class="sec-note">Полноценный Windows-лаунчер в стиле сайта одним файлом .exe — без распаковки и без консоли: 3 аккаунта, друзья и предложения, моды из каталога ModLibrary, установка Vanilla и Fabric, починка версий и запуск игры.</p>
     </div>
     <div class="launcher-card">
       <div class="launcher-info">
-        <span class="launcher-kicker">Windows 10/11 · версия 1.2 · бесплатно</span>
+        <span class="launcher-kicker">Windows 10/11 · версия 1.2 · один файл .exe</span>
         <h3>Твой Minecraft — в стиле ModLibrary</h3>
-        <p>Тёмная тема, оранжевые акценты и пиксельные блоки. Лаунчер устанавливает любую версию с Mojang, ставит Fabric, скачивает моды прямо из каталога ModLibrary, ведёт 3 аккаунта, друзей и предложения о дружбе.</p>
+        <p>Тёмная тема, оранжевые акценты и пиксельные блоки. Один файл <b>ModLibraryLauncher.exe</b> — запускается двойным кликом, сам распаковывает компоненты в служебную папку и открывает окно без консоли. Внутри: 3 аккаунта, моды из каталога ModLibrary, друзья и предложения о дружбе.</p>
         <ul class="launcher-features">
+          <li>Один EXE — без ZIP и распаковки</li>
           <li>3 аккаунта и переключение профиля</li>
           <li>Моды из каталога ModLibrary в один клик</li>
-          <li>Друзья, предложения и кооператив</li>
-          <li>Установка Vanilla/Fabric и починка версий</li>
+          <li>Друзья, предложения, Vanilla/Fabric и починка версий</li>
         </ul>
         <div class="launcher-actions">
-          <a class="launcher-download" href="ModLibraryLauncher.zip" download>Скачать лаунчер <span>.zip</span></a>
-          <span class="launcher-size">Windows 10/11 · PowerShell и Java из runtime игры</span>
+          <a class="launcher-download" href="ModLibraryLauncher.exe" download>Скачать лаунчер <span>.exe</span></a>
+          <span class="launcher-size">Один файл · без распаковки · без окна консоли</span>
         </div>
       </div>
       <div class="launcher-steps">
-        <div class="launcher-step"><b>1</b><span>Скачай архив и распакуй его в отдельную папку.</span></div>
-        <div class="launcher-step"><b>2</b><span>Запусти <code>ModLibraryLauncher.cmd</code> — откроется окно лаунчера в стиле сайта.</span></div>
+        <div class="launcher-step"><b>1</b><span>Скачай один файл <code>ModLibraryLauncher.exe</code>.</span></div>
+        <div class="launcher-step"><b>2</b><span>Запусти его — лаунчер сам распакует компоненты и откроет окно в стиле ModLibrary.</span></div>
         <div class="launcher-step"><b>3</b><span>Выбери аккаунт, установи версию или мод из каталога и нажми «Играть».</span></div>
-        <p class="launcher-note">Слева внизу — вкладки <b>Аккаунты</b>, <b>Предложения</b> и <b>Настройки</b>. В разделе «Друзья» можно отправить предложение, а все входящие и исходящие собраны в «Предложениях».</p>
+        <p class="launcher-note">Если Windows покажет SmartScreen, нажми «Подробнее» → «Выполнить всё равно». Слева внизу — <b>Аккаунты</b>, <b>Предложения</b> и <b>Настройки</b>.</p>
       </div>
     </div>
   </section>
@@ -2666,7 +2669,7 @@ if (themeToggle) themeToggle.addEventListener("click", function(){
 
 /* ---------- лента «Что нового» и глобальный поиск ---------- */
 var FEED = [
-  { date:"31.12.2026", title:"Лаунчер ModLibrary 1.2: аккаунты, друзья и моды сайта", text:"Новая главная, 3 аккаунта, вкладки «Друзья» и «Предложения», моды из каталога ModLibrary, установка Vanilla/Fabric и починка версий.", href:"#launcher", cta:"Скачать лаунчер 1.2" },
+  { date:"31.12.2026", title:"Лаунчер ModLibrary 1.2: один EXE без консоли", text:"Теперь лаунчер запускается одним файлом ModLibraryLauncher.exe — без распаковки и консоли. Внутри 3 аккаунта, друзья, предложения, моды из каталога сайта, Vanilla/Fabric и починка версий.", href:"#launcher", cta:"Скачать лаунчер 1.2" },
   { date:"28.12.2026", title:"Больше шейдеров, ресурс-паков и датапаков", text:"Каталог пополнился: 8 новых шейдеров, 7 ресурс-паков и 6 датапаков. Всего — 169 файлов, 100 карт и обновлённый конструктор сборки.", href:"#files", cta:"Смотреть файлы" },
   { date:"28.12.2026", title:"Конструктор сборки с проверкой зависимостей", text:"Выберите версию Minecraft и моды — сайт покажет недостающие внутренние зависимости, внешние требования и поможет скачать список сборки.", href:"#builder", cta:"Открыть конструктор" },
   { date:"28.12.2026", title:"Все версии Minecraft и скачивание через сайт", text:"Добавлены все версии Minecraft для модов: 3811 дополнительных версий, а в фильтре «Версия» — 110 версий Minecraft. Скачивание запускается через сайт, без перехода на другие страницы.", href:"#files", cta:"Открыть файлы" },
@@ -2677,7 +2680,7 @@ var FEED = [
   { date:"27.12.2026", title:"Датапаки, сборки, скриншоты и гайды", text:"15 датапаков, 4 сборки модов, скриншоты у 94 проектов, зависимости, избранное с экспортом и PWA.", href:"#builds", cta:"К сборкам" }
 ];
 var GS_PAGES = [
-  { title:"Лаунчер ModLibrary", text:"Windows-лаунчер в стиле сайта: скачать .zip", href:"#launcher" },
+  { title:"Лаунчер ModLibrary", text:"Windows-лаунчер одним файлом .exe: скачать без распаковки", href:"#launcher" },
   { title:"Конструктор сборки", text:"Сборка модов с проверкой зависимостей", href:"#builder" },
   { title:"Файлы и датапаки", text:"169 файлов, фильтры по версии Minecraft, загрузчику и тегам", href:"#files" },
   { title:"Сборки модов", text:"Оптимизация, PvP, Строительство и Для слабых ПК", href:"#builds" },
@@ -3764,7 +3767,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   pingSwProxy();
   navigator.serviceWorker.addEventListener("controllerchange", function(){ window.__swProxyReady = false; pingSwProxy(); });
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function(reg){
+    navigator.serviceWorker.register("sw.js?v=4", { updateViaCache: "none" }).then(function(reg){
       try { reg.update(); } catch (e) {}
     }).catch(function(){});
   });
