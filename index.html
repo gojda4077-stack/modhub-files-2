@@ -561,7 +561,7 @@ body.light .launcher-step code,body.light .launcher-note code{color:#8a3b00;back
           <li>Друзья, предложения, Vanilla/Fabric и починка версий</li>
         </ul>
         <div class="launcher-actions">
-          <a class="launcher-download" href="ModLibraryLauncher.exe?v=2" download>Скачать лаунчер <span>.exe</span></a>
+          <a class="launcher-download" href="ModLibraryLauncher.exe?v=3" download>Скачать лаунчер <span>.exe</span></a>
           <span class="launcher-size">Один файл · без распаковки · без окна консоли</span>
         </div>
       </div>
@@ -3767,7 +3767,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   pingSwProxy();
   navigator.serviceWorker.addEventListener("controllerchange", function(){ window.__swProxyReady = false; pingSwProxy(); });
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js?v=5", { updateViaCache: "none" }).then(function(reg){
+    navigator.serviceWorker.register("sw.js?v=6", { updateViaCache: "none" }).then(function(reg){
       try { reg.update(); } catch (e) {}
     }).catch(function(){});
   });
